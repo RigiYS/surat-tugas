@@ -1,0 +1,22 @@
+version: "3"
+services:
+    app:
+        build:
+            context: ../
+            dockerfile: build/dockerfile
+        image: madtive/koperasi:api-0.0.1
+        command: "php artisan serve --host 0.0.0.0 --port 8000"
+        ports:
+            - "5001:8000"
+        volumes:
+            - ../:/var/www/html/
+        environment:
+            - APP_ENV=local
+            - APP_DEBUG=true
+            - APP_URL=http://localhost:5001
+            - DB_CONNECTION=mysql
+            - DB_HOST=103.150.92.76
+            - DB_PORT=6999
+            - DB_DATABASE=surat_tugas
+            - DB_USERNAME=root
+            - DB_PASSWORD=example
