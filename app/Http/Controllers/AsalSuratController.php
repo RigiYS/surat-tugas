@@ -112,7 +112,8 @@ class AsalSuratController extends Controller
         foreach ($asal_surat->get() as $key => $value) {
             $data[] = [
                 $request->start + $key + 1,
-                $value->name,
+                $value->asal,
+                $value->keterangan,
                 $value->user->name,
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">

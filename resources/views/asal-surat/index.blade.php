@@ -28,6 +28,10 @@
                     class: 'text-center',
                 },
                 {
+                    name: 'keterangan',
+                    class: 'text-center',
+                },
+                {
                     name: 'user.name',
                     class: 'text-center',
                     searchable: false,
@@ -69,9 +73,9 @@
                     <div class="pb-0 card-header">
                         <div class="flex-row d-flex justify-content-between">
                             <div>
-                                <h5>Data Cara Bayar</h5>
+                                <h5>Data Asal Surat</h5>
                             </div>
-                            <button data-action="{{ route('cara-bayar.store') }}"
+                            <button data-action="{{ route('asal-surat.store') }}"
                                 class="btn btn-sm btn-form-modal bg-gradient-primary">
                                 <span class="fa fa-plus"></span> Tambah Data
                             </button>
@@ -87,7 +91,10 @@
                                             No</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Cara Bayar</th>
+                                            Asal</th>
+                                        <th
+                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            Keterangan</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Dibuat Oleh</th>
@@ -102,7 +109,7 @@
                             </table>
                         </div>
                     </div>
-                    @include('cara-bayar._modal-form')
+                    @include('asal-surat._modal-form')
                     @include('layouts._modal_delete')
                 </div>
             </div>
