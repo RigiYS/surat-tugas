@@ -1,0 +1,130 @@
+<?php
+
+use App\Http\Controllers\AnggaranKeseluruhanController;
+use App\Http\Controllers\AsalSuratController;
+use App\Http\Controllers\BerkasController;
+use App\Http\Controllers\CaraBayarController;
+use App\Http\Controllers\HariLiburController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IndukUnitKerjaController;
+use App\Http\Controllers\JabatanController;
+use App\Http\Controllers\KategoriPengawasanController;
+use App\Http\Controllers\NomorAkunController;
+use App\Http\Controllers\SessionsController;
+use App\Http\Controllers\SubKategoriPengawasanController;
+use App\Http\Controllers\TimAnggaranController;
+use App\Http\Controllers\UnitKerjaController;
+use App\Models\IndukUnitKerja;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+
+Route::group(['middleware' => 'auth'], function () {
+	Route::group(['as' => 'api.', 'prefix' => 'api'], function () {
+		Route::get('induk-kerja-unit', [IndukUnitKerjaController::class, 'get_api'])->name('induk-kerja-unit');
+		Route::get('kerja-unit', [UnitKerjaController::class, 'get_api'])->name('kerja-unit');
+		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_api'])->name('kategori-pengawasan');
+	});
+
+	Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {
+		Route::get('induk-unit-kerja', [IndukUnitKerjaController::class, 'get_datatable'])->name('induk-unit-kerja');
+		Route::get('unit-kerja', [UnitKerjaController::class, 'get_datatable'])->name('unit-kerja');
+		Route::get('jabatan', [JabatanController::class, 'get_datatable'])->name('jabatan');
+		Route::get('berkas', [BerkasController::class, 'get_datatable'])->name('berkas');
+		Route::get('hari-libur', [HariLiburController::class, 'get_datatable'])->name('hari-libur');
+		Route::get('tim-anggaran', [TimAnggaranController::class, 'get_datatable'])->name('tim-anggaran');
+		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_datatable'])->name('kategori-pengawasan');
+		Route::get('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'get_datatable'])->name('sub-kategori-pengawasan');
+		Route::get('nomor-akun', [NomorAkunController::class, 'get_datatable'])->name('nomor-akun');
+		Route::get('asal-surat', [AsalSuratController::class, 'get_datatable'])->name('asal-surat');
+		Route::get('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'get_datatable'])->name('anggaran-keseluruhan');
+		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar');
+	});
+
+	Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
+		Route::post('induk-unit-kerja', [IndukUnitKerjaController::class, 'store'])->name('induk-unit-kerja');
+		Route::post('unit-kerja', [UnitKerjaController::class, 'store'])->name('unit-kerja');
+		Route::post('jabatan', [JabatanController::class, 'store'])->name('jabatan');
+		Route::post('berkas', [BerkasController::class, 'store'])->name('berkas');
+		Route::post('hari-libur', [HariLiburController::class, 'store'])->name('hari-libur');
+		Route::post('tim-anggaran', [TimAnggaranController::class, 'store'])->name('tim-anggaran');
+		Route::post('kategori-pengawasan', [KategoriPengawasanController::class, 'store'])->name('kategori-pengawasan');
+		Route::post('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'store'])->name('sub-kategori-pengawasan');
+		Route::post('nomor-akun', [NomorAkunController::class, 'store'])->name('nomor-akun');
+		Route::post('asal-surat', [AsalSuratController::class, 'store'])->name('asal-surat');
+		Route::post('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'store'])->name('anggaran-keseluruhan');
+		Route::post('cara-bayar', [CaraBayarController::class, 'store'])->name('cara-bayar');
+	});
+
+	Route::group(['as' => 'update.', 'prefix' => 'update'], function () {
+		Route::put('induk-unit-kerja', [IndukUnitKerjaController::class, 'update'])->name('induk-unit-kerja');
+		Route::put('unit-kerja', [UnitKerjaController::class, 'update'])->name('unit-kerja');
+		Route::put('jabatan', [JabatanController::class, 'update'])->name('jabatan');
+		Route::put('berkas', [BerkasController::class, 'update'])->name('berkas');
+		Route::put('hari-libur', [HariLiburController::class, 'update'])->name('hari-libur');
+		Route::put('tim-anggaran', [TimAnggaranController::class, 'update'])->name('tim-anggaran');
+		Route::put('kategori-pengawasan', [KategoriPengawasanController::class, 'update'])->name('kategori-pengawasan');
+		Route::put('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'update'])->name('sub-kategori-pengawasan');
+		Route::put('nomor-akun', [NomorAkunController::class, 'update'])->name('nomor-akun');
+		Route::put('asal-surat', [AsalSuratController::class, 'update'])->name('asal-surat');
+		Route::put('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'update'])->name('anggaran-keseluruhan');
+		Route::put('cara-bayar', [CaraBayarController::class, 'update'])->name('cara-bayar');
+	});
+
+	Route::group(['as' => 'destroy.', 'prefix' => 'destroy'], function () {
+		Route::delete('induk-unit-kerja', [IndukUnitKerjaController::class, 'destroy'])->name('induk-unit-kerja');
+		Route::delete('unit-kerja', [UnitKerjaController::class, 'destroy'])->name('unit-kerja');
+		Route::delete('jabatan', [JabatanController::class, 'destroy'])->name('jabatan');
+		Route::delete('berkas', [BerkasController::class, 'destroy'])->name('berkas');
+		Route::delete('hari-libur', [HariLiburController::class, 'destroy'])->name('hari-libur');
+		Route::delete('tim-anggaran', [TimAnggaranController::class, 'destroy'])->name('tim-anggaran');
+		Route::delete('kategori-pengawasan', [KategoriPengawasanController::class, 'destroy'])->name('kategori-pengawasan');
+		Route::delete('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'destroy'])->name('sub-kategori-pengawasan');
+		Route::delete('nomor-akun', [NomorAkunController::class, 'destroy'])->name('nomor-akun');
+		Route::delete('asal-surat', [AsalSuratController::class, 'destroy'])->name('asal-surat');
+		Route::delete('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'destroy'])->name('anggaran-keseluruhan');
+		Route::delete('cara-bayar', [CaraBayarController::class, 'destroy'])->name('cara-bayar');
+	});
+
+	Route::get('refresh-csrf', function () {
+		return csrf_token();
+	});
+
+	Route::get('/', [HomeController::class, 'home']);
+	Route::get('/dashboard', [HomeController::class, 'home'])->name('dashboard');
+
+	Route::resources([
+		'induk-unit-kerja' => IndukUnitKerjaController::class,
+		'unit-kerja' => UnitKerjaController::class,
+		'jabatan' => JabatanController::class,
+		'berkas' => BerkasController::class,
+		'hari-libur' => HariLiburController::class,
+		'tim-anggaran' => TimAnggaranController::class,
+		'kategori-pengawasan' => KategoriPengawasanController::class,
+		'sub-kategori-pengawasan' => SubKategoriPengawasanController::class,
+		'nomor-akun' => NomorAkunController::class,
+		'asal-surat' => AsalSuratController::class,
+		'anggaran-keseluruhan' => AnggaranKeseluruhanController::class,
+		'cara-bayar' => CaraBayarController::class,
+	]);
+
+	Route::get('/logout', [SessionsController::class, 'destroy']);
+	Route::get('/login', function () {
+		return view('dashboard');
+	})->name('sign-up');
+});
+
+Route::group(['middleware' => 'guest'], function () {
+	Route::get('/login', [SessionsController::class, 'create'])->name('login');
+	Route::post('/session', [SessionsController::class, 'store']);
+});

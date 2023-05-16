@@ -1,0 +1,23 @@
+.select2-container {
+    display: block;
+}
+
+.select2-selection.select2-selection--single {
+    border: 1px solid #e4e6fc !important;
+    height: unset !important;
+}
+
+.select2-selection.select2-selection--single:focus {
+    border: 1px solid #b5bcf7 !important;
+}
+
+.select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.select2-selection__rendered {
+    padding: 0.35rem 0;
+}
