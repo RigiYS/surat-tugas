@@ -28,7 +28,7 @@
                     href="{{ route('induk-unit-kerja.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-users"></span>
                     </div>
                     <span class="nav-link-text ms-1">Induk Unit Kerja</span>
                 </a>
@@ -38,7 +38,7 @@
                     href="{{ route('unit-kerja.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-users"></span>
                     </div>
                     <span class="nav-link-text ms-1">Unit Kerja</span>
                 </a>
@@ -47,7 +47,7 @@
                 <a class="nav-link {{ Request::is('jabatan') ? 'active' : '' }}" href="{{ route('jabatan.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-chair"></span>
                     </div>
                     <span class="nav-link-text ms-1">Jabatan</span>
                 </a>
@@ -56,7 +56,7 @@
                 <a class="nav-link {{ Request::is('berkas') ? 'active' : '' }}" href="{{ route('berkas.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-folder"></span>
                     </div>
                     <span class="nav-link-text ms-1">Berkas</span>
                 </a>
@@ -66,7 +66,7 @@
                     href="{{ route('hari-libur.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-calendar-day"></span>
                     </div>
                     <span class="nav-link-text ms-1">Hari Libur</span>
                 </a>
@@ -76,7 +76,7 @@
                     href="{{ route('tim-anggaran.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-money-bill"></span>
                     </div>
                     <span class="nav-link-text ms-1">Tim Anggaran</span>
                 </a>
@@ -86,7 +86,7 @@
                     href="{{ route('kategori-pengawasan.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-search-location"></span>
                     </div>
                     <span class="nav-link-text ms-1">Kategori Pengawasan</span>
                 </a>
@@ -96,7 +96,7 @@
                     href="{{ route('sub-kategori-pengawasan.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-search-location"></span>
                     </div>
                     <span class="nav-link-text ms-1">Sub Kategori Pengawasan</span>
                 </a>
@@ -106,12 +106,12 @@
                     href="{{ route('nomor-akun.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-tags"></span>
                     </div>
-                    <span class="nav-link-text ms-1">Dashboard</span>
+                    <span class="nav-link-text ms-1">Nomor Akun</span>
                 </a>
             </li>
-            <li class="nav-item mt-2">
+            {{-- <li class="nav-item mt-2">
                 <a class="nav-link {{ Request::is('users') ? 'active' : '' }}" href="{{ route('users.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
@@ -119,13 +119,13 @@
                     </div>
                     <span class="nav-link-text ms-1">User</span>
                 </a>
-            </li>
+            </li> --}}
             <li class="nav-item mt-2">
                 <a class="nav-link {{ Request::is('asal-surat') ? 'active' : '' }}"
                     href="{{ route('asal-surat.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-file-upload"></span>
                     </div>
                     <span class="nav-link-text ms-1">Asal Surat</span>
                 </a>
@@ -135,7 +135,7 @@
                     href="{{ route('anggaran-keseluruhan.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-money-bill-wave"></span>
                     </div>
                     <span class="nav-link-text ms-1">Anggaran Keseluruhan</span>
                 </a>
@@ -145,7 +145,7 @@
                     href="{{ route('cara-bayar.index') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
+                        <span class="fa fa-handshake"></span>
                     </div>
                     <span class="nav-link-text ms-1">Cara Bayar</span>
                 </a>
