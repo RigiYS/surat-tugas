@@ -30,6 +30,8 @@
             $('#nip').val(nip)
             $('#name').val(name)
             $('#email').val(email)
+            $('#password').val("")
+            $('#password_confirmation').val("")
             $('#unit_kerja_id').html(`<option value="${unitKerjaId}" selected>${unitKerjaName}</option>`)
             $('#jabatan_id').html(`<option value="${jabatanId}" selected>${jabatanName}</option>`)
             $('#jabatan_dalam_tim').val(jabatan_dalam_tim).change()
@@ -155,7 +157,7 @@
                             <select name="golongan" id="golongan" class="form-select w-100 golongan_select2 select2">
                                 <option value="">--- Pilih Satu ---</option>
                                 @foreach (\App\Models\User::GOLONGAN as $value)
-                                    <option value="{{ $value }}">{{ strtoupper($value) }}</option>
+                                    <option value="{{ $value }}">GOLONGAN {{ strtoupper($value) }}</option>
                                 @endforeach
                             </select>
                         </div>

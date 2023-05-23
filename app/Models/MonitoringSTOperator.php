@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class MonitoringSTOperator extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'no_st',
+        'start_date',
+        'end_date',
+        'kegiatan',
+        'lokasi',
+        'file_undangan',
+        'file_st',
+        'created_at',
+        'updated_at'
+    ];
+
+    public function users()
+    {
+        return $this->hasMany(MonitoringSTOperatorUsers::class, 'monitoring_s_t_operator_id', 'id');
+    }
+}

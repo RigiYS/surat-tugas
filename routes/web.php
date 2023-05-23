@@ -9,13 +9,13 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IndukUnitKerjaController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\KategoriPengawasanController;
+use App\Http\Controllers\MonitoringSTOperatorController;
 use App\Http\Controllers\NomorAkunController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\SubKategoriPengawasanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
 use App\Http\Controllers\UserController;
-use App\Models\IndukUnitKerja;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,6 +36,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('kerja-unit', [UnitKerjaController::class, 'get_api'])->name('kerja-unit');
 		Route::get('jabatan', [JabatanController::class, 'get_api'])->name('jabatan');
 		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_api'])->name('kategori-pengawasan');
+		Route::get('users', [UserController::class, 'get_api'])->name('users');
 	});
 
 	Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {
@@ -52,6 +53,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'get_datatable'])->name('anggaran-keseluruhan');
 		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar');
 		Route::get('users', [UserController::class, 'get_datatable'])->name('users');
+		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_datatable'])->name('monitoring-st-operators');
 	});
 
 	Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
@@ -120,6 +122,7 @@ Route::group(['middleware' => 'auth'], function () {
 		'anggaran-keseluruhan' => AnggaranKeseluruhanController::class,
 		'cara-bayar' => CaraBayarController::class,
 		'users' => UserController::class,
+		'monitoring-st-operators' => MonitoringSTOperatorController::class,
 	]);
 
 	Route::get('/logout', [SessionsController::class, 'destroy']);

@@ -1,0 +1,180 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Helpers\FileHelper;
+use App\Http\Requests\MonitoringSTOperatorRequest;
+use App\Models\Role;
+use App\Models\MonitoringSTOperator;
+use App\Models\MonitoringSTOperatorUsers;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+
+use DB;
+use Exception;
+
+class MonitoringSTOperatorController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return view('monitoring_st_operators.index');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('monitoring_st_operators.form');
+    }
+
+    /**
+     *  Store a newly created resource in storage.
+     */
+    public function store(MonitoringSTOperatorRequest $request)
+    {
+        $data = $request->validated();
+        $data['created_at'] = date('Y-m-d H:i:s');
+        $data['updated_at'] = date('Y-m-d H:i:s');
+
+        $users = $data['user_ids'];
+        unset($data['user_ids']);
+
+        try {
+            DB::beginTransaction();
+            $data['file_undangan'] = FileHelper::upload_file($request, null, 'file_undangan');
+            $data['file_st'] = FileHelper::upload_file($request, null, 'file_st');
+            $monitoring_s_t_operator = MonitoringSTOperator::create($data);
+            $insertUsers = [];
+
+            foreach ($users as $user) {
+                $insertUsers[] = [
+                    'user_id' => $user,
+                    'monitoring_s_t_operator_id' => $monitoring_s_t_operator->id
+                ];
+            }
+
+            MonitoringSTOperatorUsers::insert($insertUsers);
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.add_success')]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id)
+    {
+        $detail = MonitoringSTOperator::findOrFail($id);
+        return view('monitoring_st_operators.form', compact('detail'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(MonitoringSTOperatorRequest $request, $id)
+    {
+        $monitoring_s_t_operator = MonitoringSTOperator::findOrFail($id);
+        $data = $request->validated();
+        $data['updated_at'] = date('Y-m-d H:i:s');
+
+        $users = $data['user_ids'];
+        unset($data['user_ids']);
+
+        try {
+            DB::beginTransaction();
+            $data['file_undangan'] = FileHelper::upload_file($request, null, 'file_undangan');
+            $data['file_st'] = FileHelper::upload_file($request, null, 'file_st');
+            $monitoring_s_t_operator->update($data);
+            $insertUsers = [];
+            MonitoringSTOperatorUsers::where('monitoring_s_t_operator_id', $monitoring_s_t_operator->id)->delete();
+
+            foreach ($users as $user) {
+                $insertUsers[] = [
+                    'user_id' => $user,
+                    'monitoring_s_t_operator_id' => $monitoring_s_t_operator->id
+                ];
+            }
+
+            MonitoringSTOperatorUsers::insert($insertUsers);
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.update_success')]);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        $detail = MonitoringSTOperator::findOrFail($id);
+        try {
+            $detail->delete();
+        } catch (Exception $e) {
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.delete_success')]);
+    }
+
+    public function get_datatable(Request $request)
+    {
+        $start_date = $request->start;
+        $end_date = $request->end;
+        $monitoring_st_operators = MonitoringSTOperator::with('users', 'users.user')->select('*')
+            ->where(function ($q) use ($start_date, $end_date) {
+                $q->where('start_date', '>=', date('Y-m-d', strtotime($start_date)));
+                $q->where('start_date', '<=', date('Y-m-d', strtotime($end_date)));
+            })
+            ->OrWhere(function ($q) use ($start_date, $end_date) {
+                $q->where('end_date', '>=', date('Y-m-d', strtotime($start_date)));
+                $q->where('end_date', '<=', date('Y-m-d', strtotime($end_date)));
+            });
+
+        $data = [];
+        foreach ($monitoring_st_operators->get() as $key => $value) {
+            $userIds = "";
+            foreach ($value->users as $user) {
+                $userIds .=  $user->user->id . ", ";
+            }
+            $userIds = substr($userIds, 0, -2);
+            $userNames = "";
+            foreach ($value->users as $user) {
+                $userNames .=  $user->user->name . ", ";
+            }
+            $userNames = substr($userNames, 0, -2);
+            $data[] = [
+                'start' => $value->start_date . " 00:00:00",
+                'end' => $value->end_date . " 23:59:59",
+                'title' => $value->kegiatan,
+                'start_date' => $value->start_date,
+                'end_date' => $value->end_date,
+                'no_st' => $value->no_st,
+                'kegiatan' => $value->kegiatan,
+                'lokasi' => $value->lokasi,
+                'user-ids' => $userIds,
+                'user-names' => $userNames,
+                'file_undangan' => $value->file_undangan,
+                'file_st' => $value->file_st,
+                'action' => route('monitoring-st-operators.update', $value->id),
+                'delete_action' => route('monitoring-st-operators.destroy', $value->id)
+            ];
+        }
+
+        return response()->json($data);
+    }
+}
