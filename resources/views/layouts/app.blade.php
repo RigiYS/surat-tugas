@@ -86,18 +86,21 @@
         $(document).on('submit', '#form-modal', function(e) {
             e.preventDefault();
 
-            var formData = $(this).serialize();
+            const form = $('#form-modal')[0];
+            const formData = new FormData(form);
+            console.log(formData)
 
             $('.btn-submit').attr('disabled', 'disabled');
-
             $.ajax({
                 type: 'POST',
                 url: $(this).attr('action'),
+                processData: false,
+                contentType: false,
                 data: formData,
                 success: function(response) {
                     Swal.fire({
                         title: response.error ? 'Error!' : 'Success!',
-                        text: response.error || response.success,
+                        text: response.error || response.success || response.message,
                         icon: response.error ? 'error' : 'success',
                         confirmButtonColor: '#3085d6',
                     }).then(() => {
@@ -109,7 +112,7 @@
                 error: function(error) {
                     Swal.fire({
                         title: 'Error!',
-                        text: "Internal Server Error",
+                        text: error.responseJSON?.message || "Internal Server Error",
                         icon: 'error',
                         confirmButtonColor: '#3085d6',
                     })

@@ -19,3 +19,5 @@ RUN cd /var/www/html && composer install --no-dev --optimize-autoloader
 COPY .env.example .env
 
 RUN php artisan key:generate
+
+RUN php artisan storage:link

@@ -14,6 +14,7 @@ use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\SubKategoriPengawasanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
+use App\Http\Controllers\UserController;
 use App\Models\IndukUnitKerja;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,7 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::group(['as' => 'api.', 'prefix' => 'api'], function () {
 		Route::get('induk-kerja-unit', [IndukUnitKerjaController::class, 'get_api'])->name('induk-kerja-unit');
 		Route::get('kerja-unit', [UnitKerjaController::class, 'get_api'])->name('kerja-unit');
+		Route::get('jabatan', [JabatanController::class, 'get_api'])->name('jabatan');
 		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_api'])->name('kategori-pengawasan');
 	});
 
@@ -49,6 +51,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('asal-surat', [AsalSuratController::class, 'get_datatable'])->name('asal-surat');
 		Route::get('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'get_datatable'])->name('anggaran-keseluruhan');
 		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar');
+		Route::get('users', [UserController::class, 'get_datatable'])->name('users');
 	});
 
 	Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
@@ -116,6 +119,7 @@ Route::group(['middleware' => 'auth'], function () {
 		'asal-surat' => AsalSuratController::class,
 		'anggaran-keseluruhan' => AnggaranKeseluruhanController::class,
 		'cara-bayar' => CaraBayarController::class,
+		'users' => UserController::class,
 	]);
 
 	Route::get('/logout', [SessionsController::class, 'destroy']);

@@ -150,6 +150,15 @@
                     <span class="nav-link-text ms-1">Cara Bayar</span>
                 </a>
             </li>
+            <li class="nav-item mt-2">
+                <a class="nav-link {{ Request::is('users') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                    <div
+                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                        <span class="fa fa-users"></span>
+                    </div>
+                    <span class="nav-link-text ms-1">Pengguna</span>
+                </a>
+            </li>
             <li class="nav-item mt-3">
                 <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Account pages</h6>
             </li>

@@ -10,6 +10,41 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    const JABATAN_DALAM_TIM = [
+        'technical' => 'Pengendali Teknis',
+        'leader' => 'Ketua',
+        'member' => 'Anggota'
+    ];
+
+    const GOLONGAN = [
+        'I' => 'I',
+        'II' => 'II',
+        'III' => 'III',
+        'IV' => 'IV',
+        'IA' => 'IA',
+        'IIA' => 'IIA',
+        'IIIA' => 'IIIA',
+        'IVA' => 'IVA',
+        'IB' => 'IB',
+        'IIB' => 'IIB',
+        'IIIB' => 'IIIB',
+        'IVB' => 'IVB',
+        'IC' => 'IC',
+        'IIC' => 'IIC',
+        'IIIC' => 'IIIC',
+        'IVC' => 'IVC',
+        'ID' => 'ID',
+        'IID' => 'IID',
+        'IIID' => 'IIID',
+        'IVD' => 'IVD',
+    ];
+
+    const STATUS_PEGAWAI = [
+        'PNS' => 'PNS',
+        'PPPK' => 'PPPK',
+        'PTT' => 'PTT',
+    ];
+
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
@@ -22,8 +57,13 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
-        'location',
-        'about_me',
+        'nip',
+        'jabatan_dalam_tim',
+        'photo',
+        'golongan',
+        'unit_kerja_id',
+        'jabatan_id',
+        'status_pegawai',
     ];
 
     /**
@@ -44,5 +84,24 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-    
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function unit_kerja()
+    {
+        return $this->belongsTo(UnitKerja::class);
+    }
+
+    public function jabatan()
+    {
+        return $this->belongsTo(Jabatan::class);
+    }
+
+    public function roles()
+    {
+        return $this->hasMany(Role::class);
+    }
 }
