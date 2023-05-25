@@ -24,13 +24,17 @@
                 no_st = data['no_st'] || "",
                 kegiatan = data['kegiatan'] || "",
                 lokasi = data['lokasi'] || "",
+                file_undangan = data['file_undangan'] || "",
+                file_st = data['file_st'] || "",
                 userIds = data['user-ids']?.toString()?.split(',') || [],
                 userNames = data['user-names']?.split(',') || [],
                 action = data['action'] || "",
                 delete_action = data['delete_action'] || "",
                 userOptions = userIds.reduce((a, v, i) => {
                     return a + `<option value="${v}">${userNames[i]}</option>`
-                }, "")
+                }, ""),
+                file_undangan_link = `{{ asset('storage/file_undangan') }}`,
+                file_st_link = `{{ asset('storage/file_st') }}`
 
             $('#no_st').val(no_st)
             $('#start_date').val(start_date)
@@ -40,6 +44,19 @@
             $('#user_ids').html(userOptions)
             $('#user_ids').val(userIds).change()
             $('#form-modal').attr('action', action)
+            $('.attachment_file_undangan').remove()
+            $('.attachment_file_st').remove()
+
+            if (file_undangan) {
+                $('#file_undangan_layout').append(`<a href="${file_undangan_link}/${file_undangan}" target="_blank" class="attachment_file_undangan btn btn-sm btn-primary">
+                    <span class="fa fa-download"></span>
+                </a>`)
+            }
+            if (file_st) {
+                $('#file_st_layout').append(`<a href="${file_st_link}/${file_st}" target="_blank" class="attachment_file_st btn btn-sm btn-primary">
+                    <span class="fa fa-download"></span>
+                </a>`)
+            }
 
             if (!delete_action) {
                 $('#delete-action').hide()
@@ -120,6 +137,20 @@
                         <div class="col-12">
                             <label for="lokasi">Lokasi</label>
                             <textarea rows="3" name="lokasi" id="lokasi" class="form-control"></textarea>
+                        </div>
+
+                        <div class="col-6">
+                            <label for="file_undangan">File Undangan</label><br>
+                            <div id="file_undangan_layout" class="d-flex">
+                                <input type="file" name="file_undangan" id="file_undangan"
+                                    accept="image/*,application/pdf">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label for="file_st">File ST</label><br>
+                            <div id="file_st_layout" class="d-flex">
+                                <input type="file" name="file_st" id="file_st" accept="image/*,application/pdf">
+                            </div>
                         </div>
                     </div>
                 </div>
