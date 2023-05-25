@@ -113,7 +113,7 @@ class SubKategoriPengawasanController extends Controller
                 $request->start + $key + 1,
                 $value->name,
                 $value->kategori_pengawasan->name ?? '',
-                $value->user->name,
+                $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"

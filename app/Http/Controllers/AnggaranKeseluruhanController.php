@@ -114,7 +114,7 @@ class AnggaranKeseluruhanController extends Controller
                 $request->start + $key + 1,
                 "Rp. " . number_format($value->anggaran, 0, ',', '.'),
                 date('F', strtotime("2001-{$value->bulan}-01")),
-                $value->user->name,
+                $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"

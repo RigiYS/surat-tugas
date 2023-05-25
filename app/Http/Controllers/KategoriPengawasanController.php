@@ -121,7 +121,7 @@ class KategoriPengawasanController extends Controller
             $data[] = [
                 $request->start + $key + 1,
                 $value->name,
-                $value->user->name,
+                $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"

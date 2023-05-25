@@ -114,7 +114,7 @@ class HariLiburController extends Controller
                 $request->start + $key + 1,
                 $value->tanggal,
                 strlen($value->keterangan) > 60 ? substr($value->keterangan, 0, 61) . '...' : $value->keterangan,
-                $value->user->name,
+                $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"

@@ -114,7 +114,7 @@ class TimAnggaranController extends Controller
                 $value->name,
                 $value->induk->name ?? '',
                 "Rp." . number_format($value->anggaran, 0, ',', '.'),
-                $value->user->name,
+                $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"
