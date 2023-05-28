@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IndukUnitKerjaController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\KategoriPengawasanController;
+use App\Http\Controllers\MonitoringAnggaranController;
 use App\Http\Controllers\MonitoringSTOperatorController;
 use App\Http\Controllers\NomorAkunController;
 use App\Http\Controllers\SessionsController;
@@ -16,6 +17,8 @@ use App\Http\Controllers\SubKategoriPengawasanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
 use App\Http\Controllers\UserController;
+use App\Models\MonitoringAnggaran;
+use App\Models\MonitoringSTOperator;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,6 +40,10 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('jabatan', [JabatanController::class, 'get_api'])->name('jabatan');
 		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_api'])->name('kategori-pengawasan');
 		Route::get('users', [UserController::class, 'get_api'])->name('users');
+		Route::get('tim-anggaran', [TimAnggaranController::class, 'get_api'])->name('tim-anggaran');
+		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_api'])->name('monitoring-st-operators');
+		Route::get('nomor-akun', [NomorAkunController::class, 'get_api'])->name('nomor-akun');
+		Route::get('cara-bayar', [CaraBayarController::class, 'get_api'])->name('cara-bayar');
 	});
 
 	Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {
@@ -54,6 +61,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar');
 		Route::get('users', [UserController::class, 'get_datatable'])->name('users');
 		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_datatable'])->name('monitoring-st-operators');
+		Route::get('monitoring-anggarans', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans');
 	});
 
 	Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
@@ -69,6 +77,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::post('asal-surat', [AsalSuratController::class, 'store'])->name('asal-surat');
 		Route::post('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'store'])->name('anggaran-keseluruhan');
 		Route::post('cara-bayar', [CaraBayarController::class, 'store'])->name('cara-bayar');
+		Route::post('monitoring-anggarans', [MonitoringAnggaranController::class, 'store'])->name('monitoring-anggarans');
 	});
 
 	Route::group(['as' => 'update.', 'prefix' => 'update'], function () {
@@ -84,6 +93,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::put('asal-surat', [AsalSuratController::class, 'update'])->name('asal-surat');
 		Route::put('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'update'])->name('anggaran-keseluruhan');
 		Route::put('cara-bayar', [CaraBayarController::class, 'update'])->name('cara-bayar');
+		Route::put('monitoring-anggarans', [MonitoringAnggaranController::class, 'update'])->name('monitoring-anggarans');
 	});
 
 	Route::group(['as' => 'destroy.', 'prefix' => 'destroy'], function () {
@@ -99,7 +109,10 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::delete('asal-surat', [AsalSuratController::class, 'destroy'])->name('asal-surat');
 		Route::delete('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'destroy'])->name('anggaran-keseluruhan');
 		Route::delete('cara-bayar', [CaraBayarController::class, 'destroy'])->name('cara-bayar');
+		Route::delete('monitoring-anggarans', [MonitoringAnggaranController::class, 'destroy'])->name('monitoring-anggarans');
 	});
+
+	Route::put('monitoring-anggarans/detail/{id}/status', [MonitoringAnggaranController::class, 'update_status'])->name('monitoring-anggarans.update_status');
 
 	Route::get('refresh-csrf', function () {
 		return csrf_token();
@@ -123,6 +136,7 @@ Route::group(['middleware' => 'auth'], function () {
 		'cara-bayar' => CaraBayarController::class,
 		'users' => UserController::class,
 		'monitoring-st-operators' => MonitoringSTOperatorController::class,
+		'monitoring-anggarans' => MonitoringAnggaranController::class,
 	]);
 
 	Route::get('/logout', [SessionsController::class, 'destroy']);

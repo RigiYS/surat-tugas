@@ -131,6 +131,19 @@ class MonitoringSTOperatorController extends Controller
         return response()->json(['success' => __('form.delete_success')]);
     }
 
+    public function get_api()
+    {
+        $keyword = request()->q ?? "";
+
+        $data = MonitoringSTOperator::selectRaw('id, CONCAT(no_st, " - ", kegiatan) as text, start_date as `data-start_date`, end_date as `data-end_date`, kegiatan as `data-kegiatan`, lokasi as `data-lokasi`')
+            ->orderBy('no_st', 'ASC')
+            ->where("no_st", "LIKE", "%{$keyword}%")
+            ->orWhere("kegiatan", "LIKE", "%{$keyword}%")
+            ->get();
+
+        return response()->json(['results' => $data]);
+    }
+
     public function get_datatable(Request $request)
     {
         $start_date = $request->start;

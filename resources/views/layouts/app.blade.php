@@ -57,6 +57,7 @@
     <script src="../assets/js/plugins/smooth-scrollbar.min.js"></script>
     <script src="../assets/js/plugins/sweetalert.min.js"></script>
     <script src="../assets/js/plugins/jquery.min.js"></script>
+    <script src="{{ asset('assets/js/custom.js') }}"></script>
     @stack('dashboard')
     <script>
         var win = navigator.platform.indexOf('Win') > -1;

@@ -90,6 +90,15 @@ class CaraBayarController extends Controller
         return response()->json(['success' => __('form.delete_success')]);
     }
 
+    public function get_api()
+    {
+        $keyword = request()->q ?? "";
+
+        $data = CaraBayar::select('id', 'name as text')->orderBy('name', 'ASC')->where('name', 'LIKE', "%{$keyword}%")->get();
+
+        return response()->json(['results' => $data]);
+    }
+
     public function get_datatable(Request $request)
     {
         $carabayar = CaraBayar::with('user')->select('*')->skip($request->start)->take($request->length);

@@ -2,84 +2,191 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MonitoringAnggaranRequest;
+use App\Http\Requests\MonitoringAnggaranStatusRequest;
 use App\Models\MonitoringAnggaran;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class MonitoringAnggaranController extends Controller
 {
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        //
+        return view('monitoring-anggaran.index');
     }
 
     /**
      * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        //
+        return view('monitoring-anggaran.form');
     }
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(MonitoringAnggaranRequest $request)
     {
-        //
-    }
+        $data = $request->validated();
+        $data['created_at'] = date('Y-m-d H:i:s');
+        $data['updated_at'] = date('Y-m-d H:i:s');
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\MonitoringAnggaran  $monitoringAnggaran
-     * @return \Illuminate\Http\Response
-     */
-    public function show(MonitoringAnggaran $monitoringAnggaran)
-    {
-        //
+        try {
+            MonitoringAnggaran::insert($data);
+        } catch (Exception $e) {
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.add_success')]);
     }
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\MonitoringAnggaran  $monitoringAnggaran
-     * @return \Illuminate\Http\Response
      */
-    public function edit(MonitoringAnggaran $monitoringAnggaran)
+    public function edit($id)
     {
-        //
+        $detail = MonitoringAnggaran::findOrFail($id);
+        return view('monitoring-anggaran.form', compact('detail'));
     }
 
     /**
      * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\MonitoringAnggaran  $monitoringAnggaran
-     * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, MonitoringAnggaran $monitoringAnggaran)
+    public function update(MonitoringAnggaranRequest $request, $id)
     {
-        //
+        $detail = MonitoringAnggaran::findOrFail($id);
+        $detail->monitoring_s_t_operator_id = $request->monitoring_s_t_operator_id;
+        $detail->type = $request->type;
+        $detail->tim_anggaran_id = $request->tim_anggaran_id;
+        $detail->nomor_akun_id = $request->nomor_akun_id;
+        $detail->anggaran = $request->anggaran;
+        $detail->realisasi = $request->realisasi;
+        $detail->cara_bayar_id = $request->cara_bayar_id;
+        $detail->note = $request->note;
+        $detail->updated_at = date('Y-m-d H:i:s');
+
+        try {
+            $detail->save();
+        } catch (Exception $e) {
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.update_success')]);
+    }
+
+    public function update_status(MonitoringAnggaranStatusRequest $request, $id)
+    {
+        $detail = MonitoringAnggaran::findOrFail($id);
+        $data = $request->validated();
+
+        try {
+            $detail->update($data);
+        } catch (Exception $e) {
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.update_success')]);
     }
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\MonitoringAnggaran  $monitoringAnggaran
-     * @return \Illuminate\Http\Response
      */
-    public function destroy(MonitoringAnggaran $monitoringAnggaran)
+    public function destroy($id)
     {
-        //
+        $detail = MonitoringAnggaran::findOrFail($id);
+        try {
+            $detail->delete();
+        } catch (Exception $e) {
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.delete_success')]);
+    }
+
+    public function get_datatable(Request $request)
+    {
+        $monitoring_anggaran = MonitoringAnggaran::with(['monitoring_st_operator', 'cara_bayar'])->select('*')->skip($request->start)->take($request->length);
+        $recordsFiltered = MonitoringAnggaran::select('*');
+        if ((int) $request->order[0]['column'] > 0) {
+            foreach ($request->order[0]['column'] as $i => $value) {
+                $monitoring_anggaran->orderBy($request->order[$i]['column'], $request->order[$i]['dir']);
+            }
+        }
+        foreach ($request->columns as $key => $value) {
+            if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;
+            $monitoring_anggaran->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+            $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+        }
+
+        $recordsTotal = MonitoringAnggaran::count();
+
+        $data = [];
+        foreach ($monitoring_anggaran->get() as $key => $value) {
+            $btn_undangan = $value->monitoring_st_operator->file_undangan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_undangan/' . $value->monitoring_st_operator->file_undangan) . "'><span class='fa fa-download'></span></a>" : '';
+            $btn_st = $value->monitoring_st_operator->file_st ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_st/' . $value->monitoring_st_operator->file_st) . "'><span class='fa fa-download'></span></a>" : '';
+            $btn_status_keuangan = !$value->status_keuangan ? ' | 
+            <a href="#" class="text-success btn-status-keuangan" data-id="' . $value->id . '">
+                Penyelesaian Keuangan
+            </a>' : '';
+            $btn_kppn_sp2d = !$value->kppn_sp2d ? '| 
+            <a href="#" class="text-success btn-kppn_sp2d" data-id="' . $value->id . '">
+                KPPN SP2D
+            </a>' : '';
+            $data[] = [
+                $request->start + $key + 1,
+                $value->monitoring_st_operator->no_st,
+                date('d-m-Y', strtotime($value->monitoring_st_operator->start_date)) . ' - ' . date('d-m-Y', strtotime($value->monitoring_st_operator->end_date)),
+                $value->monitoring_st_operator->kegiatan,
+                $value->monitoring_st_operator->lokasi,
+                $value->anggaran ? number_format($value->anggaran, 0, ',', '.') : "-",
+                $value->realisasi ? number_format($value->realisasi, 0, ',', '.') : "-",
+                $value->cara_bayar->name ?? "-",
+                $btn_undangan,
+                $btn_st,
+                $value->note,
+                '<div class="btn-group">
+                    <!-- <a href="#" class="text-warning btn-form-modal"
+                        data-action="' . route('monitoring-anggarans.update', $value->id) . '"
+                        data-monitoring_s_t_operator_id="' . ($value->monitoring_st_operator->id ?? "") . '"
+                        data-monitoring_s_t_operator_no_st="' . ($value->monitoring_st_operator->no_st ?? "") . '"
+                        data-tim_anggaran_id="' . ($value->tim_anggaran->id ?? "") . '"
+                        data-tim_anggaran_nama="' . ($value->tim_anggaran->name ?? "") . '"
+                        data-cara_bayar_id="' . ($value->cara_bayar->id ?? "") . '"
+                        data-cara_bayar_nama="' . ($value->cara_bayar->name ?? "") . '"
+                        data-nomor_akun_nomor="' . ($value->nomor_akun->nomor ?? "") . '"
+                        data-nomor_akun_keterangan="' . ($value->nomor_akun->keterangan ?? "") . '"
+                        data-nomor_akun_id="' . ($value->nomor_akun->id ?? "") . '"
+                        data-anggaran="' . $value->anggaran . '"
+                        data-realisasi="' . $value->realisasi . '"
+                        data-type="' . $value->type . '"
+                        data-note="' . $value->note . '"
+                        data-end_date="' . ($value->monitoring_st_operator->end_date ?? "") . '"
+                        data-start_date="' . ($value->monitoring_st_operator->start_date ?? "") . '"
+                        data-lokasi="' . ($value->monitoring_st_operator->lokasi ?? "") . '"
+                        data-kegiatan="' . ($value->monitoring_st_operator->kegiatan ?? "") . '"
+                        data-toggle="tooltip"
+                        data-original-title="Edit Monitoring Anggaran">
+                        <span class="fas fa-edit"></span>
+                    </a> -->  ' . $btn_status_keuangan . $btn_kppn_sp2d . '
+                </div>',
+            ];
+        }
+
+
+        return response()->json([
+            "draw" => $request->draw,
+            "recordsTotal" => $recordsTotal,
+            "recordsFiltered" => $recordsFiltered->count(),
+            "data" => $data
+        ]);
     }
 }
