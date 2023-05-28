@@ -10,6 +10,7 @@ use App\Http\Controllers\IndukUnitKerjaController;
 use App\Http\Controllers\JabatanController;
 use App\Http\Controllers\KategoriPengawasanController;
 use App\Http\Controllers\MonitoringAnggaranController;
+use App\Http\Controllers\MonitoringKegiatanController;
 use App\Http\Controllers\MonitoringSTOperatorController;
 use App\Http\Controllers\NomorAkunController;
 use App\Http\Controllers\SessionsController;
@@ -62,6 +63,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('users', [UserController::class, 'get_datatable'])->name('users');
 		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_datatable'])->name('monitoring-st-operators');
 		Route::get('monitoring-anggarans', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans');
+		Route::get('monitoring-kegiatans', [MonitoringKegiatanController::class, 'get_datatable'])->name('monitoring-kegiatans');
 	});
 
 	Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
@@ -137,6 +139,7 @@ Route::group(['middleware' => 'auth'], function () {
 		'users' => UserController::class,
 		'monitoring-st-operators' => MonitoringSTOperatorController::class,
 		'monitoring-anggarans' => MonitoringAnggaranController::class,
+		'monitoring-kegiatans' => MonitoringKegiatanController::class,
 	]);
 
 	Route::get('/logout', [SessionsController::class, 'destroy']);
