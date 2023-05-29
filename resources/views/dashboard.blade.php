@@ -9,7 +9,7 @@
     <style>
         .slider-container {
             position: relative;
-            height: 100px;
+            min-height: 150px;
             font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
             font-size: 14px;
             color: #000;
@@ -36,7 +36,6 @@
 
         swiper-slide {
             font-size: 18px;
-            background: #fff;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -78,157 +77,113 @@
                     <div class="row align-items-center">
                         <div class="col-md-11 col-9">
                             <div class="progress">
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 50%"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar" aria-label="Basic example"
+                                    style="width: {{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}%"
+                                    aria-valuenow="{{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}"
+                                    aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-md-1 col-3 text-center">
-                            <span class="badge bg-primary">20%</span>
+                            <span
+                                class="badge bg-primary">{{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}%</span>
                         </div>
                     </div>
                     <div class="row text-sm">
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Total Anggaran</b><br />
-                            100.000.000
+                            {{ number_format($anggaran_keseluruhan->anggaran ?? 0, 0, ',', '.') }}
                         </div>
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Realisasi</b><br />
-                            30.000.000
+                            {{ number_format($realisasi, 0, ',', '.') }}
                         </div>
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Sisa</b><br />
-                            70.000.000
+                            {{ number_format(($anggaran_keseluruhan->anggaran ?? 0) - $realisasi, 0, ',', '.') }}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card z-index-2">
-                <div class="card-body p-3">
-                    <h6 class="ms-2 mb-0"> Active Users </h6>
-                    <div class="row align-items-center">
-                        <div class="col-md-10 col-9">
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 50%"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+        @foreach ($tim_anggaran as $tim)
+            <div class="col-md-6 col-12 mb-4">
+                <div class="card z-index-2">
+                    <div class="card-body p-3">
+                        <h6 class="ms-2 mb-0"> {{ $tim->name }} </h6>
+                        @php
+                            $value = 0;
+                            $divider = $tim->anggaran[0]->anggaran ?? 0;
+                            $rest = $divider;
+                            
+                            foreach ($tim->monitoring_anggaran as $monitoring) {
+                                $value += $monitoring->realisasi;
+                            }
+                            
+                            $rest -= $value;
+                        @endphp
+                        <div class="row align-items-center">
+                            <div class="col-md-10 col-9">
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" aria-label="Basic example"
+                                        style="width: {{ $divider == 0 ? 100 : ($value / $divider) * 100 }}%"
+                                        aria-valuenow="{{ $divider == 0 ? 100 : ($value / $divider) * 100 }}"
+                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-3 text-center">
+                                <span
+                                    class="badge bg-primary">{{ $divider == 0 ? 100 : ($value / $divider) * 100 }}%</span>
                             </div>
                         </div>
-                        <div class="col-md-2 col-3 text-center">
-                            <span class="badge bg-primary">20%</span>
+                        <div class="text-sm">
+                            <b>Sisa</b>: {{ number_format($rest, 0, ',', '.') }}
                         </div>
-                    </div>
-                    <div class="text-sm">
-                        <b>Sisa</b>: 60.000.000
                     </div>
                 </div>
             </div>
-        </div>
-
-        {{-- Addtional --}}
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card z-index-2">
-                <div class="card-body p-3">
-                    <h6 class="ms-2 mb-0"> Active Users </h6>
-                    <div class="row align-items-center">
-                        <div class="col-md-10 col-9">
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 50%"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-2 col-3 text-center">
-                            <span class="badge bg-primary">20%</span>
-                        </div>
-                    </div>
-                    <div class="text-sm">
-                        <b>Sisa</b>: 60.000.000
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card z-index-2">
-                <div class="card-body p-3">
-                    <h6 class="ms-2 mb-0"> Active Users </h6>
-                    <div class="row align-items-center">
-                        <div class="col-md-10 col-9">
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 50%"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-2 col-3 text-center">
-                            <span class="badge bg-primary">20%</span>
-                        </div>
-                    </div>
-                    <div class="text-sm">
-                        <b>Sisa</b>: 60.000.000
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card z-index-2">
-                <div class="card-body p-3">
-                    <h6 class="ms-2 mb-0"> Active Users </h6>
-                    <div class="row align-items-center">
-                        <div class="col-md-10 col-9">
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 50%"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                        <div class="col-md-2 col-3 text-center">
-                            <span class="badge bg-primary">20%</span>
-                        </div>
-                    </div>
-                    <div class="text-sm">
-                        <b>Sisa</b>: 60.000.000
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
-    <div class="row">
-        <div class="col-12 col-md-2">
+    <div class="row mb-5">
+        <div class="col-12 col-md-2 pb-5">
             <div class="card h-100">
-                <div class="card-body p-3">
-                    <h6 class="ms-2 mb-0"> Laporan Kegiatan </h6>
-                    <p class="mb-3 text-center text-sm">Belum Diupload</p>
-                    <h2 class="text-center">
-                        {{ $dokumen }}
-                    </h2>
+                <div class="card-body p-3 d-flex flex-column">
+                    <div>
+                        <h6 class="ms-2 mb-0"> Laporan Kegiatan </h6>
+                        <p class="mb-3 text-center text-sm">Belum Diupload</p>
+                    </div>
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h2>{{ $dokumen }}</h2>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-12 col-md-10">
-            <div class="card z-index-2">
-                <div class="card-body p-3">
-                    <h5 class="ms-2 mb-3"> Yang Dinas Hari Ini </h5>
-                    <div class="slider-container ailgn-items-center">
-                        @if (count($dinas) >= 1)
-                            <swiper-container class="mySwiper" init="false">
-                                @foreach ($dinas as $value)
-                                    @foreach ($value->users as $user)
-                                        <swiper-slide class="px-2 border">
+        <div class="col-12 col-md-10 d-flex flex-column">
+            <h5 class="ps-2 pb-3"> Yang Dinas Hari Ini </h5>
+            <div class="slider-container ailgn-items-center flex-grow-1 h-100 py-2">
+                @if (count($dinas) >= 1)
+                    <swiper-container class="mySwiper" init="false">
+                        @foreach ($dinas as $value)
+                            @foreach ($value->users as $user)
+                                <swiper-slide class="px-2 pb-5 pt-2">
+                                    <div class="card shadow-sm">
+                                        <div class="card-body d-flex flex-column">
                                             <span class="font-weight-bold">{{ $user->user->name ?? '-' }}</span>
                                             <span class="text-sm">{{ $value->kegiatan }}</span>
                                             <span class="text-sm">{{ $value->lokasi }}</span>
-                                        </swiper-slide>
-                                    @endforeach
-                                @endforeach
-                            </swiper-container>
-                        @else
-                            <div class="dinas-notfound">
-                                <img class="img-dinas-notfound" src="{{ asset('assets/img/search-not-found.png') }}"
-                                    alt="Not Found">
-                                <h6>Not Found</h6>
-                            </div>
-                        @endif
+                                        </div>
+                                    </div>
+                                </swiper-slide>
+                            @endforeach
+                        @endforeach
+                    </swiper-container>
+                @else
+                    <div class="dinas-notfound">
+                        <img class="img-dinas-notfound" src="{{ asset('assets/img/search-not-found.png') }}"
+                            alt="Not Found">
+                        <h6>Not Found</h6>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>

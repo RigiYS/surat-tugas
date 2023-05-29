@@ -20,4 +20,14 @@ class TimAnggaran extends Model
     {
         return $this->belongsTo(IndukUnitKerja::class, 'induk_unit_kerja_id', 'id');
     }
+
+    public function anggaran()
+    {
+        return $this->hasMany(TimAnggaranBulan::class, 'tim_anggaran_id', 'id');
+    }
+
+    public function monitoring_anggaran()
+    {
+        return $this->hasMany(MonitoringAnggaran::class, 'tim_anggaran_id', 'id');
+    }
 }
