@@ -15,6 +15,7 @@ use App\Http\Controllers\MonitoringSTOperatorController;
 use App\Http\Controllers\NomorAkunController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\SubKategoriPengawasanController;
+use App\Http\Controllers\TimAnggaranBulanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
 use App\Http\Controllers\UserController;
@@ -54,6 +55,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('berkas', [BerkasController::class, 'get_datatable'])->name('berkas');
 		Route::get('hari-libur', [HariLiburController::class, 'get_datatable'])->name('hari-libur');
 		Route::get('tim-anggaran', [TimAnggaranController::class, 'get_datatable'])->name('tim-anggaran');
+		Route::get('tim-anggaran-bulans', [TimAnggaranBulanController::class, 'get_datatable'])->name('tim-anggaran-bulans');
 		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_datatable'])->name('kategori-pengawasan');
 		Route::get('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'get_datatable'])->name('sub-kategori-pengawasan');
 		Route::get('nomor-akun', [NomorAkunController::class, 'get_datatable'])->name('nomor-akun');
@@ -130,6 +132,7 @@ Route::group(['middleware' => 'auth'], function () {
 		'berkas' => BerkasController::class,
 		'hari-libur' => HariLiburController::class,
 		'tim-anggaran' => TimAnggaranController::class,
+		'tim-anggaran-bulans' => TimAnggaranBulanController::class,
 		'kategori-pengawasan' => KategoriPengawasanController::class,
 		'sub-kategori-pengawasan' => SubKategoriPengawasanController::class,
 		'nomor-akun' => NomorAkunController::class,
