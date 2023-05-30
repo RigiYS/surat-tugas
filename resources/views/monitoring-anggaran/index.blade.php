@@ -99,7 +99,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('monitoring-anggaran.refresh', function() {
             datatable.ajax.reload()
         })
 

@@ -173,6 +173,7 @@ class MonitoringAnggaranController extends Controller
                         data-start_date="' . ($value->monitoring_st_operator->start_date ?? "") . '"
                         data-lokasi="' . ($value->monitoring_st_operator->lokasi ?? "") . '"
                         data-kegiatan="' . ($value->monitoring_st_operator->kegiatan ?? "") . '"
+                        data-socket-name="monitoring-anggaran"
                         data-toggle="tooltip"
                         data-original-title="Edit Monitoring Anggaran">
                         <span class="fas fa-edit"></span>

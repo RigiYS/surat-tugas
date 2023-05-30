@@ -131,7 +131,7 @@ class TimAnggaranBulanController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('tim-anggaran-bulans.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data tim anggaran bulan"
-                        data-toggle="tooltip" data-original-title="Delete Tim Anggaran">
+                        data-socket-name="tim-anggaran-bulan" data-toggle="tooltip" data-original-title="Delete Tim Anggaran">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

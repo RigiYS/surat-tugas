@@ -197,7 +197,7 @@ class UserController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('users.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data pengguna"
-                        data-toggle="tooltip" data-original-title="Delete Pengguna">
+                        data-socket-name="users" data-toggle="tooltip" data-original-title="Delete Pengguna">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

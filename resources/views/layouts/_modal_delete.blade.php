@@ -1,4 +1,4 @@
-<form action="" id="form-delete" method="POST">
+<form action="" id="form-delete" method="POST" data-socket-name="">
     @csrf
     @method('DELETE')
 </form>
@@ -10,10 +10,12 @@
             const action = $(this).data('action') || '#';
             const type = $(this).data('type') || 'data';
             const name = $(this).data('name') || 'ini';
+            const socketname = $(this).data('socket-name')
             const customTitle = $(this).data('alert-title');
             const customText = $(this).data('alert-text');
             const confirmButtonText = $(this).data('confirm-button-text');
             const cancelButtonText = $(this).data('cancel-button-text');
+            $('#form-delete').attr('data-socket-name', socketname)
             $(form).attr('action', action);
             Swal.fire({
                     icon: 'warning',
@@ -31,6 +33,9 @@
             e.preventDefault();
 
             var formData = $(this).serialize();
+            const socketname = $(this).data('socket-name')
+            console.log(socketname)
+
             $.ajax({
                 type: 'POST',
                 url: $(this).attr('action'),
@@ -44,7 +49,7 @@
                     }).then(() => {
                         $('#formModal').modal('hide')
                         $('.btn-submit').removeAttr('disabled');
-                        $('.datatable').trigger('ajax.refresh')
+                        socket.emit('new_data', `${socketname}.refresh`)
                     })
                 },
                 error: function(error) {

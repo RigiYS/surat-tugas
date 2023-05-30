@@ -13,7 +13,6 @@
     <script>
         $(document).on('click', '.btn-form-modal', function(event) {
             const name = $(this).data('name') || "";
-            const anggaran = $(this).data('anggaran') || "";
             const indukUnitId = $(this).data('induk-unit-id') || "";
             const indukUnitName = $(this).data('induk-unit-name') || "";
             const action = $(this).data('action') || "";
@@ -56,22 +55,20 @@
                 <h5 class="modal-title">Tim Anggaran</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="form-modal" action="" method="POST">
+            <form id="form-modal" action="" method="POST" data-socket-name="tim-anggaran">
                 @csrf
                 @method('PUT')
-                <div class="modal-body">
-                    <label for="induk_unit_kerja_id">Induk Unit Kerja</label>
-                    <select name="induk_unit_kerja_id" id="induk_unit_kerja_id"
-                        class="form-control w-100 induk_kerja_unit_select2">
-                    </select>
-                </div>
-                <div class="modal-body">
-                    <label for="name">Nama</label>
-                    <input type="text" name="name" id="name" class="form-control">
-                </div>
-                <div class="modal-body">
-                    <label for="anggaran">Anggaran</label>
-                    <input type="number" name="anggaran" id="anggaran" class="form-control">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <label for="induk_unit_kerja_id">Induk Unit Kerja</label>
+                        <select name="induk_unit_kerja_id" id="induk_unit_kerja_id"
+                            class="form-control w-100 induk_kerja_unit_select2">
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="name">Nama</label>
+                        <input type="text" name="name" id="name" class="form-control">
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" data-bs-dismiss="modal" class="btn btn-secondary"

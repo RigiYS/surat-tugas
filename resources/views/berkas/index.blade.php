@@ -59,7 +59,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('berkas.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

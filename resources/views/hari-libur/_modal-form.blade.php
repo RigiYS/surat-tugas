@@ -35,7 +35,7 @@
                 <h5 class="modal-title">Hari Libur</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="form-modal" action="" method="POST">
+            <form id="form-modal" action="" method="POST" data-socket-name="hari-libur">
                 @csrf
                 @method('PUT')
                 <div class="modal-body">

@@ -126,7 +126,8 @@ class AnggaranKeseluruhanController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('anggaran-keseluruhan.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data anggaran keseluruhan"
-                        data-toggle="tooltip" data-original-title="Delete Anggaran Keseluruhan">
+                        data-socket-name="anggaran-keseluruhan" data-toggle="tooltip" 
+                        data-original-title="Delete Anggaran Keseluruhan">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

@@ -61,7 +61,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('unit-kerja.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

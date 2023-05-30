@@ -138,7 +138,7 @@ class NomorAkunController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('nomor-akun.destroy', $value->id) . '"
                         data-name="' . $value->nomor . '" title="Hapus data nomor-akun"
-                        data-toggle="tooltip" data-original-title="Delete Nomor Akun">
+                        data-socket-name="nomor-akun" data-toggle="tooltip" data-original-title="Delete Nomor Akun">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

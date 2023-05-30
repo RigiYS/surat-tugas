@@ -103,7 +103,7 @@
                 <h5 class="modal-title">Pengguna</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="form-modal" action="" method="POST">
+            <form id="form-modal" action="" method="POST" data-socket-name="monitoring_st_operators">
                 @csrf
                 @method('PUT')
                 <div class="modal-body">
@@ -156,8 +156,8 @@
                 </div>
                 <div class="modal-footer d-flex justify-content-between">
                     <div>
-                        <button type="button" id="delete-action"
-                            class="btn btn-danger delete-action-button">Delete</button>
+                        <button type="button" id="delete-action" class="btn btn-danger delete-action-button"
+                            socket-name="monitoring_st_operators">Delete</button>
                     </div>
                     <div>
                         <button type="button" data-bs-dismiss="modal" class="btn btn-secondary"

@@ -55,7 +55,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('cara-bayar.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

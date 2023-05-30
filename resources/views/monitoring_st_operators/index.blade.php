@@ -84,8 +84,8 @@
         })
         cal.render()
 
-        $('.datatable').on('ajax.refresh', function() {
-            cal.refetchEvents()
+        socket.on('monitoring_st_operators.refresh', function() {
+            datatable.ajax.reload()
         })
     </script>
 @endpush

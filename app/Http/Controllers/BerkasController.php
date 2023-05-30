@@ -126,7 +126,7 @@ class BerkasController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('berkas.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data berkas"
-                        data-toggle="tooltip" data-original-title="Delete Berkas">
+                        data-socket-name="berkas" data-toggle="tooltip" data-original-title="Delete Berkas">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

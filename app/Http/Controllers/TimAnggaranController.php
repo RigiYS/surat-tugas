@@ -122,7 +122,6 @@ class TimAnggaranController extends Controller
                 $request->start + $key + 1,
                 $value->name,
                 $value->induk->name ?? '',
-                "Rp." . number_format($value->anggaran, 0, ',', '.'),
                 $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
@@ -136,7 +135,7 @@ class TimAnggaranController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('tim-anggaran.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data tim-anggaran"
-                        data-toggle="tooltip" data-original-title="Delete Tim Anggaran">
+                        data-socket-name="tim-anggaran" data-toggle="tooltip" data-original-title="Delete Tim Anggaran">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

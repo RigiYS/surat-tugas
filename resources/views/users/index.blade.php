@@ -89,7 +89,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('users.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

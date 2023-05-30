@@ -55,7 +55,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('induk-unit-kerja.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

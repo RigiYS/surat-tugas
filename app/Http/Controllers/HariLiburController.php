@@ -126,7 +126,7 @@ class HariLiburController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('hari-libur.destroy', $value->id) . '"
                         data-name="' . $value->tanggal . '" title="Hapus data hari libur"
-                        data-toggle="tooltip" data-original-title="Delete Hari Libur">
+                        data-socket-name="hari-libur" data-toggle="tooltip" data-original-title="Delete Hari Libur">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

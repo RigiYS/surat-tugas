@@ -125,7 +125,7 @@ class SubKategoriPengawasanController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('sub-kategori-pengawasan.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data sub-kategori-pengawasan"
-                        data-toggle="tooltip" data-original-title="Delete Sub Kategori Pengawasan">
+                        data-socket-name="sub-kategori-pengawasan" data-toggle="tooltip" data-original-title="Delete Sub Kategori Pengawasan">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

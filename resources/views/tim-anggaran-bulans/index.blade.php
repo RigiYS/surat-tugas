@@ -69,7 +69,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('tim-anggaran-bulans.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

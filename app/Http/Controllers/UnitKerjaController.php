@@ -135,7 +135,7 @@ class UnitKerjaController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('unit-kerja.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data unit-kerja"
-                        data-toggle="tooltip" data-original-title="Delete Unit Kerja">
+                        data-socket-name="unit-kerja" data-toggle="tooltip" data-original-title="Delete Unit Kerja">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

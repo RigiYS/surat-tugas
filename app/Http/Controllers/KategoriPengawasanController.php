@@ -133,7 +133,8 @@ class KategoriPengawasanController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('kategori-pengawasan.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data kategori-pengawasan"
-                        data-toggle="tooltip" data-original-title="Delete Kategori Pengawasan">
+                        data-socket-name="kategori-pengawasan" data-toggle="tooltip" 
+                        data-original-title="Delete Kategori Pengawasan">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

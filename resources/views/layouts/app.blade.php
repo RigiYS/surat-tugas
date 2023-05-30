@@ -58,6 +58,7 @@
     <script src="../assets/js/plugins/sweetalert.min.js"></script>
     <script src="../assets/js/plugins/jquery.min.js"></script>
     <script src="{{ asset('assets/js/custom.js') }}"></script>
+    <script src="{{ asset('assets/plugins/socketio/socketio.min.js') }}"></script>
     @stack('dashboard')
     <script>
         var win = navigator.platform.indexOf('Win') > -1;
@@ -84,12 +85,15 @@
             })
         @endif
 
+        socket = io("{{ config('app.socket_url') }}");
+
         $(document).on('submit', '#form-modal', function(e) {
             e.preventDefault();
 
             const form = $('#form-modal')[0];
             const formData = new FormData(form);
-            console.log(formData)
+
+            const socketname = $(this).data('socket-name')
 
             $('.btn-submit').attr('disabled', 'disabled');
             $.ajax({
@@ -106,8 +110,9 @@
                         confirmButtonColor: '#3085d6',
                     }).then(() => {
                         $('#formModal').modal('hide')
-                        $('.btn-submit').removeAttr('disabled');
-                        $('.datatable').trigger('ajax.refresh')
+                        $('.btn-submit').removeAttr('disabled')
+
+                        socket.emit('new_data', `${socketname}.refresh`)
                     })
                 },
                 error: function(error) {

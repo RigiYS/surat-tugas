@@ -33,7 +33,7 @@
                 <h5 class="modal-title">Cara Bayar</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="form-modal" action="" method="POST">
+            <form id="form-modal" action="" method="POST" data-socket-name="cara-bayar">
                 @csrf
                 @method('PUT')
                 <div class="modal-body">

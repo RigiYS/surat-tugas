@@ -59,7 +59,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('anggaran-keseluruhan.refresh', function() {
             datatable.ajax.reload()
         })
     </script>

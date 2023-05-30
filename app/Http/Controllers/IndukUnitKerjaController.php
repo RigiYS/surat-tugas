@@ -132,7 +132,8 @@ class IndukUnitKerjaController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('induk-unit-kerja.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data induk kerja"
-                        data-toggle="tooltip" data-original-title="Delete Induk Unit Kerja">
+                        data-socket-name="induk-unit-kerja" data-toggle="tooltip" 
+                        data-original-title="Delete Induk Unit Kerja">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',

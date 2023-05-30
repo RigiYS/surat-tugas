@@ -34,10 +34,6 @@
                     orderable: false
                 },
                 {
-                    name: 'anggaran',
-                    class: 'text-center',
-                },
-                {
                     name: 'user.name',
                     class: 'text-center',
                     searchable: false,
@@ -65,7 +61,7 @@
             responsive: true,
         });
 
-        $('.datatable').bind('ajax.refresh', function() {
+        socket.on('tim-anggaran.refresh', function() {
             datatable.ajax.reload()
         })
     </script>
@@ -101,9 +97,6 @@
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Induk Anggaran</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Anggaran</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Dibuat Oleh</th>

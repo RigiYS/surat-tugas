@@ -135,7 +135,8 @@ class JabatanController extends Controller
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('jabatan.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data jabatan"
-                        data-toggle="tooltip" data-original-title="Delete Jabatan">
+                        data-socket-name="jabatan" data-toggle="tooltip" 
+                        data-original-title="Delete Jabatan">
                         <span class="fas fa-trash"></span>
                     </a>
                 </div>',
