@@ -43,6 +43,9 @@ class MonitoringSTOperatorController extends Controller
         $users = $data['user_ids'];
         unset($data['user_ids']);
 
+        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date']);
+        if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
+
         try {
             DB::beginTransaction();
             $data['file_undangan'] = FileHelper::upload_file($request, null, 'file_undangan');
@@ -68,6 +71,19 @@ class MonitoringSTOperatorController extends Controller
         return response()->json(['success' => __('form.add_success')]);
     }
 
+    private function checkUserIsExistInTheDate($user_ids, $start_date, $end_date, $monitoring_s_t_operator_id = null)
+    {
+        return MonitoringSTOperatorUsers::whereIn('user_id', $user_ids)->whereHas('monitoring_operator', function ($q) use ($start_date, $end_date, $monitoring_s_t_operator_id) {
+            $q->whereRaw(DB::raw("('{$start_date}' BETWEEN start_date AND end_date
+            OR '{$end_date}' BETWEEN start_date AND end_date
+            OR start_date BETWEEN '{$start_date}' AND '{$end_date}'
+            OR end_date BETWEEN '{$start_date}' AND '{$end_date}')"));
+            if ($monitoring_s_t_operator_id != null) {
+                $q->where('monitoring_s_t_operator_id', '!=', $monitoring_s_t_operator_id);
+            }
+        })->exists();
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
@@ -88,6 +104,9 @@ class MonitoringSTOperatorController extends Controller
 
         $users = $data['user_ids'];
         unset($data['user_ids']);
+
+        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $monitoring_s_t_operator->id);
+        if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
 
         try {
             DB::beginTransaction();

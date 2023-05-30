@@ -21,6 +21,40 @@
                 </a>
             </li>
             <li class="nav-item mt-3">
+                <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">SURAT TUGAS</h6>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ Request::is('monitoring-st-operators') ? 'active' : '' }}"
+                    href="{{ url('monitoring-st-operators') }}">
+                    <div
+                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                        <span
+                            class="fa fa-home{{ Request::is('monitoring-st-operators') ? ' text-white' : '' }}"></span>
+                    </div>
+                    <span class="nav-link-text ms-1">Monitoring Operator</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ Request::is('monitoring-anggarans') ? 'active' : '' }}"
+                    href="{{ url('monitoring-anggarans') }}">
+                    <div
+                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                        <span class="fa fa-home{{ Request::is('monitoring-anggarans') ? ' text-white' : '' }}"></span>
+                    </div>
+                    <span class="nav-link-text ms-1">Monitoring Anggaran</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ Request::is('monitoring-kegiatans') ? 'active' : '' }}"
+                    href="{{ url('monitoring-kegiatans') }}">
+                    <div
+                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                        <span class="fa fa-home{{ Request::is('monitoring-kegiatans') ? ' text-white' : '' }}"></span>
+                    </div>
+                    <span class="nav-link-text ms-1">Monitoring Kegiatan</span>
+                </a>
+            </li>
+            <li class="nav-item mt-3">
                 <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Master Data</h6>
             </li>
             <li class="nav-item mt-2">
@@ -111,15 +145,6 @@
                     <span class="nav-link-text ms-1">Nomor Akun</span>
                 </a>
             </li>
-            {{-- <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('users') ? 'active' : '' }}" href="{{ route('users.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">User</span>
-                </a>
-            </li> --}}
             <li class="nav-item mt-2">
                 <a class="nav-link {{ Request::is('asal-surat') ? 'active' : '' }}"
                     href="{{ route('asal-surat.index') }}">
@@ -158,9 +183,6 @@
                     </div>
                     <span class="nav-link-text ms-1">Pengguna</span>
                 </a>
-            </li>
-            <li class="nav-item mt-3">
-                <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Account pages</h6>
             </li>
         </ul>
     </div>
