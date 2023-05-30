@@ -12,3 +12,17 @@ function convertMysqlDateToDateID(value) {
 
     return `${da}-${mo}-${ye}`;
 }
+
+const formatCurrency = function (nilai, prefix = "Rp ", separator = ".") {
+    const number_string = nilai.toString();
+    const sisa = number_string.length % 3;
+    const ribuan = number_string.substr(sisa).match(/\d{3}/g);
+    let rupiah = number_string.substr(0, sisa);
+
+    if (ribuan) {
+        const sep = sisa ? separator : "";
+        rupiah += sep + ribuan.join(".");
+    }
+
+    return prefix + rupiah;
+};

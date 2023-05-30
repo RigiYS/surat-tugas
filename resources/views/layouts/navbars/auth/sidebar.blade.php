@@ -29,7 +29,7 @@
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
                         <span
-                            class="fa fa-home{{ Request::is('monitoring-st-operators') ? ' text-white' : '' }}"></span>
+                            class="fa fa-laptop{{ Request::is('monitoring-st-operators') ? ' text-white' : '' }}"></span>
                     </div>
                     <span class="nav-link-text ms-1">Monitoring Operator</span>
                 </a>
@@ -39,7 +39,7 @@
                     href="{{ url('monitoring-anggarans') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home{{ Request::is('monitoring-anggarans') ? ' text-white' : '' }}"></span>
+                        <span class="fa fa-laptop{{ Request::is('monitoring-anggarans') ? ' text-white' : '' }}"></span>
                     </div>
                     <span class="nav-link-text ms-1">Monitoring Anggaran</span>
                 </a>
@@ -49,7 +49,8 @@
                     href="{{ url('monitoring-kegiatans') }}">
                     <div
                         class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-home{{ Request::is('monitoring-kegiatans') ? ' text-white' : '' }}"></span>
+                        <span
+                            class="fa fa-laptop{{ Request::is('monitoring-kegiatans') ? ' text-white' : '' }}"></span>
                     </div>
                     <span class="nav-link-text ms-1">Monitoring Kegiatan</span>
                 </a>

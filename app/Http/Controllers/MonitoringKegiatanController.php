@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Helpers\FileHelper;
 use App\Http\Requests\MonitoringKegiatanRequest;
 use App\Models\MonitoringKegiatan;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+
+use DB;
+use Exception;
 
 class MonitoringKegiatanController extends Controller
 {
@@ -95,23 +97,30 @@ class MonitoringKegiatanController extends Controller
 
     public function get_datatable(Request $request)
     {
-        $monitoring_anggaran = MonitoringKegiatan::with(['monitoring_st_operator'])->select('*')->skip($request->start)->take($request->length);
+        $monitoring_kegiatan = MonitoringKegiatan::with(['monitoring_st_operator'])->select('*')->skip($request->start)->take($request->length);
         $recordsFiltered = MonitoringKegiatan::select('*');
         if ((int) $request->order[0]['column'] > 0) {
             foreach ($request->order[0]['column'] as $i => $value) {
-                $monitoring_anggaran->orderBy($request->order[$i]['column'], $request->order[$i]['dir']);
+                $monitoring_kegiatan->orderBy($request->order[$i]['column'], $request->order[$i]['dir']);
             }
         }
         foreach ($request->columns as $key => $value) {
             if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;
-            $monitoring_anggaran->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+            $monitoring_kegiatan->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
             $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+        }
+
+        if ($request->has('bulan')) {
+            $bulan = $request->bulan;
+            $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($bulan) {
+                $q->whereRaw(DB::raw("MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan}"));
+            });
         }
 
         $recordsTotal = MonitoringKegiatan::count();
 
         $data = [];
-        foreach ($monitoring_anggaran->get() as $key => $value) {
+        foreach ($monitoring_kegiatan->get() as $key => $value) {
             $btn_undangan = $value->monitoring_st_operator->file_undangan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_undangan/' . $value->monitoring_st_operator->file_undangan) . "'><span class='fa fa-download'></span> Undangan</a>" : '';
             $btn_st = $value->monitoring_st_operator->file_st ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_st/' . $value->monitoring_st_operator->file_st) . "'><span class='fa fa-download'></span> ST</a>" : '';
             $btn_kegiatan = $value->file_kegiatan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_kegiatan/' . $value->file_kegiatan) . "'><span class='fa fa-download'></span> LapKeg</a>" : '';

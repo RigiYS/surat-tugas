@@ -24,7 +24,6 @@ class TimAnggaranRequest extends FormRequest
         return [
             'name' => 'required',
             'induk_unit_kerja_id' => 'required',
-            'anggaran' => 'numeric|required',
         ];
     }
 }

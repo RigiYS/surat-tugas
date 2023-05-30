@@ -19,8 +19,6 @@ use App\Http\Controllers\TimAnggaranBulanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
 use App\Http\Controllers\UserController;
-use App\Models\MonitoringAnggaran;
-use App\Models\MonitoringSTOperator;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -46,6 +44,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_api'])->name('monitoring-st-operators');
 		Route::get('nomor-akun', [NomorAkunController::class, 'get_api'])->name('nomor-akun');
 		Route::get('cara-bayar', [CaraBayarController::class, 'get_api'])->name('cara-bayar');
+		Route::get('monitoring-anggaran/get_info_per_pic/{id}', [MonitoringAnggaranController::class, 'get_info_per_pic'])->name('monitoring-anggaran.get_info_per_pic');
 	});
 
 	Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {

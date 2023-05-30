@@ -25,14 +25,14 @@ class HomeController extends Controller
                 $q->where('year', date('Y', strtotime($date)));
             }, 'monitoring_anggaran' => function ($q) use ($date) {
                 $q->whereHas('monitoring_st_operator', function ($q) use ($date) {
-                    DB::raw("'$date' BETWEEN start_date AND end_date");
+                    $q->whereRaw(DB::raw("MONTH('$date') BETWEEN MONTH(start_date) AND MONTH(end_date)"));
                 });
             },
         ])->get();
 
         $anggaran_keseluruhan = AnggaranKeseluruhan::where('bulan', date('n', strtotime($date)))->first();
         $realisasi = MonitoringAnggaran::whereHas('monitoring_st_operator', function ($q) use ($date) {
-            DB::raw("'$date' BETWEEN start_date AND end_date");
+            $q->whereRaw(DB::raw("MONTH('$date') BETWEEN MONTH(start_date) AND MONTH(end_date)"));
         })->sum('realisasi');
 
         return view('dashboard', compact('dinas', 'dokumen', 'tim_anggaran', 'anggaran_keseluruhan', 'realisasi'));

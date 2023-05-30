@@ -18,7 +18,6 @@
             const action = $(this).data('action') || "";
 
             $('#name').val(name);
-            $('#anggaran').val(anggaran);
             $('#induk_unit_kerja_id').html(`<option value="${indukUnitId}" selected>${indukUnitName}</option>`);
             $('#form-modal').attr('action', action);
 
@@ -58,16 +57,18 @@
             <form id="form-modal" action="" method="POST" data-socket-name="tim-anggaran">
                 @csrf
                 @method('PUT')
-                <div class="row">
-                    <div class="col-12 col-md-6">
-                        <label for="induk_unit_kerja_id">Induk Unit Kerja</label>
-                        <select name="induk_unit_kerja_id" id="induk_unit_kerja_id"
-                            class="form-control w-100 induk_kerja_unit_select2">
-                        </select>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <label for="name">Nama</label>
-                        <input type="text" name="name" id="name" class="form-control">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="induk_unit_kerja_id">Induk Unit Kerja</label>
+                            <select name="induk_unit_kerja_id" id="induk_unit_kerja_id"
+                                class="form-control w-100 induk_kerja_unit_select2">
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="name">Nama</label>
+                            <input type="text" name="name" id="name" class="form-control">
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">

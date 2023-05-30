@@ -9,7 +9,7 @@ class TimAnggaranBulan extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['month', 'year', 'anggaran'];
+    protected $fillable = ['tim_anggaran_id', 'month', 'year', 'anggaran'];
 
     public function tim_anggaran()
     {

@@ -66,6 +66,13 @@
         socket.on('monitoring-kegiatan.refresh', function() {
             datatable.ajax.reload()
         })
+
+        $('#filter-kegiatan').on('submit', function(e) {
+            e.preventDefault();
+            const bulan = $('#filter-bulan').val()
+
+            datatable.ajax.url(`{{ route('datatable.monitoring-kegiatans') }}?bulan=${bulan}`).load()
+        })
     </script>
 @endpush
 
@@ -86,6 +93,20 @@
                         </div>
                     </div>
                     <div class="card-body pb-2 pb-3">
+                        <form action="" id="filter-kegiatan"
+                            class="d-flex px-0 px-md-5 mx-0 mx-md-5 mb-5 align-items-end gap-2">
+                            <div>
+                                <label for="filter-bulan">Bulan</label>
+                                <select id="filter-bulan" class="form-select select2 w-100" name="bulan">
+                                    @for ($i = 1; $i <= 12; $i++)
+                                        <option value="{{ $i }}"{{ (int) date('m') === $i ? ' selected' : '' }}>
+                                            {{ date('F', strtotime("2001-{$i}-01")) }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary mb-0">Filter</button>
+                        </form>
                         <div class="table-responsive">
                             <table class="table align-items-center mb-0 text-sm datatable">
                                 <thead class="bg-dark">

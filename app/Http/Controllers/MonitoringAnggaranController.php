@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MonitoringAnggaranRequest;
 use App\Http\Requests\MonitoringAnggaranStatusRequest;
 use App\Models\MonitoringAnggaran;
+use App\Models\TimAnggaranBulan;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -127,6 +128,23 @@ class MonitoringAnggaranController extends Controller
             $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
         }
 
+        if ($request->has('tim_anggaran_id')) {
+            $tim_anggaran_id = $request->tim_anggaran_id;
+            $monitoring_anggaran->whereHas('tim_anggaran', function ($q) use ($tim_anggaran_id) {
+                $q->where('tim_anggaran_id', $tim_anggaran_id);
+            });
+            $recordsFiltered->whereHas('tim_anggaran', function ($q) use ($tim_anggaran_id) {
+                $q->where('tim_anggaran_id', $tim_anggaran_id);
+            });
+        } else {
+            return response()->json([
+                "draw" => $request->draw,
+                "recordsTotal" => 0,
+                "recordsFiltered" => 0,
+                "data" => []
+            ]);
+        }
+
         $recordsTotal = MonitoringAnggaran::count();
 
         $data = [];
@@ -189,5 +207,16 @@ class MonitoringAnggaranController extends Controller
             "recordsFiltered" => $recordsFiltered->count(),
             "data" => $data
         ]);
+    }
+
+    public function get_info_per_pic($id)
+    {
+        $realisasi = MonitoringAnggaran::whereHas('tim_anggaran', function ($q) use ($id) {
+            $q->where('id', $id);
+        })->sum('realisasi');
+
+        $anggaran = TimAnggaranBulan::where('tim_anggaran_id', $id)->sum('anggaran');
+
+        return response()->json(['realisasi' => $realisasi, 'anggaran' => $anggaran]);
     }
 }
