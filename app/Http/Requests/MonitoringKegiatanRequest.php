@@ -24,6 +24,7 @@ class MonitoringKegiatanRequest extends FormRequest
     public function rules()
     {
         return [
+            'tim_anggaran_id' => 'required',
             'monitoring_s_t_operator_id' => 'required',
             'file_kegiatan' => 'nullable|mimes:png,jpg,pdf',
         ];

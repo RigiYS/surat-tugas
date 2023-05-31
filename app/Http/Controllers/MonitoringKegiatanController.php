@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Helpers\FileHelper;
 use App\Http\Requests\MonitoringKegiatanRequest;
 use App\Models\MonitoringKegiatan;
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -97,6 +99,19 @@ class MonitoringKegiatanController extends Controller
 
     public function get_datatable(Request $request)
     {
+        $userId = auth()->user()->id;
+        $roles = Role::whereIn('name', [Role::TYPE['inspectorat'], Role::TYPE['User']])->where('user_id', $userId)->get();
+        $is_inspectorat = false;
+        $is_user = false;
+
+        foreach ($roles as $role) {
+            if ($role === Role::TYPE['inspectorat']) {
+                $is_inspectorat = true;
+            } else if ($role === Role::TYPE['User']) {
+                $is_user = true;
+            }
+        }
+
         $monitoring_kegiatan = MonitoringKegiatan::with(['monitoring_st_operator'])->select('*')->skip($request->start)->take($request->length);
         $recordsFiltered = MonitoringKegiatan::select('*');
         if ((int) $request->order[0]['column'] > 0) {
@@ -110,11 +125,36 @@ class MonitoringKegiatanController extends Controller
             $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
         }
 
-        if ($request->has('bulan')) {
-            $bulan = $request->bulan;
-            $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($bulan) {
+        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($request, $userId, $is_inspectorat, $is_user) {
+            if ($request->has('bulan')) {
+                $bulan = $request->bulan;
                 $q->whereRaw(DB::raw("MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan}"));
-            });
+            }
+
+            if (!$is_inspectorat && $is_user) {
+                $q->whereHas('users', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                });
+            }
+        });
+
+        $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($request, $userId, $is_inspectorat, $is_user) {
+            if ($request->has('bulan')) {
+                $bulan = $request->bulan;
+                $q->whereRaw(DB::raw("MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan}"));
+            }
+
+            if (!$is_inspectorat && $is_user) {
+                $q->whereHas('users', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                });
+            }
+        });
+
+
+        if ($request->has('tim_anggaran_id')) {
+            $monitoring_kegiatan->where('tim_anggaran_id', $request->tim_anggaran_id);
+            $recordsFiltered->where('tim_anggaran_id', $request->tim_anggaran_id);
         }
 
         $recordsTotal = MonitoringKegiatan::count();

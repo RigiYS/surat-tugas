@@ -1,7 +1,84 @@
 @extends('layouts.user_type.auth')
 
+@section('content')
+    <main class="main-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card mx-4 mb-4">
+                    <div class="pb-0 card-header">
+                        <div class="flex-row d-flex justify-content-between">
+                            <div>
+                                <h5>Data Monitoring Kegiatan</h5>
+                            </div>
+                            <button data-action="{{ route('monitoring-kegiatans.store') }}"
+                                class="btn btn-sm btn-form-modal bg-gradient-primary">
+                                <span class="fa fa-plus"></span> Tambah Data
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body pb-2 pb-3">
+                        <form action="" id="filter-kegiatan"
+                            class="d-flex px-0 px-md-5 mx-0 mx-md-5 mb-5 align-items-end gap-2">
+                            <div>
+                                <label for="tim_anggaran_id">PIC</label>
+                                <select name="tim_anggaran_id" id="filter-tim_anggaran_id"
+                                    class="form-control w-100 filter-tim_anggaran_id">
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-bulan">Bulan</label>
+                                <select id="filter-bulan" class="form-select select2 w-100" name="bulan">
+                                    @for ($i = 1; $i <= 12; $i++)
+                                        <option value="{{ $i }}"{{ (int) date('m') === $i ? ' selected' : '' }}>
+                                            {{ date('F', strtotime("2001-{$i}-01")) }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary mb-0">Filter</button>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="table align-items-center mb-0 text-sm datatable">
+                                <thead class="bg-dark">
+                                    <tr>
+                                        <th
+                                            class="ps-4 text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            No</th>
+                                        <th
+                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            Nomor ST</th>
+                                        <th
+                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            Tanggal Mulai</th>
+                                        <th
+                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            Tanggal Selesai</th>
+                                        <th
+                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            Kegiatan</th>
+                                        <th class="text-uppercase text-secondary text-center text-xxs opacity-7 px-0">Aksi
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    @include('monitoring-kegiatan._modal-form')
+                    @include('layouts._modal_delete')
+                </div>
+            </div>
+        </div>
+    </main>
+@endsection
+
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatable/datatable.min.css') }}">
+    <style>
+        .filter-tim_anggaran_id {
+            min-width: 200px;
+        }
+    </style>
 @endpush
 
 @push('scripts')
@@ -67,77 +144,29 @@
             datatable.ajax.reload()
         })
 
-        $('#filter-kegiatan').on('submit', function(e) {
+        $('#filter-kegiatan').on('submit', async function(e) {
             e.preventDefault();
-            const bulan = $('#filter-bulan').val()
+            Swal.fire({
+                title: 'Fetching data from server!',
+                didOpen: () => {
+                    Swal.showLoading()
+                }
+            })
 
-            datatable.ajax.url(`{{ route('datatable.monitoring-kegiatans') }}?bulan=${bulan}`).load()
+            const bulan = $('#filter-bulan').val()
+            const tim_anggaran_id = $('#filter-tim_anggaran_id').val()
+
+            await datatable.ajax.url(
+                `{{ route('datatable.monitoring-kegiatans') }}?bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`
+            ).load(() => Swal.close())
+        })
+
+        $('#filter-tim_anggaran_id').select2({
+            placeholder: 'PIC',
+            ajax: {
+                url: '{{ route('api.tim-anggaran') }}',
+                dataType: 'json'
+            }
         })
     </script>
 @endpush
-
-@section('content')
-    <main class="main-content">
-        <div class="row">
-            <div class="col-12">
-                <div class="card mx-4 mb-4">
-                    <div class="pb-0 card-header">
-                        <div class="flex-row d-flex justify-content-between">
-                            <div>
-                                <h5>Data Monitoring Kegiatan</h5>
-                            </div>
-                            <button data-action="{{ route('monitoring-kegiatans.store') }}"
-                                class="btn btn-sm btn-form-modal bg-gradient-primary">
-                                <span class="fa fa-plus"></span> Tambah Data
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card-body pb-2 pb-3">
-                        <form action="" id="filter-kegiatan"
-                            class="d-flex px-0 px-md-5 mx-0 mx-md-5 mb-5 align-items-end gap-2">
-                            <div>
-                                <label for="filter-bulan">Bulan</label>
-                                <select id="filter-bulan" class="form-select select2 w-100" name="bulan">
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}"{{ (int) date('m') === $i ? ' selected' : '' }}>
-                                            {{ date('F', strtotime("2001-{$i}-01")) }}
-                                        </option>
-                                    @endfor
-                                </select>
-                            </div>
-                            <button type="submit" class="btn btn-primary mb-0">Filter</button>
-                        </form>
-                        <div class="table-responsive">
-                            <table class="table align-items-center mb-0 text-sm datatable">
-                                <thead class="bg-dark">
-                                    <tr>
-                                        <th
-                                            class="ps-4 text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            No</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Nomor ST</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Tanggal Mulai</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Tanggal Selesai</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Kegiatan</th>
-                                        <th class="text-uppercase text-secondary text-center text-xxs opacity-7 px-0">Aksi
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
-                        </div>
-                    </div>
-                    @include('monitoring-kegiatan._modal-form')
-                    @include('layouts._modal_delete')
-                </div>
-            </div>
-        </div>
-    </main>
-@endsection

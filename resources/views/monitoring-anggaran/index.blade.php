@@ -281,13 +281,6 @@
                 method: 'GET',
                 success: function(response) {
                     Swal.close()
-                    Swal.fire({
-                        title: response.error ? 'Error!' : 'Success!',
-                        text: response.error || response.success || response.message,
-                        icon: response.error ? 'error' : 'success',
-                        confirmButtonColor: '#3085d6',
-                    })
-
                     if (response.anggaran >= 0 && response.realisasi >= 0) {
                         $('#anggaran').val(formatCurrency(response.anggaran))
                         $('#realisasi').val(formatCurrency(response.realisasi))

@@ -14,6 +14,8 @@
         $(document).on('click', '.btn-form-modal', function(event) {
             const monitoringSTOperatorId = $(this).data('monitoring_s_t_operator_id') || "",
                 monitoringSTOperatorNoST = $(this).data('monitoring_s_t_operator_no_st') || "",
+                timAnggaranId = $(this).data('tim_anggaran_id') || "",
+                timAnggaranNama = $(this).data('tim_anggaran_nama') || "",
                 start_date = $(this).data('start_date') || "",
                 end_date = $(this).data('end_date') || "",
                 kegiatan = $(this).data('kegiatan') || "",
@@ -27,6 +29,7 @@
             $('#monitoring_s_t_operator_id').html(
                 `<option value="${monitoringSTOperatorId}" selected>${monitoringSTOperatorNoST} - ${kegiatan}</option>`
             );
+            $('#tim_anggaran_id').html(`<option value="${timAnggaranId}" selected>${timAnggaranNama}</option>`);
             $('#form-modal').attr('action', action);
             $('#start_date').val(`${date_start}`)
             $('#end_date').val(`${date_end}`)
@@ -72,6 +75,15 @@
             $('#lokasi').val(lokasi)
             $('#kegiatan').val(kegiatan)
         })
+        $('.tim_anggaran_id_select2').select2({
+            placeholder: 'PIC',
+            dropdownParent: $('.modal'),
+            ajax: {
+                url: '{{ route('api.tim-anggaran') }}',
+                dataType: 'json'
+                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+            }
+        })
     </script>
 @endpush
 
@@ -88,6 +100,12 @@
                 @method('PUT')
                 <div class="modal-body">
                     <div class="row">
+                        <div class="col-md-6 col-12">
+                            <label for="tim_anggaran_id">PIC</label>
+                            <select name="tim_anggaran_id" id="tim_anggaran_id"
+                                class="form-control w-100 tim_anggaran_id_select2">
+                            </select>
+                        </div>
                         <div class="col-md-6 col-12">
                             <label for="monitoring_s_t_operator_id">No ST</label>
                             <select name="monitoring_s_t_operator_id" id="monitoring_s_t_operator_id"
