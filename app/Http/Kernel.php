@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'monitoring-kegiatan' => \App\Http\Middleware\MonitoringKegiatanMiddleware::class,
         'form-monitoring-kegiatan' => \App\Http\Middleware\FormMonitoringKegiatanMiddleware::class,
         'form-monitoring' => \App\Http\Middleware\FormMonitoringMiddleware::class,
+        'monitoring-anggaran-user' => \App\Http\Middleware\MonitoringAnggaranUserMiddleware::class,
     ];
 }

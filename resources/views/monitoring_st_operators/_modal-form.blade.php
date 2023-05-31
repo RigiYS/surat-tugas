@@ -166,7 +166,8 @@
                 <div class="modal-footer d-flex justify-content-between">
                     <div>
                         @can('form-monitoring')
-                            <button type="button" id="delete-action" class="btn btn-danger delete-action-button"
+                            <button type="button" id="delete-action" data-socket-name="monitoring_st_operators"
+                                class="btn btn-danger delete-action-button"
                                 socket-name="monitoring_st_operators">Delete</button>
                         @endcan
                     </div>

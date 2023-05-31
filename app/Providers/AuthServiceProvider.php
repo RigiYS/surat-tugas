@@ -37,6 +37,10 @@ class AuthServiceProvider extends ServiceProvider
             return $user->roles->contains('name', Role::TYPE['operator']);
         });
 
+        Gate::define('monitoring-anggaran', function (User $user) {
+            return $user->roles->contains('name', Role::TYPE['operator']);
+        });
+
         Gate::define('monitoring-kegiatan', function (User $user) {
             return $user->roles->contains('name', Role::TYPE['inspectorat']) ||  $user->roles->contains('name', Role::TYPE['User']);
         });

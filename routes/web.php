@@ -63,7 +63,8 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar')->middleware('master-data');
 		Route::get('users', [UserController::class, 'get_datatable'])->name('users')->middleware('master-data');
 		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_datatable'])->name('monitoring-st-operators');
-		Route::get('monitoring-anggarans', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans');
+		Route::get('monitoring-anggarans', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans')->middleware('monitoring-anggaran-user');
+		Route::get('monitoring-anggaran-users', [MonitoringAnggaranController::class, 'get_datatable_user'])->name('monitoring-anggaran-users');
 		Route::get('monitoring-kegiatans', [MonitoringKegiatanController::class, 'get_datatable'])->name('monitoring-kegiatans');
 	});
 
@@ -115,7 +116,7 @@ Route::group(['middleware' => 'auth'], function () {
 		Route::delete('monitoring-anggarans', [MonitoringAnggaranController::class, 'destroy'])->name('monitoring-anggarans');
 	});
 
-	Route::put('monitoring-anggarans/detail/{id}/status', [MonitoringAnggaranController::class, 'update_status'])->name('monitoring-anggarans.update_status');
+	Route::put('monitoring-anggarans/detail/{id}/status', [MonitoringAnggaranController::class, 'update_status'])->name('monitoring-anggarans.update_status')->middleware('form-monitoring');
 
 	Route::get('refresh-csrf', function () {
 		return csrf_token();
@@ -140,7 +141,8 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::resource('users', UserController::class);
 	Route::resource('monitoring-st-operators', MonitoringSTOperatorController::class)->except('store', 'update');
 	Route::resource('monitoring-st-operators', MonitoringSTOperatorController::class)->only('store', 'update')->middleware('form-monitoring');
-	Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->except('store', 'update');
+	Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->except('store', 'update')->middleware('monitoring-anggaran-user');
+	Route::get('monitoring-anggaran-users', [MonitoringAnggaranController::class, 'index_user'])->name('monitoring-anggaran-users.index');
 	Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->only('store', 'update')->middleware('form-monitoring');
 	Route::resource('monitoring-kegiatans', MonitoringKegiatanController::class)->middleware('monitoring-kegiatan');
 

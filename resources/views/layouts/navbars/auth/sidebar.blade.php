@@ -34,16 +34,31 @@
                     <span class="nav-link-text ms-1">Monitoring Operator</span>
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link {{ Request::is('monitoring-anggarans') ? 'active' : '' }}"
-                    href="{{ url('monitoring-anggarans') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-laptop{{ Request::is('monitoring-anggarans') ? ' text-white' : '' }}"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Monitoring Anggaran</span>
-                </a>
-            </li>
+            @can('monitoring-anggaran')
+                <li class="nav-item">
+                    <a class="nav-link {{ Request::is('monitoring-anggarans') ? 'active' : '' }}"
+                        href="{{ url('monitoring-anggarans') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-laptop{{ Request::is('monitoring-anggarans') ? ' text-white' : '' }}"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Monitoring Anggaran</span>
+                    </a>
+                </li>
+            @endcan
+            @cannot('monitoring-anggaran')
+                <li class="nav-item">
+                    <a class="nav-link {{ Request::is('monitoring-anggaran-users') ? 'active' : '' }}"
+                        href="{{ url('monitoring-anggaran-users') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span
+                                class="fa fa-laptop{{ Request::is('monitoring-anggaran-users') ? ' text-white' : '' }}"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Monitoring Anggaran</span>
+                    </a>
+                </li>
+            @endcannot
             @can('monitoring-kegiatan')
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('monitoring-kegiatans') ? 'active' : '' }}"
