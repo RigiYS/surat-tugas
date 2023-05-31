@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\MonitoringKegiatan;
+use App\Models\MonitoringSTOperator;
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -25,6 +29,25 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::define('master-data', function (User $user) {
+            return $user->roles->contains('name', Role::TYPE['operator']);
+        });
+
+        Gate::define('form-monitoring', function (User $user) {
+            return $user->roles->contains('name', Role::TYPE['operator']);
+        });
+
+        Gate::define('monitoring-kegiatan', function (User $user) {
+            return $user->roles->contains('name', Role::TYPE['inspectorat']) ||  $user->roles->contains('name', Role::TYPE['User']);
+        });
+
+        Gate::define('form-monitoring-kegiatan', function (User $user, MonitoringSTOperator $data) {
+            if ($user->roles->contains('name', Role::TYPE['inspectorat'])) {
+                return true;
+            } else if ($user->roles->contains('name', Role::TYPE['User']) === $data->users->contains('user_id', $user->id)) {
+                return true;
+            }
+            return false;
+        });
     }
 }

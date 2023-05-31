@@ -44,147 +44,161 @@
                     <span class="nav-link-text ms-1">Monitoring Anggaran</span>
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link {{ Request::is('monitoring-kegiatans') ? 'active' : '' }}"
-                    href="{{ url('monitoring-kegiatans') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span
-                            class="fa fa-laptop{{ Request::is('monitoring-kegiatans') ? ' text-white' : '' }}"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Monitoring Kegiatan</span>
-                </a>
-            </li>
-            <li class="nav-item mt-3">
-                <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Master Data</h6>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('induk-unit-kerja') ? 'active' : '' }}"
-                    href="{{ route('induk-unit-kerja.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-users"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Induk Unit Kerja</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('unit-kerja') ? 'active' : '' }}"
-                    href="{{ route('unit-kerja.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-users"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Unit Kerja</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('jabatan') ? 'active' : '' }}" href="{{ route('jabatan.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-chair"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Jabatan</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('berkas') ? 'active' : '' }}" href="{{ route('berkas.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-folder"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Berkas</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('hari-libur') ? 'active' : '' }}"
-                    href="{{ route('hari-libur.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-calendar-day"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Hari Libur</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('tim-anggaran') ? 'active' : '' }}"
-                    href="{{ route('tim-anggaran.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-money-bill"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Tim Anggaran</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('kategori-pengawasan') ? 'active' : '' }}"
-                    href="{{ route('kategori-pengawasan.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-search-location"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Kategori Pengawasan</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('sub-kategori-pengawasan') ? 'active' : '' }}"
-                    href="{{ route('sub-kategori-pengawasan.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-search-location"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Sub Kategori Pengawasan</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('nomor-akun') ? 'active' : '' }}"
-                    href="{{ route('nomor-akun.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-tags"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Nomor Akun</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('asal-surat') ? 'active' : '' }}"
-                    href="{{ route('asal-surat.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-file-upload"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Asal Surat</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('anggaran-keseluruhan') ? 'active' : '' }}"
-                    href="{{ route('anggaran-keseluruhan.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-money-bill-wave"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Anggaran Keseluruhan</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('cara-bayar') ? 'active' : '' }}"
-                    href="{{ route('cara-bayar.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-handshake"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Cara Bayar</span>
-                </a>
-            </li>
-            <li class="nav-item mt-2">
-                <a class="nav-link {{ Request::is('users') ? 'active' : '' }}" href="{{ route('users.index') }}">
-                    <div
-                        class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
-                        <span class="fa fa-users"></span>
-                    </div>
-                    <span class="nav-link-text ms-1">Pengguna</span>
-                </a>
-            </li>
+            @can('monitoring-kegiatan')
+                <li class="nav-item">
+                    <a class="nav-link {{ Request::is('monitoring-kegiatans') ? 'active' : '' }}"
+                        href="{{ url('monitoring-kegiatans') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span
+                                class="fa fa-laptop{{ Request::is('monitoring-kegiatans') ? ' text-white' : '' }}"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Monitoring Kegiatan</span>
+                    </a>
+                </li>
+            @endcan
+            @can('master-data')
+                <li class="nav-item mt-3">
+                    <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Master Data</h6>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('induk-unit-kerja') ? 'active' : '' }}"
+                        href="{{ route('induk-unit-kerja.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-users"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Induk Unit Kerja</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('unit-kerja') ? 'active' : '' }}"
+                        href="{{ route('unit-kerja.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-users"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Unit Kerja</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('jabatan') ? 'active' : '' }}" href="{{ route('jabatan.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-chair"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Jabatan</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('berkas') ? 'active' : '' }}" href="{{ route('berkas.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-folder"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Berkas</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('hari-libur') ? 'active' : '' }}"
+                        href="{{ route('hari-libur.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-calendar-day"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Hari Libur</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('tim-anggaran') ? 'active' : '' }}"
+                        href="{{ route('tim-anggaran.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-money-bill"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Tim Anggaran</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('tim-anggaran-bulans') ? 'active' : '' }}"
+                        href="{{ route('tim-anggaran-bulans.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-money-bill"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Anggaran Bulan</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('kategori-pengawasan') ? 'active' : '' }}"
+                        href="{{ route('kategori-pengawasan.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-search-location"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Kategori Pengawasan</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('sub-kategori-pengawasan') ? 'active' : '' }}"
+                        href="{{ route('sub-kategori-pengawasan.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-search-location"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Sub Kategori Pengawasan</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('nomor-akun') ? 'active' : '' }}"
+                        href="{{ route('nomor-akun.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-tags"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Nomor Akun</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('asal-surat') ? 'active' : '' }}"
+                        href="{{ route('asal-surat.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-file-upload"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Asal Surat</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('anggaran-keseluruhan') ? 'active' : '' }}"
+                        href="{{ route('anggaran-keseluruhan.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-money-bill-wave"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Anggaran Keseluruhan</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('cara-bayar') ? 'active' : '' }}"
+                        href="{{ route('cara-bayar.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-handshake"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Cara Bayar</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('users') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-users"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Pengguna</span>
+                    </a>
+                </li>
+            @endcan
         </ul>
     </div>
 </aside>

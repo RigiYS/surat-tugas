@@ -7,10 +7,12 @@
                 <div class="card mx-4 mb-4">
                     <div class="pb-0 card-header">
                         <div class="flex-row d-flex justify-content-between">
-                            <button onclick="openModal({action: '{{ route('monitoring-st-operators.store') }}'})"
-                                class="btn btn-sm btn-form-modal bg-gradient-primary">
-                                <span class="fa fa-plus"></span> Tambah Data
-                            </button>
+                            @can('form-monitoring')
+                                <button onclick="openModal({action: '{{ route('monitoring-st-operators.store') }}'})"
+                                    class="btn btn-sm btn-form-modal bg-gradient-primary">
+                                    <span class="fa fa-plus"></span> Tambah Data
+                                </button>
+                            @endcan
                         </div>
                     </div>
                     <div class="card-body">
@@ -18,6 +20,7 @@
                             <div id="calendar" class="datatable"></div>
                         </div>
                     </div>
+
                     @include('monitoring_st_operators._modal-form')
                     @include('layouts._modal_delete')
                 </div>

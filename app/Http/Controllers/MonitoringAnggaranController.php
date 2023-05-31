@@ -171,32 +171,7 @@ class MonitoringAnggaranController extends Controller
                 $btn_undangan,
                 $btn_st,
                 $value->note,
-                '<div class="btn-group">
-                    <!-- <a href="#" class="text-warning btn-form-modal"
-                        data-action="' . route('monitoring-anggarans.update', $value->id) . '"
-                        data-monitoring_s_t_operator_id="' . ($value->monitoring_st_operator->id ?? "") . '"
-                        data-monitoring_s_t_operator_no_st="' . ($value->monitoring_st_operator->no_st ?? "") . '"
-                        data-tim_anggaran_id="' . ($value->tim_anggaran->id ?? "") . '"
-                        data-tim_anggaran_nama="' . ($value->tim_anggaran->name ?? "") . '"
-                        data-cara_bayar_id="' . ($value->cara_bayar->id ?? "") . '"
-                        data-cara_bayar_nama="' . ($value->cara_bayar->name ?? "") . '"
-                        data-nomor_akun_nomor="' . ($value->nomor_akun->nomor ?? "") . '"
-                        data-nomor_akun_keterangan="' . ($value->nomor_akun->keterangan ?? "") . '"
-                        data-nomor_akun_id="' . ($value->nomor_akun->id ?? "") . '"
-                        data-anggaran="' . $value->anggaran . '"
-                        data-realisasi="' . $value->realisasi . '"
-                        data-type="' . $value->type . '"
-                        data-note="' . $value->note . '"
-                        data-end_date="' . ($value->monitoring_st_operator->end_date ?? "") . '"
-                        data-start_date="' . ($value->monitoring_st_operator->start_date ?? "") . '"
-                        data-lokasi="' . ($value->monitoring_st_operator->lokasi ?? "") . '"
-                        data-kegiatan="' . ($value->monitoring_st_operator->kegiatan ?? "") . '"
-                        data-socket-name="monitoring-anggaran"
-                        data-toggle="tooltip"
-                        data-original-title="Edit Monitoring Anggaran">
-                        <span class="fas fa-edit"></span>
-                    </a> -->  ' . $btn_status_keuangan . $btn_kppn_sp2d . '
-                </div>',
+                '<div class="btn-group">' . $btn_status_keuangan . $btn_kppn_sp2d . '</div>',
             ];
         }
 

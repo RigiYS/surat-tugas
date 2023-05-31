@@ -76,6 +76,11 @@
                 keyboard: true,
                 show: true
             }).show()
+
+            @cannot('form-monitoring')
+                $('input', 'select', 'textarea', '.users_select2').prop('disabled', true)
+                $('.users_select2').select2("enable", false)
+            @endcannot
         }
 
         $('.users_select2').select2({
@@ -142,27 +147,35 @@
                         <div class="col-6">
                             <label for="file_undangan">File Undangan</label><br>
                             <div id="file_undangan_layout" class="d-flex">
-                                <input type="file" name="file_undangan" id="file_undangan"
-                                    accept="image/*,application/pdf">
+                                @can('form-monitoring')
+                                    <input type="file" name="file_undangan" id="file_undangan"
+                                        accept="image/*,application/pdf">
+                                @endcan
                             </div>
                         </div>
                         <div class="col-6">
                             <label for="file_st">File ST</label><br>
                             <div id="file_st_layout" class="d-flex">
-                                <input type="file" name="file_st" id="file_st" accept="image/*,application/pdf">
+                                @can('form-monitoring')
+                                    <input type="file" name="file_st" id="file_st" accept="image/*,application/pdf">
+                                @endcan
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between">
                     <div>
-                        <button type="button" id="delete-action" class="btn btn-danger delete-action-button"
-                            socket-name="monitoring_st_operators">Delete</button>
+                        @can('form-monitoring')
+                            <button type="button" id="delete-action" class="btn btn-danger delete-action-button"
+                                socket-name="monitoring_st_operators">Delete</button>
+                        @endcan
                     </div>
                     <div>
                         <button type="button" data-bs-dismiss="modal" class="btn btn-secondary"
                             data-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary btn-submit">{{ __('form.submit') }}</button>
+                        @can('form-monitoring')
+                            <button type="submit" class="btn btn-primary btn-submit">{{ __('form.submit') }}</button>
+                        @endcan
                     </div>
                 </div>
             </form>

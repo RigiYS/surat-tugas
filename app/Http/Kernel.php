@@ -63,5 +63,9 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'master-data' => \App\Http\Middleware\MasterDataMiddleware::class,
+        'monitoring-kegiatan' => \App\Http\Middleware\MonitoringKegiatanMiddleware::class,
+        'form-monitoring-kegiatan' => \App\Http\Middleware\FormMonitoringKegiatanMiddleware::class,
+        'form-monitoring' => \App\Http\Middleware\FormMonitoringMiddleware::class,
     ];
 }

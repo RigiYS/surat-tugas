@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\FileHelper;
 use App\Http\Requests\MonitoringKegiatanRequest;
 use App\Models\MonitoringKegiatan;
+use App\Models\MonitoringSTOperator;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 
 use DB;
 use Exception;
+use Illuminate\Support\Facades\Gate;
 
 class MonitoringKegiatanController extends Controller
 {
@@ -39,6 +41,10 @@ class MonitoringKegiatanController extends Controller
         $data = $request->validated();
         $data['created_at'] = date('Y-m-d H:i:s');
         $data['updated_at'] = date('Y-m-d H:i:s');
+        $monitoring_operator = MonitoringSTOperator::findOrFail($request->monitoring_s_t_operator_id);
+        if (Gate::denies('form-monitoring-kegiatan', $monitoring_operator)) {
+            return response()->json(['error' => 'You are not registered in this ST.', 403]);
+        }
 
         try {
             $data['file_kegiatan'] = FileHelper::upload_file($request, null, 'file_kegiatan');
@@ -68,6 +74,10 @@ class MonitoringKegiatanController extends Controller
         $detail = MonitoringKegiatan::findOrFail($id);
         $detail->monitoring_s_t_operator_id = $request->monitoring_s_t_operator_id;
         $detail->updated_at = date('Y-m-d H:i:s');
+
+        if (Gate::denies('form-monitoring-kegiatan', $detail->monitoring_st_operator->id)) {
+            return response()->json(['error' => 'You are not registered in this ST.'], 403);
+        }
 
         try {
             $data['file_kegiatan'] = FileHelper::upload_file($request, $detail->file_kegiatan, 'file_kegiatan');
@@ -105,9 +115,9 @@ class MonitoringKegiatanController extends Controller
         $is_user = false;
 
         foreach ($roles as $role) {
-            if ($role === Role::TYPE['inspectorat']) {
+            if ($role->name === Role::TYPE['inspectorat']) {
                 $is_inspectorat = true;
-            } else if ($role === Role::TYPE['User']) {
+            } else if ($role->name === Role::TYPE['User']) {
                 $is_user = true;
             }
         }

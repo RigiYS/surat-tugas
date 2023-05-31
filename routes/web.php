@@ -48,20 +48,20 @@ Route::group(['middleware' => 'auth'], function () {
 	});
 
 	Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {
-		Route::get('induk-unit-kerja', [IndukUnitKerjaController::class, 'get_datatable'])->name('induk-unit-kerja');
-		Route::get('unit-kerja', [UnitKerjaController::class, 'get_datatable'])->name('unit-kerja');
-		Route::get('jabatan', [JabatanController::class, 'get_datatable'])->name('jabatan');
-		Route::get('berkas', [BerkasController::class, 'get_datatable'])->name('berkas');
-		Route::get('hari-libur', [HariLiburController::class, 'get_datatable'])->name('hari-libur');
-		Route::get('tim-anggaran', [TimAnggaranController::class, 'get_datatable'])->name('tim-anggaran');
-		Route::get('tim-anggaran-bulans', [TimAnggaranBulanController::class, 'get_datatable'])->name('tim-anggaran-bulans');
-		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_datatable'])->name('kategori-pengawasan');
-		Route::get('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'get_datatable'])->name('sub-kategori-pengawasan');
-		Route::get('nomor-akun', [NomorAkunController::class, 'get_datatable'])->name('nomor-akun');
-		Route::get('asal-surat', [AsalSuratController::class, 'get_datatable'])->name('asal-surat');
-		Route::get('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'get_datatable'])->name('anggaran-keseluruhan');
-		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar');
-		Route::get('users', [UserController::class, 'get_datatable'])->name('users');
+		Route::get('induk-unit-kerja', [IndukUnitKerjaController::class, 'get_datatable'])->name('induk-unit-kerja')->middleware('master-data');
+		Route::get('unit-kerja', [UnitKerjaController::class, 'get_datatable'])->name('unit-kerja')->middleware('master-data');
+		Route::get('jabatan', [JabatanController::class, 'get_datatable'])->name('jabatan')->middleware('master-data');
+		Route::get('berkas', [BerkasController::class, 'get_datatable'])->name('berkas')->middleware('master-data');
+		Route::get('hari-libur', [HariLiburController::class, 'get_datatable'])->name('hari-libur')->middleware('master-data');
+		Route::get('tim-anggaran', [TimAnggaranController::class, 'get_datatable'])->name('tim-anggaran')->middleware('master-data');
+		Route::get('tim-anggaran-bulans', [TimAnggaranBulanController::class, 'get_datatable'])->name('tim-anggaran-bulans')->middleware('master-data');
+		Route::get('kategori-pengawasan', [KategoriPengawasanController::class, 'get_datatable'])->name('kategori-pengawasan')->middleware('master-data');
+		Route::get('sub-kategori-pengawasan', [SubKategoriPengawasanController::class, 'get_datatable'])->name('sub-kategori-pengawasan')->middleware('master-data');
+		Route::get('nomor-akun', [NomorAkunController::class, 'get_datatable'])->name('nomor-akun')->middleware('master-data');
+		Route::get('asal-surat', [AsalSuratController::class, 'get_datatable'])->name('asal-surat')->middleware('master-data');
+		Route::get('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'get_datatable'])->name('anggaran-keseluruhan')->middleware('master-data');
+		Route::get('cara-bayar', [CaraBayarController::class, 'get_datatable'])->name('cara-bayar')->middleware('master-data');
+		Route::get('users', [UserController::class, 'get_datatable'])->name('users')->middleware('master-data');
 		Route::get('monitoring-st-operators', [MonitoringSTOperatorController::class, 'get_datatable'])->name('monitoring-st-operators');
 		Route::get('monitoring-anggarans', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans');
 		Route::get('monitoring-kegiatans', [MonitoringKegiatanController::class, 'get_datatable'])->name('monitoring-kegiatans');
@@ -124,25 +124,25 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('/', [HomeController::class, 'home']);
 	Route::get('/dashboard', [HomeController::class, 'home'])->name('dashboard');
 
-	Route::resources([
-		'induk-unit-kerja' => IndukUnitKerjaController::class,
-		'unit-kerja' => UnitKerjaController::class,
-		'jabatan' => JabatanController::class,
-		'berkas' => BerkasController::class,
-		'hari-libur' => HariLiburController::class,
-		'tim-anggaran' => TimAnggaranController::class,
-		'tim-anggaran-bulans' => TimAnggaranBulanController::class,
-		'kategori-pengawasan' => KategoriPengawasanController::class,
-		'sub-kategori-pengawasan' => SubKategoriPengawasanController::class,
-		'nomor-akun' => NomorAkunController::class,
-		'asal-surat' => AsalSuratController::class,
-		'anggaran-keseluruhan' => AnggaranKeseluruhanController::class,
-		'cara-bayar' => CaraBayarController::class,
-		'users' => UserController::class,
-		'monitoring-st-operators' => MonitoringSTOperatorController::class,
-		'monitoring-anggarans' => MonitoringAnggaranController::class,
-		'monitoring-kegiatans' => MonitoringKegiatanController::class,
-	]);
+	Route::resource('induk-unit-kerja', IndukUnitKerjaController::class)->middleware('master-data');
+	Route::resource('unit-kerja', UnitKerjaController::class)->middleware('master-data');
+	Route::resource('jabatan', JabatanController::class)->middleware('master-data');
+	Route::resource('berkas', BerkasController::class)->middleware('master-data');
+	Route::resource('hari-libur', HariLiburController::class)->middleware('master-data');
+	Route::resource('tim-anggaran', TimAnggaranController::class)->middleware('master-data');
+	Route::resource('tim-anggaran-bulans', TimAnggaranBulanController::class)->middleware('master-data');
+	Route::resource('kategori-pengawasan', KategoriPengawasanController::class)->middleware('master-data');
+	Route::resource('sub-kategori-pengawasan', SubKategoriPengawasanController::class)->middleware('master-data');
+	Route::resource('nomor-akun', NomorAkunController::class)->middleware('master-data');
+	Route::resource('asal-surat', AsalSuratController::class)->middleware('master-data');
+	Route::resource('anggaran-keseluruhan', AnggaranKeseluruhanController::class)->middleware('master-data');
+	Route::resource('cara-bayar', CaraBayarController::class)->middleware('master-data');
+	Route::resource('users', UserController::class);
+	Route::resource('monitoring-st-operators', MonitoringSTOperatorController::class)->except('store', 'update');
+	Route::resource('monitoring-st-operators', MonitoringSTOperatorController::class)->only('store', 'update')->middleware('form-monitoring');
+	Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->except('store', 'update');
+	Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->only('store', 'update')->middleware('form-monitoring');
+	Route::resource('monitoring-kegiatans', MonitoringKegiatanController::class)->middleware('monitoring-kegiatan');
 
 	Route::get('/logout', [SessionsController::class, 'destroy']);
 	Route::get('/login', function () {
