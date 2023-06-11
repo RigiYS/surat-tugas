@@ -5,6 +5,11 @@
     <link rel="stylesheet" href="../assets/plugins/select2/select2.min.css" />
     <link rel="stylesheet" href="../assets/plugins/select2/select2-bootstrap-5-theme.min.css" />
     <link rel="stylesheet" href="../assets/plugins/select2/select2-custom.css" />
+    <style>
+        .select2-container {
+            width: 100% !important;
+        }
+    </style>
 @endpush
 
 @push('scripts')
@@ -247,7 +252,7 @@
                             </div>
 
                             <div class="col-md-2 col-12">
-                                <label for="sisa">Sisa Anggaran Total Dalnis</label>
+                                <label for="sisa">Sisa Anggaran Total Per PIC</label>
                             </div>
                             <div class="col-md-10 col-12 mb-md-3 mb-2">
                                 <input id="sisa" type="text" class="form-control w-100" disabled>

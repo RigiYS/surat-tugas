@@ -78,6 +78,10 @@
         .filter-tim_anggaran_id {
             min-width: 200px;
         }
+
+        .select2-container--default .select2-selection--single .select2-selection__clear {
+            height: 40.8px;
+        }
     </style>
 @endpush
 
@@ -163,6 +167,7 @@
 
         $('#filter-tim_anggaran_id').select2({
             placeholder: 'PIC',
+            allowClear: true,
             ajax: {
                 url: '{{ route('api.tim-anggaran') }}',
                 dataType: 'json'

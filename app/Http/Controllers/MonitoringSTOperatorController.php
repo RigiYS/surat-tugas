@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Helpers\FileHelper;
 use App\Http\Requests\MonitoringSTOperatorRequest;
+use App\Models\HariLibur;
 use App\Models\Role;
 use App\Models\MonitoringSTOperator;
 use App\Models\MonitoringSTOperatorUsers;
@@ -167,18 +168,29 @@ class MonitoringSTOperatorController extends Controller
     {
         $start_date = $request->start;
         $end_date = $request->end;
+        $user_id = $request->user_id;
+        $hari_libur = HariLibur::whereBetween('tanggal', [$start_date, $end_date])->get();
         $monitoring_st_operators = MonitoringSTOperator::with('users', 'users.user')->select('*')
             ->where(function ($q) use ($start_date, $end_date) {
-                $q->where('start_date', '>=', date('Y-m-d', strtotime($start_date)));
-                $q->where('start_date', '<=', date('Y-m-d', strtotime($end_date)));
-            })
-            ->OrWhere(function ($q) use ($start_date, $end_date) {
-                $q->where('end_date', '>=', date('Y-m-d', strtotime($start_date)));
-                $q->where('end_date', '<=', date('Y-m-d', strtotime($end_date)));
+                $q->where(function ($q) use ($start_date, $end_date) {
+                    $q->where('start_date', '>=', date('Y-m-d', strtotime($start_date)));
+                    $q->where('start_date', '<=', date('Y-m-d', strtotime($end_date)));
+                })->OrWhere(function ($q) use ($start_date, $end_date) {
+                    $q->where('end_date', '>=', date('Y-m-d', strtotime($start_date)));
+                    $q->where('end_date', '<=', date('Y-m-d', strtotime($end_date)));
+                });
             });
 
+        if (!empty($user_id) && $user_id != 'null') {
+            $monitoring_st_operators->whereHas('users', function ($q) use ($user_id) {
+                $q->where('user_id', $user_id);
+            });
+        }
+
+        // dd($monitoring_st_operators->toSql());
+
         $data = [];
-        foreach ($monitoring_st_operators->get() as $key => $value) {
+        foreach ($monitoring_st_operators->get() as $value) {
             $userIds = "";
             foreach ($value->users as $user) {
                 $userIds .=  $user->user->id . ", ";
@@ -189,9 +201,7 @@ class MonitoringSTOperatorController extends Controller
                 $userNames .=  $user->user->name . ", ";
             }
             $userNames = substr($userNames, 0, -2);
-            $data[] = [
-                'start' => $value->start_date . " 00:00:00",
-                'end' => $value->end_date . " 23:59:59",
+            $curdata = [
                 'title' => $value->kegiatan,
                 'start_date' => $value->start_date,
                 'end_date' => $value->end_date,
@@ -203,7 +213,22 @@ class MonitoringSTOperatorController extends Controller
                 'file_undangan' => $value->file_undangan,
                 'file_st' => $value->file_st,
                 'action' => route('monitoring-st-operators.update', $value->id),
-                'delete_action' => route('monitoring-st-operators.destroy', $value->id)
+                'delete_action' => route('monitoring-st-operators.destroy', $value->id),
+            ];
+            if ($value->start_date == $value->end_date) {
+                $curdata['start'] = $value->start_date;
+            } else {
+                $curdata['start'] = $value->start_date . " 00:00:00";
+                $curdata['end'] = $value->end_date . " 23:59:59";
+            }
+            $data[] = $curdata;
+        }
+        foreach ($hari_libur as $value) {
+            $data[] = [
+                'start' => $value->tanggal,
+                'title' => $value->keterangan,
+                'backgroundColor' => '#f44336',
+                'borderColor' => '#ea0606',
             ];
         }
 

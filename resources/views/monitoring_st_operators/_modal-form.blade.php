@@ -75,7 +75,11 @@
             const formModal = new bootstrap.Modal('#formModal', {
                 keyboard: true,
                 show: true
-            }).show()
+            })
+
+            if (action || delete_action) {
+                formModal.show()
+            }
 
             @cannot('form-monitoring')
                 $('input', 'select', 'textarea', '.users_select2').prop('disabled', true)
@@ -105,7 +109,7 @@
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Pengguna</h5>
+                <h5 class="modal-title">Tambah Monitoring ST Operators</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="form-modal" action="" method="POST" data-socket-name="monitoring_st_operators">

@@ -113,6 +113,7 @@ class MonitoringKegiatanController extends Controller
         $roles = Role::whereIn('name', [Role::TYPE['inspectorat'], Role::TYPE['User']])->where('user_id', $userId)->get();
         $is_inspectorat = false;
         $is_user = false;
+        $month = $request->bulan ?? (int) date('m');
 
         foreach ($roles as $role) {
             if ($role->name === Role::TYPE['inspectorat']) {
@@ -135,10 +136,10 @@ class MonitoringKegiatanController extends Controller
             $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
         }
 
-        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($request, $userId, $is_inspectorat, $is_user) {
-            if ($request->has('bulan')) {
-                $bulan = $request->bulan;
-                $q->whereRaw(DB::raw("MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan}"));
+        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($month, $userId, $is_inspectorat, $is_user) {
+            if ($month) {
+                $bulan = $month;
+                $q->whereRaw(DB::raw("(MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan})"));
             }
 
             if (!$is_inspectorat && $is_user) {
@@ -148,10 +149,10 @@ class MonitoringKegiatanController extends Controller
             }
         });
 
-        $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($request, $userId, $is_inspectorat, $is_user) {
-            if ($request->has('bulan')) {
-                $bulan = $request->bulan;
-                $q->whereRaw(DB::raw("MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan}"));
+        $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($month, $userId, $is_inspectorat, $is_user) {
+            if ($month) {
+                $bulan = $month;
+                $q->whereRaw(DB::raw("(MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan})"));
             }
 
             if (!$is_inspectorat && $is_user) {
@@ -162,7 +163,7 @@ class MonitoringKegiatanController extends Controller
         });
 
 
-        if ($request->has('tim_anggaran_id')) {
+        if ($request->tim_anggaran_id != 'null') {
             $monitoring_kegiatan->where('tim_anggaran_id', $request->tim_anggaran_id);
             $recordsFiltered->where('tim_anggaran_id', $request->tim_anggaran_id);
         }

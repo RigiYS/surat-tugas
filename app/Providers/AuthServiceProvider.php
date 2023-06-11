@@ -46,12 +46,7 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         Gate::define('form-monitoring-kegiatan', function (User $user, MonitoringSTOperator $data) {
-            if ($user->roles->contains('name', Role::TYPE['inspectorat'])) {
-                return true;
-            } else if ($user->roles->contains('name', Role::TYPE['User']) === $data->users->contains('user_id', $user->id)) {
-                return true;
-            }
-            return false;
+            return $user->roles->contains('name', Role::TYPE['User']) && $data->users->contains('user_id', $user->id);
         });
     }
 }

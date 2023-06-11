@@ -77,15 +77,16 @@
                     <div class="row align-items-center">
                         <div class="col-md-11 col-9">
                             <div class="progress">
+                                @php
+                                    $penyerapan = !empty($anggaran_keseluruhan->anggaran) ? $realisasi / $anggaran_keseluruhan->anggaran : 1;
+                                @endphp
                                 <div class="progress-bar" role="progressbar" aria-label="Basic example"
-                                    style="width: {{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}%"
-                                    aria-valuenow="{{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}"
+                                    style="width: {{ $penyerapan * 100 }}%" aria-valuenow="{{ $penyerapan * 100 }}"
                                     aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-md-1 col-3 text-center">
-                            <span
-                                class="badge bg-primary">{{ ($realisasi / ($anggaran_keseluruhan->anggaran ?? 0)) * 100 }}%</span>
+                            <span class="badge bg-primary">{{ $penyerapan * 100 }}%</span>
                         </div>
                     </div>
                     <div class="row text-sm">

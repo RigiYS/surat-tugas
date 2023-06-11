@@ -10,6 +10,8 @@ services:
             - "5001:8000"
         volumes:
             - ../:/var/www/html/
+        networks:
+            - surat-tugas-network
         environment:
             - APP_ENV=local
             - APP_DEBUG=true
@@ -20,3 +22,17 @@ services:
             - DB_DATABASE=surat_tugas
             - DB_USERNAME=root
             - DB_PASSWORD=example
+    socket:
+        build:
+            context: ../
+            dockerfile: build/dockerfile
+        image: madtive/surat-tugas:0.0.1
+        command: "node server.js"
+        ports:
+            - "5002:3000"
+        networks:
+            - surat-tugas-network
+
+networks:
+    surat-tugas-network:
+        external: true
