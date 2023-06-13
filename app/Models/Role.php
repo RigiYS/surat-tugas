@@ -10,7 +10,7 @@ class Role extends Model
     use HasFactory;
 
     const TYPE = [
-        'inspectorat' => 'Inspektorat',
+        'inspectorat' => 'Top Level',
         'operator' => 'Operator',
         'User' => 'User',
     ];
