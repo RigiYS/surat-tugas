@@ -28,7 +28,7 @@
                     class: 'text-center',
                 },
                 {
-                    name: 'bulan',
+                    name: 'tahun',
                     class: 'text-center',
                 },
                 {
@@ -94,7 +94,7 @@
                                             Anggaran Keseluruhan</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Bulan</th>
+                                            Tahun</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Dibuat Oleh</th>

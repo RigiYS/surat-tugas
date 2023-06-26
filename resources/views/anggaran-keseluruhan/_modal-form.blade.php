@@ -6,11 +6,11 @@
     <script>
         $(document).on('click', '.btn-form-modal', function(event) {
             const anggaran = $(this).data('anggaran') || "";
-            const bulan = $(this).data('bulan') || "";
+            const tahun = $(this).data('tahun') || "";
             const action = $(this).data('action') || "";
 
             $('#anggaran').val(anggaran);
-            $('#bulan').val(bulan);
+            $('#tahun').val(tahun);
             $('#form-modal').attr('action', action);
 
             if (anggaran != '') {
@@ -32,7 +32,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Induk Unit Kerja</h5>
+                <h5 class="modal-title">Anggaran Keseluruhan</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="form-modal" action="" method="POST" data-socket-name="anggaran-keseluruhan">
@@ -44,10 +44,11 @@
                         <input type="text" name="anggaran" id="anggaran" class="form-control">
                     </div>
                     <div class="form-group">
-                        <label for="bulan">Bulan</label>
-                        <select name="bulan" id="bulan" class="form-select">
-                            @for ($i = 1; $i <= 12; $i++)
-                                <option value="{{ $i }}">{{ date('F', strtotime("2001-{$i}-01")) }}</option>
+                        <label for="tahun">Tahun</label>
+                        <select name="tahun" id="tahun" class="form-select">
+                            @for ($i = date('Y') - 5; $i <= date('Y'); $i++)
+                                <option value="{{ $i }}">
+                                    {{ $i }}</option>
                             @endfor
                         </select>
                     </div>

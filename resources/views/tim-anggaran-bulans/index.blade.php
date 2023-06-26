@@ -30,10 +30,6 @@
                     orderable: false
                 },
                 {
-                    name: 'month',
-                    class: 'text-center',
-                },
-                {
                     name: 'year',
                     class: 'text-center',
                 },
@@ -83,7 +79,7 @@
                     <div class="pb-0 card-header">
                         <div class="flex-row d-flex justify-content-between">
                             <div>
-                                <h5>Data Tim Anggaran</h5>
+                                <h5>Data Anggaran Tim Pertahun</h5>
                             </div>
                             <button data-action="{{ route('tim-anggaran-bulans.store') }}"
                                 class="btn btn-sm btn-form-modal bg-gradient-primary">
@@ -102,9 +98,6 @@
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Tim Anggaran</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Bulan</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Tahun</th>

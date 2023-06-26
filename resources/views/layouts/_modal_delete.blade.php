@@ -34,7 +34,6 @@
 
             var formData = $(this).serialize();
             const socketname = $(this).data('socket-name')
-            console.log(socketname)
 
             $.ajax({
                 type: 'POST',

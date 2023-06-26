@@ -97,9 +97,13 @@
             cal.refetchEvents()
         })
 
+        socket.on('hari-libur.refresh', function() {
+            cal.refetchEvents()
+        })
+
         const onFilter = (user_id) => {
             cal = new FullCalendar.Calendar(calEl, {
-                themeSystem: 'bootstrap5',
+                themeSystem: 'bootstrap',
                 width: 400,
                 displayEventTime: false,
                 eventSources: [{

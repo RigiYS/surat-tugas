@@ -90,6 +90,16 @@ class HariLiburController extends Controller
         return response()->json(['success' => __('form.delete_success')]);
     }
 
+    public function check(Request $request)
+    {
+        $date1 = $request->date1;
+        $date2 = $request->date2;
+
+        $data = HariLibur::whereBetween('tanggal', [$date1, $date2])->first();
+
+        return response()->json(['data' => $data]);
+    }
+
     public function get_datatable(Request $request)
     {
         $harilibur = HariLibur::with('user')->select('*')->skip($request->start)->take($request->length);

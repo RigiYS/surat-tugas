@@ -113,20 +113,20 @@ class AnggaranKeseluruhanController extends Controller
             $data[] = [
                 $request->start + $key + 1,
                 "Rp. " . number_format($value->anggaran, 0, ',', '.'),
-                date('F', strtotime("2001-{$value->bulan}-01")),
+                $value->tahun,
                 $value->user->name ?? "-",
                 date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"
                         data-action="' . route('anggaran-keseluruhan.update', $value->id) . '"
-                        data-anggaran="' . $value->anggaran . '" data-bulan="' . $value->bulan . '" data-toggle="tooltip"
+                        data-anggaran="' . $value->anggaran . '" data-tahun="' . $value->tahun . '" data-toggle="tooltip"
                         data-original-title="Edit Anggaran Keseluruhan">
                         <span class="fas fa-edit"></span>
                     </a>&nbsp;&nbsp;&nbsp;
                     <a href="#" class="text-danger delete-action-button"
                         data-action="' . route('anggaran-keseluruhan.destroy', $value->id) . '"
                         data-name="' . $value->name . '" title="Hapus data anggaran keseluruhan"
-                        data-socket-name="anggaran-keseluruhan" data-toggle="tooltip" 
+                        data-socket-name="anggaran-keseluruhan" data-toggle="tooltip"
                         data-original-title="Delete Anggaran Keseluruhan">
                         <span class="fas fa-trash"></span>
                     </a>

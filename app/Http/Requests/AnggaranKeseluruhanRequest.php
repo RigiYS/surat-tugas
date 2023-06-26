@@ -23,7 +23,7 @@ class AnggaranKeseluruhanRequest extends FormRequest
     {
         return [
             'anggaran' => 'numeric|required',
-            'bulan' => 'numeric|required',
+            'tahun' => 'numeric|required',
         ];
     }
 }

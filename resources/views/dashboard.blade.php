@@ -2,6 +2,7 @@
 
 @push('metas')
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <meta name="csrf_token" content="{{ csrf_token() }}">
 @endpush
 
 @push('styles')
@@ -47,102 +48,160 @@
     <script src="{{ asset('assets/plugins/swiper/swiper-element-bundle.min.js') }}"></script>
     <script>
         const swiperEl = document.querySelector('swiper-container')
-        Object.assign(swiperEl, {
-            slidesPerView: 1,
-            pagination: {
-                clickable: true,
-            },
-            breakpoints: {
-                "@0.00": {
-                    slidesPerView: 1,
-                    spaceBetween: 10,
+        if (swiperEl) {
+            Object.assign(swiperEl, {
+                slidesPerView: 1,
+                pagination: {
+                    clickable: true,
                 },
-                "@1.00": {
-                    slidesPerView: 2,
-                    spaceBetween: 40,
+                breakpoints: {
+                    "@0.00": {
+                        slidesPerView: 1,
+                        spaceBetween: 10,
+                    },
+                    "@1.00": {
+                        slidesPerView: 2,
+                        spaceBetween: 40,
+                    },
                 },
-            },
-        });
+            });
 
-        swiperEl.initialize();
+            swiperEl.initialize();
+        }
+
+        const loadData = (month, year) => {
+            const token = $('[name="csrf_token"]').attr('content')
+            console.log(token)
+            $.ajax({
+                url: `{{ route('dashboard.data') }}`,
+                method: 'POST',
+                data: {
+                    _token: token,
+                    month,
+                    year,
+                },
+                success: function(data) {
+                    const penyerapan = data.anggaran_keseluruhan?.anggaran ? data.realisasi / data
+                        .anggaran_keseluruhan?.anggaran : 1
+                    $('#penyerapan_anggaran_utama .progress-bar').css('width', Math.ceil(penyerapan * 100) +
+                        "%")
+                    $('#penyerapan_anggaran_utama .progress-bar').attr("aria-valuenow", Math.ceil(
+                        penyerapan * 100))
+                    $('#penyerapan_anggaran_utama .amount-text').html(Math.ceil(penyerapan * 100) + "%")
+                    $('#penyerapan_anggaran_utama #total-anggaran').html(formatCurrency(data
+                        .anggaran_keseluruhan?.anggaran || 0))
+                    $('#penyerapan_anggaran_utama #realisasi').html(formatCurrency(data
+                        .realisasi || 0))
+                    $('#penyerapan_anggaran_utama #sisa').html(formatCurrency((data.sisa || 0) -
+                        (data.anggaran_keseluruhan?.anggaran || 0)))
+
+                    const tim_anggaran = data.tim_anggaran.reduce((val, tim) => {
+                        const divider = tim.anggaran[0]?.anggaran || 0;
+                        let value = 0,
+                            rest = divider;
+
+                        tim.monitoring_anggaran.map(monitoring => {
+                            value += monitoring.realisasi;
+                        })
+
+                        rest -= value;
+                        return val + `<div class="col-md-6 col-12 mb-4">
+                            <div class="card z-index-2">
+                                <div class="card-body p-3">
+                                    <h6 class="ms-2 mb-0"> ${tim.name} </h6>
+                                    <div class="row align-items-center">
+                                        <div class="col-md-10 col-9">
+                                            <div class="progress">
+                                                <div class="progress-bar" role="progressbar" aria-label="Basic example"
+                                                    style="width: ${divider == 0 ? 100 : Math.ceil(value / divider * 100)}%"
+                                                    aria-valuenow="${divider == 0 ? 100 : Math.ceil(value / divider * 100)}"
+                                                    aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2 col-3 text-center">
+                                            <span
+                                                class="badge bg-primary">${divider == 0 ? 100 : Math.ceil(value / divider * 100)}%</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm">
+                                        <b>Sisa</b>: ${formatCurrency(rest)}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`
+                    }, "")
+
+                    $('#tim_anggaran').html(tim_anggaran)
+                },
+            })
+        }
+
+        $(document).ready(function() {
+            const month = $('#bulan').val(),
+                year = $('#tahun').val();
+            loadData(month, year)
+        })
+
+        $('.btn-filter').on('click', function() {
+            const month = $('#bulan').val(),
+                year = $('#tahun').val();
+            loadData(month, year)
+        })
     </script>
 @endpush
 
 @section('content')
-    <div class="row mt-4">
+    <div class="d-flex align-items-center gap-2 filter-form">
+        <label for="bulan">Bulan</label>
+        <select name="bulan" id="bulan" class="form-select">
+            @for ($i = 1; $i <= 12; $i++)
+                <option value="{{ $i }}"{{ $i == date('n') ? ' selected' : '' }}>
+                    {{ date('F', strtotime("2001-{$i}-01")) }}</option>
+            @endfor
+        </select>
+        <label for="tahun">Tahun</label>
+        <select name="tahun" id="tahun" class="form-select">
+            @for ($i = date('Y') - 5; $i <= date('Y'); $i++)
+                <option value="{{ $i }}"{{ $i == date('Y') ? ' selected' : '' }}>{{ $i }}</option>
+            @endfor
+        </select>
+        <button type="button" class="btn btn-primary mb-0 btn-filter"> Filter</button>
+    </div>
+    <div class="row mt-4 mb-0">
         <div class="col-lg-12 mb-4">
             <div class="card z-index-2">
-                <div class="card-body p-3">
+                <div id="penyerapan_anggaran_utama" class="card-body p-3">
                     <h5 class="mb-0"> PENYERAPAN ANGGARAN INSPEKTORAT UTAMA </h5>
                     <div class="row align-items-center">
                         <div class="col-md-11 col-9">
                             <div class="progress">
-                                @php
-                                    $penyerapan = !empty($anggaran_keseluruhan->anggaran) ? $realisasi / $anggaran_keseluruhan->anggaran : 1;
-                                @endphp
-                                <div class="progress-bar" role="progressbar" aria-label="Basic example"
-                                    style="width: {{ $penyerapan * 100 }}%" aria-valuenow="{{ $penyerapan * 100 }}"
-                                    aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="progress-bar" role="progressbar" aria-label="Basic example" style="width: 0%"
+                                    aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <div class="col-md-1 col-3 text-center">
-                            <span class="badge bg-primary">{{ $penyerapan * 100 }}%</span>
+                            <span class="badge bg-primary amount-text">0%</span>
                         </div>
                     </div>
                     <div class="row text-sm">
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Total Anggaran</b><br />
-                            {{ number_format($anggaran_keseluruhan->anggaran ?? 0, 0, ',', '.') }}
+                            <span id="total-anggaran">0</span>
                         </div>
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Realisasi</b><br />
-                            {{ number_format($realisasi, 0, ',', '.') }}
+                            <span id="realisasi">0</span>
                         </div>
                         <div class="col-md-4 col-12 mb-2 text-center">
                             <b>Sisa</b><br />
-                            {{ number_format(($anggaran_keseluruhan->anggaran ?? 0) - $realisasi, 0, ',', '.') }}
+                            <span id="sisa">0</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        @foreach ($tim_anggaran as $tim)
-            <div class="col-md-6 col-12 mb-4">
-                <div class="card z-index-2">
-                    <div class="card-body p-3">
-                        <h6 class="ms-2 mb-0"> {{ $tim->name }} </h6>
-                        @php
-                            $value = 0;
-                            $divider = $tim->anggaran[0]->anggaran ?? 0;
-                            $rest = $divider;
-                            
-                            foreach ($tim->monitoring_anggaran as $monitoring) {
-                                $value += $monitoring->realisasi;
-                            }
-                            
-                            $rest -= $value;
-                        @endphp
-                        <div class="row align-items-center">
-                            <div class="col-md-10 col-9">
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" aria-label="Basic example"
-                                        style="width: {{ $divider == 0 ? 100 : ($value / $divider) * 100 }}%"
-                                        aria-valuenow="{{ $divider == 0 ? 100 : ($value / $divider) * 100 }}"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-2 col-3 text-center">
-                                <span
-                                    class="badge bg-primary">{{ $divider == 0 ? 100 : ($value / $divider) * 100 }}%</span>
-                            </div>
-                        </div>
-                        <div class="text-sm">
-                            <b>Sisa</b>: {{ number_format($rest, 0, ',', '.') }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endforeach
+    </div>
+    <div id="tim_anggaran" class="row mt-0">
     </div>
 
     <div class="row mb-5">

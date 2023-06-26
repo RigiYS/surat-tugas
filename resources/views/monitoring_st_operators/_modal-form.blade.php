@@ -18,6 +18,23 @@
 @push('scripts')
     <script src="../assets/plugins/select2/select2.min.js"></script>
     <script>
+        const checkHolidayInThatDay = (date1, date2) => {
+            $.ajax({
+                url: `{{ route('hari-libur.check') }}?date1=${date1}&date2=${date2}`,
+                success: function(res) {
+                    if (res.data) {
+                        $('.holiday-is_exist').removeClass('d-none')
+                        $('.holiday-is_exist_tanggal').html(res.data.tanggal)
+                        $('.holiday-is_exist_info').html(res.data.keterangan)
+
+                        return
+                    }
+
+                    $('.holiday-is_exist').addClass('d-none')
+                }
+            })
+        }
+
         const openModal = (data) => {
             const start_date = data['start_date'] || "{{ date('Y-m-d') }}",
                 end_date = data['end_date'] || "{{ date('Y-m-d') }}",
@@ -46,6 +63,8 @@
             $('#form-modal').attr('action', action)
             $('.attachment_file_undangan').remove()
             $('.attachment_file_st').remove()
+
+            checkHolidayInThatDay(start_date, end_date)
 
             if (file_undangan) {
                 $('#file_undangan_layout').append(`<a href="${file_undangan_link}/${file_undangan}" target="_blank" class="attachment_file_undangan btn btn-sm btn-primary">
@@ -89,7 +108,7 @@
 
         $('.users_select2').select2({
             placeholder: 'Pilih Pengguna',
-            dropdownParent: $('.modal'),
+            closeOnSelect: false,
             ajax: {
                 url: '{{ route('api.users') }}',
                 dataType: 'json'
@@ -97,8 +116,15 @@
             }
         })
 
-        $(document).on('select2:open', '.select2', function() {
-            $('.select2-search__field').focus();
+        // $(document).on('select2:open', '.select2', function() {
+        //     $('.select2-search__field').focus();
+        // });
+
+        $(document).on('change', '#start_date, #end_date', function() {
+            const date1 = $('#start_date').val();
+            const date2 = $('#end_date').val();
+
+            checkHolidayInThatDay(date1, date2);
         });
     </script>
 @endpush
@@ -117,6 +143,10 @@
                 @method('PUT')
                 <div class="modal-body">
                     @csrf
+                    <div class="alert bg-warning holiday-is_exist text-sm d-none text-dark">
+                        <span class="fa fa-warning"></span> Padat tanggal <b class="holiday-is_exist_tanggal"></b>
+                        Terdapat acara <b class="holiday-is_exist_info"></b>
+                    </div>
                     <div class="row">
                         <div class="col-md-6 col-12">
                             <label for="no_st">No ST</label>
@@ -138,7 +168,7 @@
 
                         <div class="col-12">
                             <label for="user_ids">Users</label>
-                            <select name="user_ids[]" id="user_ids" class="form-select w-100 users_select2 select2"
+                            <select name="user_ids[]" id="user_ids" class="form-select w-100 users_select2"
                                 multiple="multiple">
                             </select>
                         </div>

@@ -113,7 +113,6 @@ class TimAnggaranBulanController extends Controller
             $data[] = [
                 $request->start + $key + 1,
                 $value->tim_anggaran->name ?? "-",
-                date('F', strtotime("2001-{$value->month}-01")),
                 $value->year,
                 "Rp. " . number_format($value->anggaran, 0, ',', '.'),
                 $value->user->name ?? "-",
@@ -123,8 +122,7 @@ class TimAnggaranBulanController extends Controller
                         data-action="' . route('tim-anggaran-bulans.update', $value->id) . '"
                         data-tim_anggaran_id="' . ($value->tim_anggaran->id ?? "") . '"
                         data-tim_anggaran_nama="' . ($value->tim_anggaran->name ?? "") . '"
-                        data-anggaran="' . $value->anggaran . '" data-year="' . $value->year . '" 
-                        data-month="' . $value->month . '" data-toggle="tooltip"
+                        data-anggaran="' . $value->anggaran . '" data-year="' . $value->year . '"
                         data-original-title="Edit Tim Anggaran">
                         <span class="fas fa-edit"></span>
                     </a>&nbsp;&nbsp;&nbsp;

@@ -9,7 +9,7 @@ class AnggaranKeseluruhan extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['anggaran', 'bulan', 'user_id', 'created_at', 'updated_at'];
+    protected $fillable = ['anggaran', 'tahun', 'user_id', 'created_at', 'updated_at'];
 
     public function user()
     {

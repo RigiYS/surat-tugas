@@ -24,7 +24,6 @@ class TimAnggaranBulanRequest extends FormRequest
     public function rules()
     {
         return [
-            'month' => 'required|numeric',
             'year' => 'required|numeric',
             'anggaran' => 'required',
             'tim_anggaran_id' => 'required',
