@@ -7,7 +7,7 @@
                     <script>
                         document.write(new Date().getFullYear())
                     </script> Inspektorat Utama, made with <i class="fa fa-heart"></i> by
-                    <a href="https://www.creative-tim.com" class="font-weight-bold" target="_blank">Madtive Studio</a>
+                    <a href="https://madtive.com" class="font-weight-bold" target="_blank">Madtive Studio</a>
                     for a better experience.
                 </div>
             </div>

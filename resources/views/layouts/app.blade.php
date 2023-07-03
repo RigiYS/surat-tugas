@@ -3,9 +3,9 @@
 * Soft UI Dashboard - v1.0.3
 =========================================================
 
-* Product Page: https://www.creative-tim.com/product/soft-ui-dashboard
-* Copyright 2021 Creative Tim (https://www.creative-tim.com)
-* Licensed under MIT (https://www.creative-tim.com/license)
+* Product Page: https://madtive.com/product/soft-ui-dashboard
+* Copyright 2021 Creative Tim (https://madtive.com)
+* Licensed under MIT (https://madtive.com/license)
 
 * Coded by Creative Tim
 

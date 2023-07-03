@@ -9,7 +9,7 @@
                           <script>
                               document.write(new Date().getFullYear())
                           </script> Soft by
-                          <a style="color: #252f40;" href="https://www.creative-tim.com" class="font-weight-bold ml-1"
+                          <a style="color: #252f40;" href="https://madtive.com" class="font-weight-bold ml-1"
                               target="_blank">Madtive Studio</a>.
                       </p>
                   </div>
