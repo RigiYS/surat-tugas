@@ -124,7 +124,7 @@
                                         </div>
                                     </div>
                                     <div class="text-sm">
-                                        <b>Sisa</b>: ${formatCurrency(rest)}
+                                        <b>Sisa</b>: ${formatCurrency(Math.ceil(rest))}
                                     </div>
                                 </div>
                             </div>
