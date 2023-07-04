@@ -50,25 +50,7 @@
                     orderable: false
                 },
                 {
-                    name: 'role',
-                    class: 'text-center',
-                    searchable: false,
-                    orderable: false
-                },
-                {
                     name: 'jabatan_dalam_tim',
-                    class: 'text-center',
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    name: 'user.name',
-                    class: 'text-center',
-                    searchable: false,
-                    orderable: false
-                },
-                {
-                    name: 'created_at',
                     class: 'text-center',
                     searchable: false,
                     orderable: false
@@ -133,16 +115,7 @@
                                             Unit Kerja</th>
                                         <th
                                             class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Role</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Jabatan Dalam Tim</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Dibuat Oleh</th>
-                                        <th
-                                            class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            Dibuat Pada</th>
                                         <th class="text-uppercase text-secondary text-center text-xxs opacity-7 px-0">Aksi
                                         </th>
                                     </tr>

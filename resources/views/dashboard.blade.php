@@ -92,8 +92,8 @@
                         .anggaran_keseluruhan?.anggaran || 0))
                     $('#penyerapan_anggaran_utama #realisasi').html(formatCurrency(data
                         .realisasi || 0))
-                    $('#penyerapan_anggaran_utama #sisa').html(formatCurrency((data.sisa || 0) -
-                        (data.anggaran_keseluruhan?.anggaran || 0)))
+                    $('#penyerapan_anggaran_utama #sisa').html(formatCurrency((data.anggaran_keseluruhan
+                        ?.anggaran || 0) - (data.realisasi || 0)))
 
                     const tim_anggaran = data.tim_anggaran.reduce((val, tim) => {
                         const divider = tim.anggaran[0]?.anggaran || 0;

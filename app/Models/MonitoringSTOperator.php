@@ -30,4 +30,9 @@ class MonitoringSTOperator extends Model
     {
         return $this->hasOne(MonitoringKegiatan::class, 'monitoring_s_t_operator_id', 'id');
     }
+
+    public function anggaran()
+    {
+        return $this->hasOne(MonitoringAnggaran::class, 'monitoring_s_t_operator_id', 'id');
+    }
 }

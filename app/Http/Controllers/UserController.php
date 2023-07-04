@@ -155,10 +155,12 @@ class UserController extends Controller
             }
         }
 
+        $isNotFirst = true;
         foreach ($request->columns as $key => $value) {
             if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;
-            $users->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
-            $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+            $isNotFirst = false;
+            $users->orWhere($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+            $recordsFiltered->orWhere($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
         }
 
         $recordsTotal = User::count();
@@ -178,19 +180,16 @@ class UserController extends Controller
                 $value->nip,
                 $value->name,
                 $value->unit_kerja->name ?? "-",
-                "<span class='badge bg-primary'>" . $roles . "</span>",
                 $value->jabatan_dalam_tim,
-                $value->user->name ?? "-",
-                date('d-m-Y H:i:s', strtotime($value->created_at)),
                 '<div class="btn-group">
                     <a href="#" class="text-warning btn-form-modal"
                         data-action="' . route('users.update', $value->id) . '"
-                        data-nip="' . $value->nip . '" data-name="' . $value->name . '" 
-                        data-email="' . $value->email . '" data-unit-kerja-id="' . ($value->unit_kerja->id ?? "") . '" 
-                        data-unit-kerja-name="' . ($value->unit_kerja->name ?? "") . '" data-jabatan-id="' . ($value->jabatan->id ?? "") . '" 
-                        data-jabatan-name="' . ($value->jabatan->name ?? "") . '" data-jabatan_dalam_tim="' . ($value->jabatan_dalam_tim ?? "") . '" 
-                        data-golongan="' . $value->golongan . '" data-status_pegawai="' . $value->status_pegawai . '" 
-                        data-phone="' . $value->phone . '" data-photo="' . $value->photo . '" 
+                        data-nip="' . $value->nip . '" data-name="' . $value->name . '"
+                        data-email="' . $value->email . '" data-unit-kerja-id="' . ($value->unit_kerja->id ?? "") . '"
+                        data-unit-kerja-name="' . ($value->unit_kerja->name ?? "") . '" data-jabatan-id="' . ($value->jabatan->id ?? "") . '"
+                        data-jabatan-name="' . ($value->jabatan->name ?? "") . '" data-jabatan_dalam_tim="' . ($value->jabatan_dalam_tim ?? "") . '"
+                        data-golongan="' . $value->golongan . '" data-status_pegawai="' . $value->status_pegawai . '"
+                        data-phone="' . $value->phone . '" data-photo="' . $value->photo . '"
                         data-roles="' . $roles . '" data-toggle="tooltip" data-original-title="Edit Pengguna">
                         <span class="fas fa-edit"></span>
                     </a>&nbsp;&nbsp;&nbsp;

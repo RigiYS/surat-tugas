@@ -37,6 +37,10 @@ class User extends Authenticatable
         'IID' => 'IID',
         'IIID' => 'IIID',
         'IVD' => 'IVD',
+        'IE' => 'IE',
+        'IIE' => 'IIE',
+        'IIIE' => 'IIIE',
+        'IVE' => 'IVE',
     ];
 
     const STATUS_PEGAWAI = [

@@ -60,7 +60,7 @@
             placeholder: 'No ST',
             dropdownParent: $('.modal'),
             ajax: {
-                url: '{{ route('api.monitoring-st-operators') }}',
+                url: '{{ route('api.monitoring-st-operators') }}?is_without_anggaran=1',
                 dataType: 'json'
                 // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
             }
@@ -78,7 +78,7 @@
             $('#kegiatan').val(kegiatan)
         })
         $('.nomor_akun_id_select2').select2({
-            placeholder: 'No ST',
+            placeholder: 'Nomor Akun',
             dropdownParent: $('.modal'),
             ajax: {
                 url: '{{ route('api.nomor-akun') }}',
@@ -87,7 +87,7 @@
             }
         })
         $('.tim_anggaran_id_select2').select2({
-            placeholder: 'No ST',
+            placeholder: 'Tim Anggaran',
             dropdownParent: $('.modal'),
             ajax: {
                 url: '{{ route('api.tim-anggaran') }}',
@@ -96,7 +96,7 @@
             }
         })
         $('.cara_bayar_id_select2').select2({
-            placeholder: 'No ST',
+            placeholder: 'Cara Bayar',
             dropdownParent: $('.modal'),
             ajax: {
                 url: '{{ route('api.cara-bayar') }}',

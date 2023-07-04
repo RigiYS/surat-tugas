@@ -154,14 +154,24 @@ class MonitoringSTOperatorController extends Controller
     public function get_api()
     {
         $keyword = request()->q ?? "";
+        $isWithoutKegiatan = request()->is_without_kegiatan == 1;
+        $isWithoutAnggaran = request()->is_without_anggaran == 1;
 
         $data = MonitoringSTOperator::selectRaw('id, CONCAT(no_st, " - ", kegiatan) as text, start_date as `data-start_date`, end_date as `data-end_date`, kegiatan as `data-kegiatan`, lokasi as `data-lokasi`')
             ->orderBy('no_st', 'ASC')
-            ->where("no_st", "LIKE", "%{$keyword}%")
-            ->orWhere("kegiatan", "LIKE", "%{$keyword}%")
-            ->get();
+            ->where(function ($q) use ($keyword) {
+                $q->where("no_st", "LIKE", "%{$keyword}%");
+                $q->orWhere("kegiatan", "LIKE", "%{$keyword}%");
+            });
 
-        return response()->json(['results' => $data]);
+        if ($isWithoutKegiatan) {
+            $data = $data->doesntHave('kegiatan');
+        }
+        if ($isWithoutAnggaran) {
+            $data = $data->doesntHave('anggaran');
+        }
+
+        return response()->json(['results' => $data->get()]);
     }
 
     public function get_datatable(Request $request)

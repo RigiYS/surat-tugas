@@ -8,7 +8,7 @@
                           Copyright ©
                           <script>
                               document.write(new Date().getFullYear())
-                          </script> Soft by
+                          </script> Inspektorat Utama, Soft by
                           <a style="color: #252f40;" href="https://madtive.com" class="font-weight-bold ml-1"
                               target="_blank">Madtive Studio</a>.
                       </p>

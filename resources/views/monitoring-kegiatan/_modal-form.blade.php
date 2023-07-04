@@ -58,8 +58,8 @@
             placeholder: 'No ST',
             dropdownParent: $('.modal'),
             ajax: {
-                url: '{{ route('api.monitoring-st-operators') }}',
-                dataType: 'json'
+                url: '{{ route('api.monitoring-st-operators') }}?is_without_kegiatan=1',
+                dataType: 'json',
                 // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
             }
         }).on('select2:select', function(e) {
