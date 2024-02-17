@@ -56,10 +56,35 @@
     <script src="../assets/js/plugins/smooth-scrollbar.min.js"></script>
     <script src="../assets/js/plugins/sweetalert.min.js"></script>
     <script src="../assets/js/plugins/jquery.min.js"></script>
+    <script src="{{ asset('assets/js/plugins/autoNumeric-min.min.js') }}"></script>
     <script src="{{ asset('assets/js/custom.js') }}"></script>
     <script src="{{ asset('assets/plugins/socketio/socketio.min.js') }}"></script>
     @stack('dashboard')
     <script>
+        const initCurrency = () => {
+            $('.currency').autoNumeric("init", {
+                aSep: '.',
+                aDec: ',',
+                aSign: 'Rp '
+            });
+        }
+        const destroyCurrency = () => {
+            var form = $(this);
+            $('input.currency').each(function(i) {
+                var self = $(this);
+                try {
+                    var v = self.autoNumeric('get');
+                    self.autoNumeric('destroy');
+                    self.val(v);
+                } catch (err) {
+                    console.log("Not an autonumeric field: " + self.attr("name"));
+                }
+            });
+        }
+        const clearCurrency = () => {
+            $('.currency').autoNumeric('set', "");
+        }
+
         var win = navigator.platform.indexOf('Win') > -1;
         if (win && document.querySelector('#sidenav-scrollbar')) {
             var options = {
@@ -88,7 +113,7 @@
 
         $(document).on('submit', '#form-modal', function(e) {
             e.preventDefault();
-
+            destroyCurrency()
             const form = $('#form-modal')[0];
             const formData = new FormData(form);
 
@@ -113,6 +138,8 @@
 
                         socket.emit('new_data', `${socketname}.refresh`)
                     })
+
+                    initCurrency()
                 },
                 error: function(error) {
                     Swal.fire({
@@ -123,10 +150,13 @@
                     })
 
                     $('.btn-submit').removeAttr('disabled');
+
+                    initCurrency()
                 }
             });
         })
         $(document).on('ready', function() {
+            initCurrency()
             var csrfToken = $('[name="csrf_token"]');
 
             function refreshToken() {

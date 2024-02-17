@@ -116,18 +116,19 @@
                 $('.type_anggaran').removeClass('d-none')
             } else {
                 $('#note').val("")
-                $('#anggaran').val("")
-                $('#realisasi').val("")
                 $('#nomor_akun_id').html("<option value='' selected></option>").change()
                 $('#cara_bayar_id').html("<option value='' selected></option>").change()
                 $('.type_anggaran').addClass('d-none')
+                initCurrency()
+                clearCurrency()
             }
         })
     </script>
 @endpush
 
 <!-- Modal -->
-<div class="modal fade" id="formModal" role="dialog" aria-labelledby="formModalID" aria-hidden="true">
+<div class="modal fade" id="formModal" data-bs-backdrop="static" role="dialog" aria-labelledby="formModalID"
+    aria-hidden="true">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -182,11 +183,11 @@
                         </div>
                         <div class="col-md-6 col-12 type_anggaran">
                             <label for="anggaran">Anggaran Kegiatan</label>
-                            <input type="number" name="anggaran" id="anggaran" class="form-control">
+                            <input type="text" name="anggaran" id="anggaran" class="form-control currency">
                         </div>
                         <div class="col-md-6 col-12 type_anggaran">
                             <label for="realisasi">Realisasi</label>
-                            <input type="number" name="realisasi" id="realisasi" class="form-control">
+                            <input type="text" name="realisasi" id="realisasi" class="form-control currency">
                         </div>
                         <div class="col-md-6 col-12 type_anggaran">
                             <label for="cara_bayar_id">Cara Bayar</label>
