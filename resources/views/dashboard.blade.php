@@ -101,7 +101,7 @@
                             rest = divider;
 
                         tim.monitoring_anggaran.map(monitoring => {
-                            value += parseInt(monitoring.realisasi);
+                            value += parseInt(monitoring.realisasi || 0);
                         })
 
                         rest -= value;
