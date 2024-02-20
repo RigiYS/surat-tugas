@@ -28,11 +28,11 @@ class MonitoringAnggaranRequest extends FormRequest
             'monitoring_s_t_operator_id' => 'required',
             'type' => 'required',
             'tim_anggaran_id' => 'required',
-            'nomor_akun_id' => 'required_if:type,==,' . MonitoringAnggaran::TYPE['ANGGARAN'],
-            'anggaran' => 'required_if:type,==,' . MonitoringAnggaran::TYPE['ANGGARAN'],
-            'realisasi' => 'required_if:type,==,' . MonitoringAnggaran::TYPE['ANGGARAN'],
-            'cara_bayar_id' => 'required_if:type,==,' . MonitoringAnggaran::TYPE['ANGGARAN'],
-            'note' => 'required_if:type,==,' . MonitoringAnggaran::TYPE['ANGGARAN'],
+            'nomor_akun_id' => 'required_if:type,!=,' . MonitoringAnggaran::TYPE['NON ANGGARAN'],
+            'anggaran' => 'required_if:type,!=,' . MonitoringAnggaran::TYPE['NON ANGGARAN'],
+            'realisasi' => 'required_if:type,!=,' . MonitoringAnggaran::TYPE['NON ANGGARAN'],
+            'cara_bayar_id' => 'required_if:type,!=,' . MonitoringAnggaran::TYPE['NON ANGGARAN'],
+            'note' => 'required_if:type,!=,' . MonitoringAnggaran::TYPE['NON ANGGARAN'],
         ];
     }
 }

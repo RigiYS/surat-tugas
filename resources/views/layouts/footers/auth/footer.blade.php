@@ -6,8 +6,7 @@
                     ©
                     <script>
                         document.write(new Date().getFullYear())
-                    </script> Inspektorat Utama, made with <i class="fa fa-heart"></i> by
-                    <a href="https://madtive.com" class="font-weight-bold" target="_blank">Madtive Studio</a>
+                    </script> Inspektorat Utama, made with <i class="fa fa-heart"></i>
                     for a better experience.
                 </div>
             </div>

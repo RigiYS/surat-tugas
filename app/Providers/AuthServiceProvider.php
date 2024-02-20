@@ -48,5 +48,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('form-monitoring-kegiatan', function (User $user, MonitoringSTOperator $data) {
             return $user->roles->contains('name', Role::TYPE['User']) && $data->users->contains('user_id', $user->id);
         });
+
+        Gate::define('monitoring-tindak-lanjut', function (User $user) {
+            return $user->roles->contains('name', Role::TYPE['operator']);
+        });
     }
 }

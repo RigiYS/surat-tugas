@@ -33,6 +33,16 @@ class MonitoringSTOperator extends Model
 
     public function anggaran()
     {
-        return $this->hasOne(MonitoringAnggaran::class, 'monitoring_s_t_operator_id', 'id');
+        return $this->hasMany(MonitoringAnggaran::class, 'monitoring_s_t_operator_id', 'id');
+    }
+
+    public function anggaran_non_anggaran()
+    {
+        return $this->hasOne(MonitoringAnggaran::class, 'monitoring_s_t_operator_id', 'id')->where('type', MonitoringAnggaran::TYPE['NON ANGGARAN']);
+    }
+
+    public function anggaran_anggaran()
+    {
+        return $this->hasOne(MonitoringAnggaran::class, 'monitoring_s_t_operator_id', 'id')->where('type', MonitoringAnggaran::TYPE['ANGGARAN']);
     }
 }

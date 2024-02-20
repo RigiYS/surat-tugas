@@ -17,6 +17,12 @@
                         </div>
                     </div>
                     <div class="card-body pb-2 pb-3">
+                        @if (!empty($dokumen))
+                            <div class="alert alert-danger text-white">
+                                <i class="fas fa-exclamation-triangle"></i> Terdapat dokumen yang belum
+                                diupload lebih dari <strong>10 hari!</strong>
+                            </div>
+                        @endif
                         <form action="" id="filter-kegiatan"
                             class="d-flex px-0 px-md-5 mx-0 mx-md-5 mb-5 align-items-end gap-2">
                             <div>

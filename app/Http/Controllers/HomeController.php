@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\FileHelper;
+use App\Http\Requests\ProfileUpdateRequest;
+use App\Http\Requests\UserUpdateRequest;
 use App\Models\AnggaranKeseluruhan;
 use App\Models\MonitoringAnggaran;
 use App\Models\MonitoringSTOperator;
 use App\Models\TimAnggaran;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 use DB;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 class HomeController extends Controller
 {
@@ -45,5 +51,32 @@ class HomeController extends Controller
             'anggaran_keseluruhan' => $anggaran_keseluruhan,
             'realisasi' => $realisasi,
         ]);
+    }
+
+    public function profile_update(ProfileUpdateRequest $request)
+    {
+        $user = User::findOrFail(auth()->user()->id);
+        $data = $request->validated();
+        $data['updated_at'] = date('Y-m-d H:i:s');
+
+        if ($data['password'] == null) {
+            unset($data['password']);
+        } else {
+            $data['password'] = bcrypt($data['password']);
+        }
+
+        try {
+            DB::beginTransaction();
+            $user->update($data);
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollback();
+            Log::error($e);
+            return response()->json(['error' => __('form.error')]);
+        }
+
+        return response()->json(['success' => __('form.update_success')]);
+
+        return view('dashboard', compact('dinas', 'dokumen'));
     }
 }

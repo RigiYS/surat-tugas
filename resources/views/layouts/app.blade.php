@@ -33,11 +33,23 @@
     <!-- Font Awesome Icons -->
     <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
     <link href="../assets/css/nucleo-svg.css" rel="stylesheet" />
+
+    <!-- Select2 -->
+    <link rel="stylesheet" href="../assets/plugins/select2/select2.min.css" />
+    <link rel="stylesheet" href="../assets/plugins/select2/select2-bootstrap-5-theme.min.css" />
+    <link rel="stylesheet" href="../assets/plugins/select2/select2-custom.css" />
+
     <!-- CSS Files -->
     <link id="pagestyle" href="../assets/css/soft-ui-dashboard.css?v=1.0.4" rel="stylesheet" />
     <style>
         .dataTables_length .form-select {
             padding-right: 1.5rem !important;
+        }
+
+        .select2-container .select2-search--inline .select2-search__field {
+            height: 25px;
+            padding-left: 6px;
+            padding-right: 6px;
         }
     </style>
     @stack('styles')
@@ -46,6 +58,121 @@
 <body class="g-sidenav-show  bg-gray-100">
     @auth
         @yield('auth')
+
+        <!-- Modal -->
+        <div class="modal fade" data-bs-backdrop="static" id="formProfileModal" role="dialog"
+            aria-labelledby="formProfileModalID" aria-hidden="true">
+            <div class="modal-dialog modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Pengguna</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="form-profile-modal" action="{{ route('profile.update') }}" method="POST"
+                        data-socket-name="users">
+                        @csrf
+                        @method('PUT')
+                        <div class="modal-body">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-6 col-12">
+                                    <label for="user-nip">NIP</label>
+                                    <input type="text" name="nip" id="user-nip" class="form-control"
+                                        value="{{ $userData->nip }}">
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <label for="user-name">Nama</label>
+                                    <input type="text" name="name" id="user-name" class="form-control"
+                                        value="{{ $userData->name }}">
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <label for="user-email">Email</label>
+                                    <input type="text" name="email" id="user-email" class="form-control"
+                                        value="{{ $userData->email }}">
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <label for="user-unit_kerja_id">Kerja Unit</label>
+                                    <select name="unit_kerja_id" id="user-unit_kerja_id"
+                                        class="form-control w-100 kerja_unit_select2 select2">
+                                        @if (!empty($userData->unit_kerja))
+                                            <option value="{{ $userData->unit_kerja->id }}">
+                                                {{ $userData->unit_kerja->name }}</option>
+                                        @endif
+                                    </select>
+                                </div>
+
+
+                                <div class="col-md-6 col-12">
+                                    <label for="user-jabatan_id">Jabatan</label>
+                                    <select name="jabatan_id" id="user-jabatan_id"
+                                        class="form-control w-100 jabatan_select2 select2">
+                                        @if (!empty($userData->jabatan))
+                                            <option value="{{ $userData->jabatan->id }}">
+                                                {{ $userData->jabatan->name }}</option>
+                                        @endif
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <label for="user-jabatan_dalam_tim">Jabatan Dalam Tim</label>
+                                    <select name="jabatan_dalam_tim" id="user-jabatan_dalam_tim"
+                                        class="form-select w-100 jabatan_dalam_tim_select2 select2">
+                                        <option value="">--- Pilih Satu ---</option>
+                                        @foreach (\App\Models\User::JABATAN_DALAM_TIM as $value)
+                                            <option
+                                                value="{{ $value }}"{{ $userData->jabatan_dalam_tim === $value ? ' selected' : '' }}>
+                                                {{ strtoupper($value) }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <label for="user-golongan">Golongan</label>
+                                    <select name="golongan" id="user-golongan"
+                                        class="form-select w-100 golongan_select2 select2">
+                                        <option value="">--- Pilih Satu ---</option>
+                                        @foreach (\App\Models\User::GOLONGAN as $value)
+                                            <option
+                                                value="{{ $value }}"{{ $userData->golongan === $value ? ' selected' : '' }}>
+                                                GOLONGAN {{ strtoupper($value) }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <label for="user-phone">Telp</label>
+                                    <input type="text" name="phone" id="user-phone" class="form-control"
+                                        value="{{ $userData->phone }}">
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <div class="alert alert-info text-white">
+                                        <span class="fa fa-exclamation-triangle"></span> Kosongkan Password jika tidak akan
+                                        mengganti password!
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <label for="user-password">Password</label>
+                                    <input type="password" name="password" id="user-password" class="form-control">
+                                </div>
+                                <div class="col-md-6 col-12">
+                                    <label for="user-password_confirmation">Password Konfirmasi</label>
+                                    <input type="password" name="password_confirmation" id="user-password_confirmation"
+                                        class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" data-bs-dismiss="modal" class="btn btn-secondary"
+                                data-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary btn-submit">{{ __('form.submit') }}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     @endauth
     @guest
         @yield('guest')
@@ -57,8 +184,9 @@
     <script src="../assets/js/plugins/sweetalert.min.js"></script>
     <script src="../assets/js/plugins/jquery.min.js"></script>
     <script src="{{ asset('assets/js/plugins/autoNumeric-min.min.js') }}"></script>
-    <script src="{{ asset('assets/js/custom.js') }}"></script>
     <script src="{{ asset('assets/plugins/socketio/socketio.min.js') }}"></script>
+    <script src="../assets/plugins/select2/select2.min.js"></script>
+    <script src="{{ asset('assets/js/custom.js') }}"></script>
     @stack('dashboard')
     <script>
         const initCurrency = () => {
@@ -69,7 +197,6 @@
             });
         }
         const destroyCurrency = () => {
-            var form = $(this);
             $('input.currency').each(function(i) {
                 var self = $(this);
                 try {
@@ -84,6 +211,7 @@
         const clearCurrency = () => {
             $('.currency').autoNumeric('set', "");
         }
+        initCurrency()
 
         var win = navigator.platform.indexOf('Win') > -1;
         if (win && document.querySelector('#sidenav-scrollbar')) {
@@ -111,21 +239,13 @@
 
         socket = io("{{ config('app.socket_url') }}");
 
-        $(document).on('submit', '#form-modal', function(e) {
-            e.preventDefault();
-            destroyCurrency()
-            const form = $('#form-modal')[0];
-            const formData = new FormData(form);
-
-            const socketname = $(this).data('socket-name')
-
-            $('.btn-submit').attr('disabled', 'disabled');
+        const onSubmit = (url, socketname, data) => {
             $.ajax({
                 type: 'POST',
-                url: $(this).attr('action'),
+                url,
                 processData: false,
                 contentType: false,
-                data: formData,
+                data,
                 success: function(response) {
                     Swal.fire({
                         title: response.error ? 'Error!' : 'Success!',
@@ -154,9 +274,33 @@
                     initCurrency()
                 }
             });
+        }
+
+        $(document).on('submit', '#form-modal', function(e) {
+            e.preventDefault();
+            destroyCurrency()
+            const form = $('#form-modal')[0];
+            const formData = new FormData(form);
+            const action = $(this).attr('action')
+
+            const socketname = $(this).data('socket-name')
+
+            $('.btn-submit').attr('disabled', 'disabled');
+            onSubmit(action, socketname, formData)
+        })
+
+        $(document).on('submit', '#form-profile-modal', function(e) {
+            e.preventDefault();
+            const form = $('#form-profile-modal')[0];
+            const formData = new FormData(form);
+            const action = $(this).attr('action')
+
+            const socketname = $(this).data('socket-name')
+
+            $('.btn-submit').attr('disabled', 'disabled');
+            onSubmit(action, socketname, formData)
         })
         $(document).on('ready', function() {
-            initCurrency()
             var csrfToken = $('[name="csrf_token"]');
 
             function refreshToken() {
@@ -167,6 +311,43 @@
             }
 
             setInterval(refreshToken, 3600000); // 1 hour
+        })
+
+        $('.btn-profile').on('click', function() {
+            const formModal = new bootstrap.Modal('#formProfileModal', {
+                keyboard: true,
+                show: true
+            }).show()
+        })
+
+        $('#formProfileModal .kerja_unit_select2').select2({
+            placeholder: 'Pilih Kerja Unit',
+            dropdownParent: $('#formProfileModal'),
+            ajax: {
+                url: '{{ route('api.kerja-unit') }}',
+                dataType: 'json'
+                // Additional AJAX parameters go here see the end of this chapter for the full code of this example
+            }
+        })
+
+        $('#formProfileModal .jabatan_select2').select2({
+            placeholder: 'Pilih Jabatan',
+            dropdownParent: $('#formProfileModal'),
+            ajax: {
+                url: '{{ route('api.jabatan') }}',
+                dataType: 'json'
+                // Additional AJAX parameters go here see the end of this chapter for the full code of this example
+            }
+        })
+
+        $('#formProfileModal .jabatan_dalam_tim_select2').select2({
+            placeholder: 'Pilih Jabatan Dalam Tim',
+            dropdownParent: $('#formProfileModal')
+        })
+
+        $('#formProfileModal .golongan_select2').select2({
+            placeholder: 'Pilih Golongan',
+            dropdownParent: $('#formProfileModal')
         })
     </script>
     @stack('scripts')

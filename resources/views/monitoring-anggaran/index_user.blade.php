@@ -2,13 +2,9 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatable/datatable.min.css') }}">
-    <link rel="stylesheet" href="../assets/plugins/select2/select2.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-bootstrap-5-theme.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-custom.css" />
 @endpush
 
 @push('scripts')
-    <script src="../assets/plugins/select2/select2.min.js"></script>
     <script src="{{ asset('assets/plugins/datatable/datatable.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datatable/datatable.bootstrap5.min.js') }}"></script>
     <script>

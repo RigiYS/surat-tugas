@@ -7,7 +7,7 @@ use App\Http\Requests\MonitoringKegiatanRequest;
 use App\Models\MonitoringKegiatan;
 use App\Models\MonitoringSTOperator;
 use App\Models\Role;
-use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -22,7 +22,8 @@ class MonitoringKegiatanController extends Controller
      */
     public function index()
     {
-        return view('monitoring-kegiatan.index');
+        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")->doesntHave('kegiatan')->count();
+        return view('monitoring-kegiatan.index', compact('dokumen'));
     }
 
     /**
@@ -48,6 +49,7 @@ class MonitoringKegiatanController extends Controller
 
         try {
             $data['file_kegiatan'] = FileHelper::upload_file($request, null, 'file_kegiatan');
+            $data['file_rahasia'] = FileHelper::upload_file($request, null, 'file_rahasia');
             MonitoringKegiatan::insert($data);
         } catch (Exception $e) {
             Log::error($e);
@@ -75,12 +77,14 @@ class MonitoringKegiatanController extends Controller
         $detail->monitoring_s_t_operator_id = $request->monitoring_s_t_operator_id;
         $detail->updated_at = date('Y-m-d H:i:s');
 
-        if (Gate::denies('form-monitoring-kegiatan', $detail->monitoring_st_operator->id)) {
+        $monitoring_operator = MonitoringSTOperator::findOrFail($request->monitoring_s_t_operator_id);
+        if (Gate::denies('form-monitoring-kegiatan', $monitoring_operator)) {
             return response()->json(['error' => 'You are not registered in this ST.'], 403);
         }
 
         try {
-            $data['file_kegiatan'] = FileHelper::upload_file($request, $detail->file_kegiatan, 'file_kegiatan');
+            $detail->file_kegiatan = FileHelper::upload_file($request, $detail->file_kegiatan, 'file_kegiatan');
+            $detail->file_rahasia = FileHelper::upload_file($request, $detail->file_rahasia, 'file_rahasia');
             $detail->save();
         } catch (Exception $e) {
             Log::error($e);
@@ -123,7 +127,7 @@ class MonitoringKegiatanController extends Controller
             }
         }
 
-        $monitoring_kegiatan = MonitoringKegiatan::with(['monitoring_st_operator'])->select('*')->skip($request->start)->take($request->length);
+        $monitoring_kegiatan = MonitoringKegiatan::with(['monitoring_st_operator', 'tim_anggaran'])->select('*')->skip($request->start)->take($request->length);
         $recordsFiltered = MonitoringKegiatan::select('*');
         if ((int) $request->order[0]['column'] > 0) {
             foreach ($request->order[0]['column'] as $i => $value) {
@@ -175,13 +179,15 @@ class MonitoringKegiatanController extends Controller
             $btn_undangan = $value->monitoring_st_operator->file_undangan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_undangan/' . $value->monitoring_st_operator->file_undangan) . "'><span class='fa fa-download'></span> Undangan</a>" : '';
             $btn_st = $value->monitoring_st_operator->file_st ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_st/' . $value->monitoring_st_operator->file_st) . "'><span class='fa fa-download'></span> ST</a>" : '';
             $btn_kegiatan = $value->file_kegiatan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_kegiatan/' . $value->file_kegiatan) . "'><span class='fa fa-download'></span> LapKeg</a>" : '';
+            $btn_rahasia = $value->file_rahasia ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_rahasia/' . $value->file_rahasia) . "'><span class='fa fa-lock'></span> LapKeg Rahasia</a>" : '';
+            $btn_reupload = "<button class='btn btn-sm btn-warning mb-0 btn-form-modal' data-id='" . $value->id . "' data-tim_anggaran_id='" . $value->tim_anggaran_id . "' data-tim_anggaran_nama='" . $value->tim_anggaran->name . "' data-monitoring_s_t_operator_id='" . $value->monitoring_st_operator->id . "' data-monitoring_s_t_operator_no_st='" . $value->monitoring_st_operator->no_st . "' data-start_date='" . $value->monitoring_st_operator->start_date . "' data-end_date='" . $value->monitoring_st_operator->end_date . "' data-kegiatan='" . $value->monitoring_st_operator->kegiatan . "' data-lokasi='" . $value->monitoring_st_operator->lokasi . "' data-file_kegiatan='" . $value->file_kegiatan . "' data-file_rahasia='" . $value->file_rahasia . "' data-action='" . route('monitoring-kegiatans.update', $value->id) . "'><span class='fa fa-undo'></span></button>";
             $data[] = [
                 $request->start + $key + 1,
                 $value->monitoring_st_operator->no_st,
                 date('d-m-Y', strtotime($value->monitoring_st_operator->start_date)),
                 date('d-m-Y', strtotime($value->monitoring_st_operator->end_date)),
                 $value->monitoring_st_operator->kegiatan,
-                '<div class="btn-group">' . $btn_undangan . $btn_st . $btn_kegiatan . '</div>',
+                '<div class="btn-group">' . $btn_undangan . $btn_st . $btn_kegiatan . $btn_rahasia . $btn_reupload . '</div>',
             ];
         }
 

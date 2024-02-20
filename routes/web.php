@@ -12,6 +12,7 @@ use App\Http\Controllers\KategoriPengawasanController;
 use App\Http\Controllers\MonitoringAnggaranController;
 use App\Http\Controllers\MonitoringKegiatanController;
 use App\Http\Controllers\MonitoringSTOperatorController;
+use App\Http\Controllers\MonitoringTindakLanjutController;
 use App\Http\Controllers\NomorAkunController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\SubKategoriPengawasanController;
@@ -33,7 +34,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 
-Route::group(['middleware' => 'auth'], function () {
+Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::group(['as' => 'api.', 'prefix' => 'api'], function () {
         Route::get('induk-kerja-unit', [IndukUnitKerjaController::class, 'get_api'])->name('induk-kerja-unit');
         Route::get('kerja-unit', [UnitKerjaController::class, 'get_api'])->name('kerja-unit');
@@ -82,6 +83,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'store'])->name('anggaran-keseluruhan');
         Route::post('cara-bayar', [CaraBayarController::class, 'store'])->name('cara-bayar');
         Route::post('monitoring-anggarans', [MonitoringAnggaranController::class, 'store'])->name('monitoring-anggarans');
+        Route::post('monitoring-tindak-lanjuts', [MonitoringAnggaranController::class, 'store'])->name('monitoring-tindak-lanjuts');
     });
 
     Route::group(['as' => 'update.', 'prefix' => 'update'], function () {
@@ -98,6 +100,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::put('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'update'])->name('anggaran-keseluruhan');
         Route::put('cara-bayar', [CaraBayarController::class, 'update'])->name('cara-bayar');
         Route::put('monitoring-anggarans', [MonitoringAnggaranController::class, 'update'])->name('monitoring-anggarans');
+        Route::put('monitoring-tindak-lanjuts', [MonitoringAnggaranController::class, 'update'])->name('monitoring-tindak-lanjuts');
     });
 
     Route::group(['as' => 'destroy.', 'prefix' => 'destroy'], function () {
@@ -114,6 +117,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::delete('anggaran-keseluruhan', [AnggaranKeseluruhanController::class, 'destroy'])->name('anggaran-keseluruhan');
         Route::delete('cara-bayar', [CaraBayarController::class, 'destroy'])->name('cara-bayar');
         Route::delete('monitoring-anggarans', [MonitoringAnggaranController::class, 'destroy'])->name('monitoring-anggarans');
+        Route::delete('monitoring-tindak-lanjuts', [MonitoringAnggaranController::class, 'destroy'])->name('monitoring-tindak-lanjuts');
     });
 
     Route::put('monitoring-anggarans/detail/{id}/status', [MonitoringAnggaranController::class, 'update_status'])->name('monitoring-anggarans.update_status')->middleware('form-monitoring');
@@ -125,6 +129,8 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('/', [HomeController::class, 'home']);
     Route::get('/dashboard', [HomeController::class, 'home'])->name('dashboard');
     Route::post('/dashboard/data', [HomeController::class, 'data'])->name('dashboard.data');
+    Route::get('/profile', [HomeController::class, 'profile'])->name('profile');
+    Route::put('/profile', [HomeController::class, 'profile_update'])->name('profile.update');
 
     Route::resource('induk-unit-kerja', IndukUnitKerjaController::class)->middleware('master-data');
     Route::resource('unit-kerja', UnitKerjaController::class)->middleware('master-data');
@@ -147,6 +153,7 @@ Route::group(['middleware' => 'auth'], function () {
     Route::get('monitoring-anggaran-users', [MonitoringAnggaranController::class, 'index_user'])->name('monitoring-anggaran-users.index');
     Route::resource('monitoring-anggarans', MonitoringAnggaranController::class)->only('store', 'update')->middleware('form-monitoring');
     Route::resource('monitoring-kegiatans', MonitoringKegiatanController::class)->middleware('monitoring-kegiatan');
+    Route::resource('monitoring-tindak-lanjuts', MonitoringTindakLanjutController::class)->middleware('monitoring-tindak-lanjut');
 
     Route::get('/logout', [SessionsController::class, 'destroy']);
     Route::get('/login', function () {

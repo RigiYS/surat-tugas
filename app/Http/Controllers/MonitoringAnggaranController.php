@@ -129,6 +129,8 @@ class MonitoringAnggaranController extends Controller
             foreach ($request->order[0]['column'] as $i => $value) {
                 $monitoring_anggaran->orderBy($request->order[$i]['column'], $request->order[$i]['dir']);
             }
+        } else {
+            $monitoring_anggaran->orderBy("monitoring_s_t_operator_id", "DESC");
         }
         foreach ($request->columns as $key => $value) {
             if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;
@@ -159,11 +161,11 @@ class MonitoringAnggaranController extends Controller
         foreach ($monitoring_anggaran->get() as $key => $value) {
             $btn_undangan = $value->monitoring_st_operator->file_undangan ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_undangan/' . $value->monitoring_st_operator->file_undangan) . "'><span class='fa fa-download'></span></a>" : '';
             $btn_st = $value->monitoring_st_operator->file_st ? "<a target='_blank' class='btn btn-sm btn-info mb-0' href='" . asset('storage/file_st/' . $value->monitoring_st_operator->file_st) . "'><span class='fa fa-download'></span></a>" : '';
-            $btn_status_keuangan = !$value->status_keuangan ? ' | 
+            $btn_status_keuangan = !$value->status_keuangan ? ' |
             <a href="#" class="text-success btn-status-keuangan" data-id="' . $value->id . '">
                 Penyelesaian Keuangan
             </a>' : '';
-            $btn_kppn_sp2d = !$value->kppn_sp2d ? '| 
+            $btn_kppn_sp2d = !$value->kppn_sp2d ? '|
             <a href="#" class="text-success btn-kppn_sp2d" data-id="' . $value->id . '">
                 KPPN SP2D
             </a>' : '';
@@ -200,6 +202,8 @@ class MonitoringAnggaranController extends Controller
             foreach ($request->order[0]['column'] as $i => $value) {
                 $monitoring_anggaran->orderBy($request->order[$i]['column'], $request->order[$i]['dir']);
             }
+        } else {
+            $monitoring_anggaran->orderBy("id", "DESC");
         }
         foreach ($request->columns as $key => $value) {
             if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;

@@ -2,14 +2,7 @@
     <meta name="csrf_token" content="{{ csrf_token() }}">
 @endpush
 
-@push('styles')
-    <link rel="stylesheet" href="../assets/plugins/select2/select2.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-bootstrap-5-theme.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-custom.css" />
-@endpush
-
 @push('scripts')
-    <script src="../assets/plugins/select2/select2.min.js"></script>
     <script>
         $(document).on('click', '.btn-form-modal', function(event) {
             const monitoringSTOperatorId = $(this).data('monitoring_s_t_operator_id') || "",
@@ -21,8 +14,10 @@
                 kegiatan = $(this).data('kegiatan') || "",
                 lokasi = $(this).data('lokasi') || "",
                 action = $(this).data('action') || "",
-                file_kegiatan = $(this).data['file_kegiatan'] || "",
+                file_kegiatan = $(this).data('file_kegiatan') || "",
                 file_kegiatan_link = `{{ asset('storage/file_kegiatan') }}`,
+                file_rahasia = $(this).data('file_rahasia') || "",
+                file_rahasia_link = `{{ asset('storage/file_rahasia') }}`,
                 date_start = start_date ? convertMysqlDateToDateID(start_date) : '',
                 date_end = end_date ? convertMysqlDateToDateID(end_date) : ''
 
@@ -36,16 +31,59 @@
             $('#lokasi').val(lokasi)
             $('#kegiatan').val(kegiatan)
             $('.attachment_file_kegiatan').remove()
+            $('.attachment_file_rahasia').remove()
+
             if (file_kegiatan) {
                 $('#file_kegiatan_layout').append(`<a href="${file_kegiatan_link}/${file_kegiatan}" target="_blank" class="attachment_file_kegiatan btn btn-sm btn-primary">
+                    <span class="fa fa-download"></span>
+                </a>`)
+            }
+            if (file_rahasia) {
+                $('#file_rahasia_layout').append(`<a href="${file_rahasia_link}/${file_rahasia}" target="_blank" class="attachment_file_rahasia btn btn-sm btn-primary">
                     <span class="fa fa-download"></span>
                 </a>`)
             }
 
             if (monitoringSTOperatorId != '') {
                 $('#form-modal input[name="_method"]').val('PUT')
+                $('.tim_anggaran_id_select2').select2({
+                    readonly: true
+                });
+                $('.monitoring_s_t_operator_id_select2').select2({
+                    readonly: true
+                });
             } else {
                 $('#form-modal input[name="_method"]').val('POST')
+                $('.monitoring_s_t_operator_id_select2').select2({
+                    placeholder: 'No ST',
+                    dropdownParent: $('.modal'),
+                    ajax: {
+                        url: '{{ route('api.monitoring-st-operators') }}?is_without_kegiatan=1',
+                        dataType: 'json',
+                        // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+                    }
+                }).on('select2:select', function(e) {
+                    const end_date = e.params.data['data-end_date'],
+                        start_date = e.params.data['data-start_date'],
+                        lokasi = e.params.data['data-lokasi'],
+                        kegiatan = e.params.data['data-kegiatan'],
+                        date_start = convertMysqlDateToDateID(start_date),
+                        date_end = convertMysqlDateToDateID(end_date)
+
+                    $('#start_date').val(`${date_start}`)
+                    $('#end_date').val(`${date_end}`)
+                    $('#lokasi').val(lokasi)
+                    $('#kegiatan').val(kegiatan)
+                })
+                $('.tim_anggaran_id_select2').select2({
+                    placeholder: 'PIC',
+                    dropdownParent: $('.modal'),
+                    ajax: {
+                        url: '{{ route('api.tim-anggaran') }}',
+                        dataType: 'json'
+                        // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+                    }
+                })
             }
 
             const formModal = new bootstrap.Modal('#formModal', {
@@ -53,37 +91,6 @@
                 show: true
             }).show()
         });
-
-        $('.monitoring_s_t_operator_id_select2').select2({
-            placeholder: 'No ST',
-            dropdownParent: $('.modal'),
-            ajax: {
-                url: '{{ route('api.monitoring-st-operators') }}?is_without_kegiatan=1',
-                dataType: 'json',
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-        }).on('select2:select', function(e) {
-            const end_date = e.params.data['data-end_date'],
-                start_date = e.params.data['data-start_date'],
-                lokasi = e.params.data['data-lokasi'],
-                kegiatan = e.params.data['data-kegiatan'],
-                date_start = convertMysqlDateToDateID(start_date),
-                date_end = convertMysqlDateToDateID(end_date)
-
-            $('#start_date').val(`${date_start}`)
-            $('#end_date').val(`${date_end}`)
-            $('#lokasi').val(lokasi)
-            $('#kegiatan').val(kegiatan)
-        })
-        $('.tim_anggaran_id_select2').select2({
-            placeholder: 'PIC',
-            dropdownParent: $('.modal'),
-            ajax: {
-                url: '{{ route('api.tim-anggaran') }}',
-                dataType: 'json'
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-        })
     </script>
 @endpush
 
@@ -132,6 +139,13 @@
                             <label for="file_kegiatan">File Kegiatan</label><br>
                             <div id="file_kegiatan_layout" class="d-flex">
                                 <input type="file" name="file_kegiatan" id="file_kegiatan"
+                                    accept="image/*,application/pdf">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label for="file_rahasia"><span class="fa fa-lock"></span> File Kegiatan Rahasia</label><br>
+                            <div id="file_rahasia_layout" class="d-flex">
+                                <input type="file" name="file_rahasia" id="file_rahasia"
                                     accept="image/*,application/pdf">
                             </div>
                         </div>

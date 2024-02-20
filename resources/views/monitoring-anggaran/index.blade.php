@@ -2,9 +2,6 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatable/datatable.min.css') }}">
-    <link rel="stylesheet" href="../assets/plugins/select2/select2.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-bootstrap-5-theme.min.css" />
-    <link rel="stylesheet" href="../assets/plugins/select2/select2-custom.css" />
     <style>
         .select2-container {
             width: 100% !important;
@@ -13,7 +10,6 @@
 @endpush
 
 @push('scripts')
-    <script src="../assets/plugins/select2/select2.min.js"></script>
     <script src="{{ asset('assets/plugins/datatable/datatable.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datatable/datatable.bootstrap5.min.js') }}"></script>
     <script>
@@ -213,12 +209,6 @@
                             <div>
                                 <h5>Data Monitoring Anggaran</h5>
                             </div>
-                            @can('form-monitoring')
-                                <button data-action="{{ route('monitoring-anggarans.store') }}"
-                                    class="btn btn-sm btn-form-modal bg-gradient-primary">
-                                    <span class="fa fa-plus"></span> Tambah Data
-                                </button>
-                            @endcan
                         </div>
                     </div>
                     <div class="card-body pb-2 pb-3">
@@ -303,9 +293,6 @@
                             </table>
                         </div>
                     </div>
-                    @can('monitoring-kegiatan')
-                        @include('monitoring-anggaran._modal-form')
-                    @endcan
                     @include('layouts._modal_delete')
                 </div>
             </div>

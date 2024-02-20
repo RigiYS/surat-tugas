@@ -72,6 +72,19 @@
                     </a>
                 </li>
             @endcan
+            @can('monitoring-tindak-lanjut')
+                <li class="nav-item">
+                    <a class="nav-link {{ Request::is('monitoring-tindak-lanjuts') ? 'active' : '' }}"
+                        href="{{ url('monitoring-tindak-lanjuts') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span
+                                class="fa fa-laptop{{ Request::is('monitoring-tindak-lanjuts') ? ' text-white' : '' }}"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Monitoring TL</span>
+                    </a>
+                </li>
+            @endcan
             @can('master-data')
                 <li class="nav-item mt-3">
                     <h6 class="ps-4 ms-2 text-uppercase text-xs font-weight-bolder opacity-6">Master Data</h6>

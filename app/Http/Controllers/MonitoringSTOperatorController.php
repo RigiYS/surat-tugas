@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\FileHelper;
 use App\Http\Requests\MonitoringSTOperatorRequest;
 use App\Models\HariLibur;
+use App\Models\MonitoringAnggaran;
 use App\Models\Role;
 use App\Models\MonitoringSTOperator;
 use App\Models\MonitoringSTOperatorUsers;
@@ -62,6 +63,22 @@ class MonitoringSTOperatorController extends Controller
             }
 
             MonitoringSTOperatorUsers::insert($insertUsers);
+
+            if ($data['is_non_anggaran'] == 1) {
+                $data['non_anggaran']['monitoring_s_t_operator_id'] = $monitoring_s_t_operator->id;
+                $data['non_anggaran']['type'] = MonitoringAnggaran::TYPE['NON ANGGARAN'];
+                $data['non_anggaran']['created_at'] = date('Y-m-d H:i:s');
+                $data['non_anggaran']['updated_at'] = date('Y-m-d H:i:s');
+                MonitoringAnggaran::insert($data['non_anggaran']);
+            }
+
+            if ($data['is_anggaran'] == 1) {
+                $data['anggaran']['monitoring_s_t_operator_id'] = $monitoring_s_t_operator->id;
+                $data['anggaran']['type'] = MonitoringAnggaran::TYPE['ANGGARAN'];
+                $data['anggaran']['created_at'] = date('Y-m-d H:i:s');
+                $data['anggaran']['updated_at'] = date('Y-m-d H:i:s');
+                MonitoringAnggaran::insert($data['anggaran']);
+            }
             DB::commit();
         } catch (Exception $e) {
             DB::rollback();
@@ -70,6 +87,14 @@ class MonitoringSTOperatorController extends Controller
         }
 
         return response()->json(['success' => __('form.add_success')]);
+    }
+
+    public function show($id)
+    {
+        $data = MonitoringSTOperator::findOrFail($id);
+        $data->load('anggaran_non_anggaran', 'anggaran_anggaran', 'anggaran_non_anggaran.tim_anggaran', 'anggaran_anggaran.tim_anggaran', 'anggaran_non_anggaran.nomor_akun', 'anggaran_anggaran.nomor_akun', 'anggaran_non_anggaran.cara_bayar', 'anggaran_anggaran.cara_bayar');
+
+        return response()->json(['data' => $data]);
     }
 
     private function checkUserIsExistInTheDate($user_ids, $start_date, $end_date, $monitoring_s_t_operator_id = null)
@@ -125,6 +150,20 @@ class MonitoringSTOperatorController extends Controller
             }
 
             MonitoringSTOperatorUsers::insert($insertUsers);
+
+            if (!empty($data['is_non_anggaran'])) {
+                $data['non_anggaran']['updated_at'] = date('Y-m-d H:i:s');
+                MonitoringAnggaran::updateOrCreate(['monitoring_s_t_operator_id' => $monitoring_s_t_operator->id, 'type' => MonitoringAnggaran::TYPE['NON ANGGARAN']], $data['non_anggaran']);
+            } else {
+                MonitoringAnggaran::where('monitoring_s_t_operator_id', $monitoring_s_t_operator->id)->where('type', MonitoringAnggaran::TYPE['NON ANGGARAN'])->delete();
+            }
+
+            if (!empty($data['is_anggaran'])) {
+                $data['anggaran']['updated_at'] = date('Y-m-d H:i:s');
+                MonitoringAnggaran::updateOrCreate(['monitoring_s_t_operator_id' => $monitoring_s_t_operator->id, 'type' => MonitoringAnggaran::TYPE['ANGGARAN']], $data['anggaran']);
+            } else {
+                MonitoringAnggaran::where('monitoring_s_t_operator_id', $monitoring_s_t_operator->id)->where('type', MonitoringAnggaran::TYPE['ANGGARAN'])->delete();
+            }
             DB::commit();
         } catch (Exception $e) {
             DB::rollback();
@@ -197,8 +236,6 @@ class MonitoringSTOperatorController extends Controller
             });
         }
 
-        // dd($monitoring_st_operators->toSql());
-
         $data = [];
         foreach ($monitoring_st_operators->get() as $value) {
             $userIds = "";
@@ -212,6 +249,7 @@ class MonitoringSTOperatorController extends Controller
             }
             $userNames = substr($userNames, 0, -2);
             $curdata = [
+                'st_id' => $value->id,
                 'title' => $value->kegiatan,
                 'start_date' => $value->start_date,
                 'end_date' => $value->end_date,
