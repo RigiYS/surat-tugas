@@ -8,6 +8,7 @@ use App\Http\Requests\UserUpdateRequest;
 use App\Models\AnggaranKeseluruhan;
 use App\Models\MonitoringAnggaran;
 use App\Models\MonitoringSTOperator;
+use App\Models\MonitoringTindakLanjut;
 use App\Models\TimAnggaran;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -24,7 +25,9 @@ class HomeController extends Controller
 
         $dokumen = MonitoringSTOperator::where('end_date', '<', date('Y-m-d'))->doesntHave('kegiatan')->count();
 
-        return view('dashboard', compact('dinas', 'dokumen'));
+        $persentaseRekom = MonitoringTindakLanjut::selectRaw('SUM(rekom) as rekom, SUM(status_tl_s) as tl_s')->first();
+
+        return view('dashboard', compact('dinas', 'dokumen', 'persentaseRekom'));
     }
 
     public function data(Request $request)

@@ -209,6 +209,18 @@
             <div class="card h-100">
                 <div class="card-body p-3 d-flex flex-column">
                     <div>
+                        <h6 class="ms-2 mb-0 text-center"> Persentase Rekom Selesai </h6>
+                    </div>
+                    <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+                        <h2>{{ (($persentaseRekom->tl_s ?? 0) / ($persentaseRekom->rekom ?? 1)) * 100 }}%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-2 pb-5">
+            <div class="card h-100">
+                <div class="card-body p-3 d-flex flex-column">
+                    <div>
                         <h6 class="ms-2 mb-0"> Laporan Kegiatan </h6>
                         <p class="mb-3 text-center text-sm">Belum Diupload</p>
                     </div>
@@ -218,7 +230,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-12 col-md-10 d-flex flex-column">
+        <div class="col-12 col-md-8 d-flex flex-column">
             <h5 class="ps-2 pb-3"> Yang Dinas Hari Ini </h5>
             <div class="slider-container ailgn-items-center flex-grow-1 h-100 py-2">
                 @if (count($dinas) >= 1)

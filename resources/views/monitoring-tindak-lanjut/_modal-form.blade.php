@@ -5,6 +5,8 @@
 @push('scripts')
     <script>
         $(document).on('click', '.btn-form-modal', function(event) {
+            const id = $(this).data('id') || "";
+            const unitId = $(this).data('unit_id') || "";
             const name = $(this).data('name') || "";
             const temuan = $(this).data('temuan') || "";
             const rekom = $(this).data('rekom') || "";
@@ -16,6 +18,7 @@
             const setor = $(this).data('setor') || "";
             const action = $(this).data('action') || "";
 
+            $('.unit_select2').html(`<option value="${unitId}" selected>${name}</option>`).trigger('change');
             $('#name').val(name);
             $('#temuan').val(temuan);
             $('#rekom').val(rekom);
@@ -27,7 +30,7 @@
             $('#setor').autoNumeric('set', setor);
             $('#form-modal').attr('action', action);
 
-            if (name != '') {
+            if (id != '') {
                 $('#form-modal input[name="_method"]').val('PUT')
             } else {
                 $('#form-modal input[name="_method"]').val('POST')
@@ -38,6 +41,25 @@
                 show: true
             }).show()
         });
+
+        $('.unit_select2').select2({
+            placeholder: 'Pilih Unit',
+            dropdownParent: $('#formModal'),
+            ajax: {
+                url: '{{ route('api.unit-kerja-province') }}',
+                dataType: 'json',
+                processResults: function(data) {
+                    const results = data.results?.map(val => ({
+                        id: (val.type + ":" + val.id),
+                        text: val.text
+                    }))
+                    return {
+                        results
+                    };
+                }
+            }
+
+        })
     </script>
 @endpush
 
@@ -56,7 +78,8 @@
                     <div class="row">
                         <div class="col-12">
                             <label for="name">K/L Provinsi Tahun</label>
-                            <input type="text" name="name" id="name" class="form-control">
+                            <select name="unit" id="unit" class="form-control w-100 unit_select2">
+                            </select>
                         </div>
                         <div class="col-md-6 col-12">
                             <label for="temuan">Temuan</label>

@@ -16,14 +16,14 @@ class CreateMonitoringTindakLanjutsTable extends Migration
         Schema::create('monitoring_tindak_lanjuts', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->integer('temuan');
-            $table->integer('rekom');
-            $table->integer('status_tl_s');
-            $table->integer('status_tl_bs');
-            $table->integer('status_tl_bd');
-            $table->integer('status_tl_tptd');
-            $table->integer('jumlah');
-            $table->integer('setor');
+            $table->integer('temuan')->nullable();
+            $table->integer('rekom')->nullable();
+            $table->integer('status_tl_s')->nullable();
+            $table->integer('status_tl_bs')->nullable();
+            $table->integer('status_tl_bd')->nullable();
+            $table->integer('status_tl_tptd')->nullable();
+            $table->integer('jumlah')->nullable();
+            $table->integer('setor')->nullable();
             $table->timestamps();
         });
     }

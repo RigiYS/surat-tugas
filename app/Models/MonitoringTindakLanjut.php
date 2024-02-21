@@ -10,7 +10,6 @@ class MonitoringTindakLanjut extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
         'temuan',
         'rekom',
         'status_tl_s',
@@ -19,7 +18,19 @@ class MonitoringTindakLanjut extends Model
         'status_tl_tptd',
         'jumlah',
         'setor',
+        'unit_kerja_id',
+        'unit_province_id',
         'created_at',
         'updated_at',
     ];
+
+    public function unit_kerja()
+    {
+        return $this->belongsTo(UnitKerja::class, 'unit_kerja_id', 'id');
+    }
+
+    public function unit_province()
+    {
+        return $this->belongsTo(UnitProvince::class, 'unit_province_id', 'id');
+    }
 }

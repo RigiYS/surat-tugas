@@ -26,11 +26,11 @@
                     </div>
                     <div class="card-body pb-2 pb-3">
                         <div class="table-responsive">
-                            <table class="table align-items-center mb-0 text-sm datatable">
+                            <table class="table table-bordered align-items-center mb-0 text-sm datatable">
                                 <thead class="bg-dark">
                                     <tr>
                                         <th rowspan="2"
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             No</th>
                                         <th rowspan="2"
                                             class="text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-2">
@@ -44,10 +44,6 @@
                                         <th colspan="4"
                                             class="text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-2">
                                             STATUS TL</th>
-                                        <th
-                                            class="text-uppercase text-center text-secondary text-center text-xxs opacity-7 px-2">
-                                            Persentase
-                                        </th>
                                         <th colspan="3"
                                             class="text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-2">
                                             Nilai (RP)</th>
@@ -58,28 +54,25 @@
                                     </tr>
                                     <tr>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             S</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             BS</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             BD</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             TPTD</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
-                                            (Rekom / Status TL S)</th>
-                                        <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Jumlah</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Setor</th>
                                         <th
-                                            class="ps-4 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
+                                            class="px-2 text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 px-0">
                                             Sisa</th>
                                     </tr>
                                 </thead>
@@ -109,15 +102,15 @@
                                         @endphp
                                         <tr>
                                             <td class="text-center">{{ $key + 1 }}</td>
-                                            <td class="text-center">{{ $monitoring->name }}</td>
+                                            <td class="text-center">
+                                                {{ $monitoring->unit_kerja->name ?? ($monitoring->unit_province->name ?? '') }}
+                                            </td>
                                             <td class="text-center">{{ $monitoring->temuan }}</td>
                                             <td class="text-center">{{ $monitoring->rekom }}</td>
                                             <td class="text-center">{{ $monitoring->status_tl_s }}</td>
                                             <td class="text-center">{{ $monitoring->status_tl_bs }}</td>
                                             <td class="text-center">{{ $monitoring->status_tl_bd }}</td>
                                             <td class="text-center">{{ $monitoring->status_tl_tptd }}</td>
-                                            <td class="text-center">
-                                                {{ ($monitoring->status_tl_s / $monitoring->rekom) * 100 }} %</td>
                                             <td class="text-center">{{ number_format($monitoring->jumlah, 0, ',', '.') }}
                                             </td>
                                             <td class="text-center">{{ number_format($monitoring->setor, 0, ',', '.') }}
@@ -127,9 +120,18 @@
                                             </td>
                                             <td class="text-center">
                                                 <div class="btn-group">
+                                                    @php
+                                                        $unitId = '';
+                                                        if (!empty($monitoring->unit_kerja_id)) {
+                                                            $unitId = 'unit_kerja_id:' . $monitoring->unit_kerja->id;
+                                                        } elseif (!empty($monitoring->unit_province_id)) {
+                                                            $unitId = 'unit_province_id:' . $monitoring->unit_province->id;
+                                                        }
+                                                    @endphp
                                                     <a href="#" class="text-warning btn-form-modal"
                                                         data-action="{{ route('monitoring-tindak-lanjuts.update', $monitoring->id) }}"
-                                                        data-name="{{ $monitoring->name }}"
+                                                        data-id="{{ $monitoring->id }}" data-unit_id="{{ $unitId }}"
+                                                        data-name="{{ $monitoring->unit_kerja->name ?? ($monitoring->unit_province->name ?? '') }}"
                                                         data-temuan="{{ $monitoring->temuan }}"
                                                         data-rekom="{{ $monitoring->rekom }}"
                                                         data-status_tl_s="{{ $monitoring->status_tl_s }}"
@@ -168,7 +170,6 @@
                                             <td class="text-center">{{ $status_tl_bs }}</td>
                                             <td class="text-center">{{ $status_tl_bd }}</td>
                                             <td class="text-center">{{ $status_tl_tptd }}</td>
-                                            <td class="text-center"></td>
                                             <td class="text-center">{{ number_format($jumlah, 0, ',', '.') }}
                                             </td>
                                             <td class="text-center">{{ number_format($setor, 0, ',', '.') }}

@@ -19,6 +19,7 @@ use App\Http\Controllers\SubKategoriPengawasanController;
 use App\Http\Controllers\TimAnggaranBulanController;
 use App\Http\Controllers\TimAnggaranController;
 use App\Http\Controllers\UnitKerjaController;
+use App\Http\Controllers\UnitProvinceController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -46,11 +47,13 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
         Route::get('nomor-akun', [NomorAkunController::class, 'get_api'])->name('nomor-akun');
         Route::get('cara-bayar', [CaraBayarController::class, 'get_api'])->name('cara-bayar');
         Route::get('monitoring-anggaran/get_info_per_pic/{id}', [MonitoringAnggaranController::class, 'get_info_per_pic'])->name('monitoring-anggaran.get_info_per_pic');
+        Route::get('kerja-unit-province', [MonitoringTindakLanjutController::class, 'get_api_unit'])->name('unit-kerja-province');
     });
 
     Route::group(['as' => 'datatable.', 'prefix' => 'datatable'], function () {
         Route::get('induk-unit-kerja', [IndukUnitKerjaController::class, 'get_datatable'])->name('induk-unit-kerja')->middleware('master-data');
         Route::get('unit-kerja', [UnitKerjaController::class, 'get_datatable'])->name('unit-kerja')->middleware('master-data');
+        Route::get('unit-province', [UnitProvinceController::class, 'get_datatable'])->name('unit-province')->middleware('master-data');
         Route::get('jabatan', [JabatanController::class, 'get_datatable'])->name('jabatan')->middleware('master-data');
         Route::get('berkas', [BerkasController::class, 'get_datatable'])->name('berkas')->middleware('master-data');
         Route::get('hari-libur', [HariLiburController::class, 'get_datatable'])->name('hari-libur')->middleware('master-data');
@@ -72,6 +75,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
         Route::post('induk-unit-kerja', [IndukUnitKerjaController::class, 'store'])->name('induk-unit-kerja');
         Route::post('unit-kerja', [UnitKerjaController::class, 'store'])->name('unit-kerja');
+        Route::post('unit-province', [UnitProvinceController::class, 'store'])->name('unit-province');
         Route::post('jabatan', [JabatanController::class, 'store'])->name('jabatan');
         Route::post('berkas', [BerkasController::class, 'store'])->name('berkas');
         Route::post('hari-libur', [HariLiburController::class, 'store'])->name('hari-libur');
@@ -89,6 +93,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::group(['as' => 'update.', 'prefix' => 'update'], function () {
         Route::put('induk-unit-kerja', [IndukUnitKerjaController::class, 'update'])->name('induk-unit-kerja');
         Route::put('unit-kerja', [UnitKerjaController::class, 'update'])->name('unit-kerja');
+        Route::put('unit-province', [UnitProvinceController::class, 'update'])->name('unit-province');
         Route::put('jabatan', [JabatanController::class, 'update'])->name('jabatan');
         Route::put('berkas', [BerkasController::class, 'update'])->name('berkas');
         Route::put('hari-libur', [HariLiburController::class, 'update'])->name('hari-libur');
@@ -106,6 +111,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::group(['as' => 'destroy.', 'prefix' => 'destroy'], function () {
         Route::delete('induk-unit-kerja', [IndukUnitKerjaController::class, 'destroy'])->name('induk-unit-kerja');
         Route::delete('unit-kerja', [UnitKerjaController::class, 'destroy'])->name('unit-kerja');
+        Route::delete('unit-province', [UnitProvinceController::class, 'destroy'])->name('unit-province');
         Route::delete('jabatan', [JabatanController::class, 'destroy'])->name('jabatan');
         Route::delete('berkas', [BerkasController::class, 'destroy'])->name('berkas');
         Route::delete('hari-libur', [HariLiburController::class, 'destroy'])->name('hari-libur');
@@ -134,6 +140,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
 
     Route::resource('induk-unit-kerja', IndukUnitKerjaController::class)->middleware('master-data');
     Route::resource('unit-kerja', UnitKerjaController::class)->middleware('master-data');
+    Route::resource('unit-province', UnitProvinceController::class)->middleware('master-data');
     Route::resource('jabatan', JabatanController::class)->middleware('master-data');
     Route::resource('berkas', BerkasController::class)->middleware('master-data');
     Route::get('hari-libur/check', [HariLiburController::class, 'check'])->name('hari-libur.check');

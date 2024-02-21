@@ -24,7 +24,7 @@ class MonitoringTindakLanjutRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'nullable',
+            'unit' => 'nullable',
             'temuan' => 'nullable',
             'rekom' => 'nullable',
             'status_tl_s' => 'nullable',
