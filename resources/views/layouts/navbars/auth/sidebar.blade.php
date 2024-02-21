@@ -110,6 +110,16 @@
                     </a>
                 </li>
                 <li class="nav-item mt-2">
+                    <a class="nav-link {{ Request::is('unit-province') ? 'active' : '' }}"
+                        href="{{ route('unit-province.index') }}">
+                        <div
+                            class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+                            <span class="fa fa-users"></span>
+                        </div>
+                        <span class="nav-link-text ms-1">Province</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-2">
                     <a class="nav-link {{ Request::is('jabatan') ? 'active' : '' }}" href="{{ route('jabatan.index') }}">
                         <div
                             class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
