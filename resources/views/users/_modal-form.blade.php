@@ -48,7 +48,7 @@
 
         $('.kerja_unit_select2').select2({
             placeholder: 'Pilih Kerja Unit',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.kerja-unit') }}',
                 dataType: 'json'
@@ -58,7 +58,7 @@
 
         $('.jabatan_select2').select2({
             placeholder: 'Pilih Jabatan',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.jabatan') }}',
                 dataType: 'json'

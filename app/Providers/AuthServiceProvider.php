@@ -50,7 +50,7 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         Gate::define('monitoring-tindak-lanjut', function (User $user) {
-            return $user->roles->contains('name', Role::TYPE['operator']);
+            return  $user->roles->contains('name', Role::TYPE['User']) || $user->roles->contains('name', Role::TYPE['operator']);
         });
     }
 }

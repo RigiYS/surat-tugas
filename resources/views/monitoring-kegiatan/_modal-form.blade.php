@@ -47,16 +47,18 @@
             if (monitoringSTOperatorId != '') {
                 $('#form-modal input[name="_method"]').val('PUT')
                 $('.tim_anggaran_id_select2').select2({
+                    dropdownParent: $('#formModal'),
                     readonly: true
                 });
                 $('.monitoring_s_t_operator_id_select2').select2({
+                    dropdownParent: $('#formModal'),
                     readonly: true
                 });
             } else {
                 $('#form-modal input[name="_method"]').val('POST')
                 $('.monitoring_s_t_operator_id_select2').select2({
                     placeholder: 'No ST',
-                    dropdownParent: $('.modal'),
+                    dropdownParent: $('#formModal'),
                     ajax: {
                         url: '{{ route('api.monitoring-st-operators') }}?is_without_kegiatan=1',
                         dataType: 'json',
@@ -77,7 +79,7 @@
                 })
                 $('.tim_anggaran_id_select2').select2({
                     placeholder: 'PIC',
-                    dropdownParent: $('.modal'),
+                    dropdownParent: $('#formModal'),
                     ajax: {
                         url: '{{ route('api.tim-anggaran') }}',
                         dataType: 'json'

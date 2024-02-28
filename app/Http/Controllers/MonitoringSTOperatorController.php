@@ -64,7 +64,7 @@ class MonitoringSTOperatorController extends Controller
 
             MonitoringSTOperatorUsers::insert($insertUsers);
 
-            if ($data['is_non_anggaran'] == 1) {
+            if (($data['is_non_anggaran'] ?? 0) == 1) {
                 $data['non_anggaran']['monitoring_s_t_operator_id'] = $monitoring_s_t_operator->id;
                 $data['non_anggaran']['type'] = MonitoringAnggaran::TYPE['NON ANGGARAN'];
                 $data['non_anggaran']['created_at'] = date('Y-m-d H:i:s');
@@ -72,7 +72,7 @@ class MonitoringSTOperatorController extends Controller
                 MonitoringAnggaran::insert($data['non_anggaran']);
             }
 
-            if ($data['is_anggaran'] == 1) {
+            if (($data['is_anggaran'] ?? 0) == 1) {
                 $data['anggaran']['monitoring_s_t_operator_id'] = $monitoring_s_t_operator->id;
                 $data['anggaran']['type'] = MonitoringAnggaran::TYPE['ANGGARAN'];
                 $data['anggaran']['created_at'] = date('Y-m-d H:i:s');

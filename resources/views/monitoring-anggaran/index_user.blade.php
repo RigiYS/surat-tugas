@@ -304,9 +304,6 @@
                             </table>
                         </div>
                     </div>
-                    @can('monitoring-kegiatan')
-                        @include('monitoring-anggaran._modal-form')
-                    @endcan
                     @include('layouts._modal_delete')
                 </div>
             </div>

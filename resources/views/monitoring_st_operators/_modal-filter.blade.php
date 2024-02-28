@@ -10,7 +10,7 @@
     <script>
         $('#filter-users').select2({
             placeholder: 'Pilih User',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             allowClear: true,
             ajax: {
                 url: '{{ route('api.users') }}',

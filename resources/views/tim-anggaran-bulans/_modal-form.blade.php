@@ -30,7 +30,7 @@
 
         $('.tim_anggaran_id_select2').select2({
             placeholder: 'No ST',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.tim-anggaran') }}',
                 dataType: 'json'

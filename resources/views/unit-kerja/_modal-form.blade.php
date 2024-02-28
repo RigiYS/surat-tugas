@@ -28,7 +28,7 @@
 
         $('.induk_kerja_unit_select2').select2({
             placeholder: 'Pilih Induk Kerja Unit',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.induk-kerja-unit') }}',
                 dataType: 'json'

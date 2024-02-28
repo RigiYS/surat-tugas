@@ -29,7 +29,7 @@
 
         $('.kategori_pengawasan_select2').select2({
             placeholder: 'Pilih Kategori Pengawasan',
-            dropdownParent: $('.modal'),
+            dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.kategori-pengawasan') }}',
                 dataType: 'json'

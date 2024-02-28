@@ -22,7 +22,7 @@ class SubKategoriPengawasanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required',
+            'name' => 'required|max:255',
             'kategori_pengawasan_id' => 'required'
         ];
     }
