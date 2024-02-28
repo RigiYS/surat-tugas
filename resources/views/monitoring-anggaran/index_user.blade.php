@@ -159,7 +159,7 @@
         })
 
         $('#anggaran-pic').select2({
-            placeholder: 'No ST',
+            placeholder: 'PIC',
             ajax: {
                 url: '{{ route('api.tim-anggaran') }}',
                 dataType: 'json'
