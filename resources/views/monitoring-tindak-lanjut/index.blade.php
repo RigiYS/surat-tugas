@@ -16,7 +16,7 @@
                     <div class="pb-0 card-header">
                         <div class="flex-row d-flex justify-content-between">
                             <div>
-                                <h5>Data Jabatan</h5>
+                                <h5>Data Monitoring Tindak Lanjut</h5>
                             </div>
                             <button data-action="{{ route('monitoring-tindak-lanjuts.store') }}"
                                 class="btn btn-sm btn-form-modal bg-gradient-primary">
