@@ -68,22 +68,22 @@
 
         $('.jabatan_dalam_tim_select2').select2({
             placeholder: 'Pilih Jabatan Dalam Tim',
-            dropdownParent: $('.modal')
+            dropdownParent: $('#formModal'),
         })
 
         $('.golongan_select2').select2({
             placeholder: 'Pilih Golongan',
-            dropdownParent: $('.modal')
+            dropdownParent: $('#formModal'),
         })
 
         $('.status_pegawai_select2').select2({
             placeholder: 'Pilih Status Pegawai',
-            dropdownParent: $('.modal')
+            dropdownParent: $('#formModal'),
         })
 
         $('.roles_select2').select2({
             placeholder: 'Pilih Role',
-            dropdownParent: $('.modal')
+            dropdownParent: $('#formModal'),
         })
 
         $(document).on('select2:open', '.select2', function() {

@@ -29,7 +29,7 @@
         });
 
         $('.tim_anggaran_id_select2').select2({
-            placeholder: 'No ST',
+            placeholder: 'Pilih Tim Anggaran',
             dropdownParent: $('#formModal'),
             ajax: {
                 url: '{{ route('api.tim-anggaran') }}',
