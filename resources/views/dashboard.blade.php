@@ -69,7 +69,7 @@
             swiperEl.initialize();
         }
 
-        const loadData = (month, year) => {
+        const loadData = (year) => {
             const token = $('[name="csrf_token"]').attr('content')
             console.log(token)
             $.ajax({
@@ -77,7 +77,6 @@
                 method: 'POST',
                 data: {
                     _token: token,
-                    month,
                     year,
                 },
                 success: function(data) {
@@ -137,28 +136,19 @@
         }
 
         $(document).ready(function() {
-            const month = $('#bulan').val(),
-                year = $('#tahun').val();
-            loadData(month, year)
+            const year = $('#tahun').val();
+            loadData(year)
         })
 
         $('.btn-filter').on('click', function() {
-            const month = $('#bulan').val(),
-                year = $('#tahun').val();
-            loadData(month, year)
+            const year = $('#tahun').val();
+            loadData(year)
         })
     </script>
 @endpush
 
 @section('content')
     <div class="d-flex align-items-center gap-2 filter-form">
-        <label for="bulan">Bulan</label>
-        <select name="bulan" id="bulan" class="form-select">
-            @for ($i = 1; $i <= 12; $i++)
-                <option value="{{ $i }}"{{ $i == date('n') ? ' selected' : '' }}>
-                    {{ date('F', strtotime("2001-{$i}-01")) }}</option>
-            @endfor
-        </select>
         <label for="tahun">Tahun</label>
         <select name="tahun" id="tahun" class="form-select">
             @for ($i = date('Y') - 5; $i <= date('Y'); $i++)

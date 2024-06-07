@@ -33,20 +33,19 @@ class HomeController extends Controller
     public function data(Request $request)
     {
         $year = $request->year ?? date('Y');
-        $month = $request->month ?? date('m');
         $tim_anggaran = TimAnggaran::with([
             'anggaran' => function ($q) use ($year) {
                 $q->where('year', $year);
-            }, 'monitoring_anggaran' => function ($q) use ($month) {
-                $q->whereHas('monitoring_st_operator', function ($q) use ($month) {
-                    $q->whereRaw(DB::raw("'$month' BETWEEN MONTH(start_date) AND MONTH(end_date)"));
+            }, 'monitoring_anggaran' => function ($q) use ($year) {
+                $q->whereHas('monitoring_st_operator', function ($q) use ($year) {
+                    $q->whereRaw(DB::raw("'$year' BETWEEN YEAR(start_date) AND YEAR(end_date)"));
                 });
             },
         ])->get();
 
         $anggaran_keseluruhan = AnggaranKeseluruhan::where('tahun', $year)->first();
-        $realisasi = MonitoringAnggaran::whereHas('monitoring_st_operator', function ($q) use ($month) {
-            $q->whereRaw(DB::raw("'$month' BETWEEN MONTH(start_date) AND MONTH(end_date)"));
+        $realisasi = MonitoringAnggaran::whereHas('monitoring_st_operator', function ($q) use ($year) {
+            $q->whereRaw(DB::raw("'$year' BETWEEN YEAR(start_date) AND YEAR(end_date)"));
         })->sum('realisasi');
 
         return response()->json([
