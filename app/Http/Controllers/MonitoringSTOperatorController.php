@@ -45,7 +45,7 @@ class MonitoringSTOperatorController extends Controller
         $users = $data['user_ids'];
         unset($data['user_ids']);
 
-        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'], $data['is_non_anggaran']);
+        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'] ?? false, $data['is_non_anggaran'] ?? false);
         if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
 
         try {
@@ -146,7 +146,7 @@ class MonitoringSTOperatorController extends Controller
         $users = $data['user_ids'];
         unset($data['user_ids']);
 
-        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'], $data['is_non_anggaran'], $monitoring_s_t_operator->id);
+        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'] ?? false, $data['is_non_anggaran'] ?? false, $monitoring_s_t_operator->id);
         if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
 
         try {
