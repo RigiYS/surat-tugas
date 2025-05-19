@@ -6,7 +6,7 @@
                     ©
                     <script>
                         document.write(new Date().getFullYear())
-                    </script> Inspektorat Utama, made with <i class="fa fa-heart"></i>
+                    </script> Inspektorat, made with <i class="fa fa-heart"></i>
                     for a better experience.
                 </div>
             </div>

@@ -45,8 +45,10 @@ class MonitoringSTOperatorController extends Controller
         $users = $data['user_ids'];
         unset($data['user_ids']);
 
-        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'] ?? false, $data['is_non_anggaran'] ?? false);
-        if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
+        if ($data['is_anggaran'] ?? false) {
+            $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date']);
+            if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
+        }
 
         try {
             DB::beginTransaction();
@@ -97,7 +99,7 @@ class MonitoringSTOperatorController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    private function checkUserIsExistInTheDate($user_ids, $start_date, $end_date, $is_anggaran, $is_non_anggaran, $monitoring_s_t_operator_id = null)
+    private function checkUserIsExistInTheDate($user_ids, $start_date, $end_date, $monitoring_s_t_operator_id = null)
     {
         $sts = MonitoringSTOperatorUsers::whereIn('user_id', $user_ids)->whereHas('monitoring_operator', function ($q) use ($start_date, $end_date, $monitoring_s_t_operator_id) {
             $q->whereRaw(DB::raw("('{$start_date}' BETWEEN start_date AND end_date
@@ -111,15 +113,10 @@ class MonitoringSTOperatorController extends Controller
 
         $isFound = false;
         if (count($sts) > 0) {
-            $stIds = $sts->pluck('id');
-            $isFound = MonitoringAnggaran::whereIn('monitoring_s_t_operator_id', $stIds)->where(function ($q) use ($is_anggaran, $is_non_anggaran) {
-                $q->when($is_anggaran, function ($query) {
-                    return $query->orWhere('type', MonitoringAnggaran::TYPE['NON_ANGGARAN']);
-                });
-                $q->when($is_non_anggaran, function ($query) {
-                    return $query->orWhere('type', MonitoringAnggaran::TYPE['ANGGARAN']);
-                });
-            })->exists();
+            $stIds = $sts->pluck('monitoring_s_t_operator_id');
+            $isFound = MonitoringAnggaran::whereIn('monitoring_s_t_operator_id', $stIds)
+                ->where('type', MonitoringAnggaran::TYPE['ANGGARAN'])
+                ->exists();
         }
 
         return $isFound;
@@ -146,8 +143,10 @@ class MonitoringSTOperatorController extends Controller
         $users = $data['user_ids'];
         unset($data['user_ids']);
 
-        $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $data['is_anggaran'] ?? false, $data['is_non_anggaran'] ?? false, $monitoring_s_t_operator->id);
-        if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
+        if ($data['is_anggaran'] ?? false) {
+            $isUserExistInOtherData = $this->checkUserIsExistInTheDate($users, $data['start_date'], $data['end_date'], $monitoring_s_t_operator->id);
+            if ($isUserExistInOtherData) return response()->json(['message' => 'Some users are already in the other data'], 422);
+        }
 
         try {
             DB::beginTransaction();

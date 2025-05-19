@@ -8,7 +8,7 @@
                           Copyright ©
                           <script>
                               document.write(new Date().getFullYear())
-                          </script> Inspektorat Utama, Soft.
+                          </script> Inspektorat, Soft.
                       </p>
                   </div>
               </div>

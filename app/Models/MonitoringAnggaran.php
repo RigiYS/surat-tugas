@@ -11,6 +11,7 @@ class MonitoringAnggaran extends Model
 
     const TYPE = [
         'ANGGARAN' => 'Anggaran',
+        'NON_ANGGARAN' => 'Non Anggaran',
         'NON ANGGARAN' => 'Non Anggaran',
     ];
 

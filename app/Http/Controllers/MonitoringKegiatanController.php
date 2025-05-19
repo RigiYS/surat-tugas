@@ -22,7 +22,25 @@ class MonitoringKegiatanController extends Controller
      */
     public function index()
     {
-        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")->doesntHave('kegiatan')->count();
+        $userId = auth()->user()->id;
+        $roles = Role::where('user_id', $userId)->get();
+        $is_inspectorat = false;
+        $is_user = false;
+
+        foreach ($roles as $role) {
+            if ($role->name === Role::TYPE['inspectorat'] || $role->name === Role::TYPE['operator']) {
+                $is_inspectorat = true;
+            }
+        }
+
+        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")->doesntHave('kegiatan');
+        if (!$is_inspectorat) {
+            $dokumen = $dokumen->whereHas('users', function($query) use ($userId) {
+                $query->where('id', $userId);
+            });
+        }
+        $dokumen = $dokumen->count();
+
         return view('monitoring-kegiatan.index', compact('dokumen'));
     }
 
@@ -114,13 +132,13 @@ class MonitoringKegiatanController extends Controller
     public function get_datatable(Request $request)
     {
         $userId = auth()->user()->id;
-        $roles = Role::whereIn('name', [Role::TYPE['inspectorat'], Role::TYPE['User']])->where('user_id', $userId)->get();
+        $roles = Role::where('user_id', $userId)->get();
         $is_inspectorat = false;
         $is_user = false;
         $month = $request->bulan ?? (int) date('m');
 
         foreach ($roles as $role) {
-            if ($role->name === Role::TYPE['inspectorat']) {
+            if ($role->name === Role::TYPE['inspectorat'] || $role->name === Role::TYPE['operator']) {
                 $is_inspectorat = true;
             } else if ($role->name === Role::TYPE['User']) {
                 $is_user = true;

@@ -247,19 +247,15 @@
                     @csrf
                     @method('PUT')
                     <div class="alert bg-warning holiday-is_exist text-sm d-none text-dark">
-                        <span class="fa fa-warning"></span> Padat tanggal <b class="holiday-is_exist_tanggal"></b>
+                        <span class="fa fa-warning"></span> Pada tanggal <b class="holiday-is_exist_tanggal"></b>
                         Terdapat acara <b class="holiday-is_exist_info"></b>
                     </div>
                     <div class="row">
-                        <div class="col-md-6 col-12">
+                        <div class="col-12">
                             <label for="no_st">No ST</label>
                             <input type="text" name="no_st" id="no_st" class="form-control">
                         </div>
-                        <div class="col-md-6 col-12">
-                            <label for="kegiatan">Kegiatan</label>
-                            <input type="text" name="kegiatan" id="kegiatan" class="form-control">
-                        </div>
-
+                        
                         <div class="col-md-6 col-12">
                             <label for="start_date">Start Date</label>
                             <input type="date" name="start_date" id="start_date" class="form-control">
@@ -275,6 +271,12 @@
                                 multiple="multiple">
                             </select>
                         </div>
+                        
+                        <div class="col-12">
+                            <label for="kegiatan">Kegiatan</label>
+                            <textarea name="kegiatan" id="kegiatan" class="form-control" rows="5"></textarea>
+                        </div>
+
 
                         <div class="col-12">
                             <label for="lokasi">Lokasi</label>
