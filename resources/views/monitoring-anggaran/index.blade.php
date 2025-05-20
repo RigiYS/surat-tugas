@@ -157,6 +157,12 @@
             })
         })
 
+        $('#anggaran-tahun').select2({
+            placeholder: 'Tahun',
+        }).on('select2:select', function(e) {
+            fetchData()
+        })
+
         $('#anggaran-pic').select2({
             placeholder: 'No ST',
             ajax: {
@@ -164,18 +170,24 @@
                 dataType: 'json'
             }
         }).on('select2:select', function(e) {
+            fetchData()
+        })
+
+        function fetchData() {
             Swal.fire({
                 title: 'Fetching data from server!',
                 didOpen: () => {
                     Swal.showLoading()
                 }
             })
+            const pic = $('#anggaran-pic').val();
+            const tahun = $('#anggaran-tahun').val();
             const info_per_pic_route = `{{ route('api.monitoring-anggaran.get_info_per_pic', ':id') }}`
             datatable.ajax
-                .url(`{{ route('datatable.monitoring-anggarans') }}?tim_anggaran_id=${e.target.value}`)
+                .url(`{{ route('datatable.monitoring-anggarans') }}?tim_anggaran_id=${pic}&tahun=${tahun}`)
                 .load()
             $.ajax({
-                url: `${info_per_pic_route.replace(':id', e.target.value)}`,
+                url: `${info_per_pic_route.replace(':id', pic)}`,
                 method: 'GET',
                 success: function(response) {
                     Swal.close()
@@ -195,7 +207,7 @@
                     })
                 }
             })
-        })
+        }
     </script>
 @endpush
 
@@ -218,6 +230,18 @@
                             </div>
                             <div class="col-md-10 col-12 mb-md-3 mb-2">
                                 <select id="anggaran-pic" class="form-select select2 w-100" name="anggaran-pic"></select>
+                            </div>
+                            <div class="col-md-2 col-12">
+                                <label for="anggaran-tahun">Tahun</label>
+                            </div>
+                            <div class="col-md-10 col-12 mb-md-3 mb-2">
+                                <select id="anggaran-tahun" class="form-select select2 w-100" name="anggaran-tahun">
+                                    @for ($i = 2024; $i <= (int) date('Y'); $i++)
+                                        <option value="{{ $i }}"{{ (int) date('Y') === $i ? ' selected' : '' }}>
+                                            {{ $i }}
+                                        </option>
+                                    @endfor
+                                </select>
                             </div>
 
                             <div class="col-md-2 col-12">

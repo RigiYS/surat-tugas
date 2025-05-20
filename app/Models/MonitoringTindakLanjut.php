@@ -10,6 +10,8 @@ class MonitoringTindakLanjut extends Model
     use HasFactory;
 
     protected $fillable = [
+        'anggaran',
+        'tahun_anggaran',
         'temuan',
         'rekom',
         'status_tl_s',
@@ -20,6 +22,8 @@ class MonitoringTindakLanjut extends Model
         'setor',
         'unit_kerja_id',
         'unit_province_id',
+        'catatan',
+        'link_lha',
         'created_at',
         'updated_at',
     ];

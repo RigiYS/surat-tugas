@@ -7,6 +7,8 @@
         $(document).on('click', '.btn-form-modal', function(event) {
             const id = $(this).data('id') || "";
             const unitId = $(this).data('unit_id') || "";
+            const anggaran = $(this).data('anggaran') || "";
+            const tahun_anggaran = $(this).data('tahun_anggaran') || "{{ date('Y') }}";
             const name = $(this).data('name') || "";
             const temuan = $(this).data('temuan') || "";
             const rekom = $(this).data('rekom') || "";
@@ -16,9 +18,13 @@
             const status_tl_tptd = $(this).data('status_tl_tptd') || "";
             const jumlah = $(this).data('jumlah') || "";
             const setor = $(this).data('setor') || "";
+            const catatan = $(this).data('catatan') || "";
+            const link_lha = $(this).data('link_lha') || "";
             const action = $(this).data('action') || "";
 
             $('.unit_select2').html(`<option value="${unitId}" selected>${name}</option>`).trigger('change');
+            $('#anggaran').val(anggaran);
+            $('#tahun_anggaran').val(tahun_anggaran);
             $('#name').val(name);
             $('#temuan').val(temuan);
             $('#rekom').val(rekom);
@@ -28,6 +34,8 @@
             $('#status_tl_tptd').val(status_tl_tptd);
             $('#jumlah').autoNumeric('set', jumlah);
             $('#setor').autoNumeric('set', setor);
+            $('#catatan').val(catatan);
+            $('#link_lha').val(link_lha);
             $('#form-modal').attr('action', action);
 
             if (id != '') {
@@ -65,7 +73,7 @@
 
 <!-- Modal -->
 <div class="modal fade" id="formModal" role="dialog" aria-labelledby="formModalID" aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Monitoring Tindak Lanjut</h5>
@@ -82,12 +90,20 @@
                             </select>
                         </div>
                         <div class="col-md-6 col-12">
-                            <label for="temuan">Temuan</label>
-                            <input type="number" name="temuan" id="temuan" class="form-control">
+                            <label for="anggaran">Anggaran</label>
+                            <input type="text" name="anggaran" id="anggaran" class="form-control currency">
                         </div>
                         <div class="col-md-6 col-12">
+                            <label for="tahun_anggaran">Tahun Anggaran</label>
+                            <input type="text" name="tahun_anggaran" id="tahun_anggaran" class="form-control">
+                        </div>
+                        <div class="col-md-12 col-12">
+                            <label for="temuan">Temuan</label>
+                            <textarea name="temuan" id="temuan" class="form-control"></textarea>
+                        </div>
+                        <div class="col-md-12 col-12">
                             <label for="rekom">Rekom</label>
-                            <input type="number" name="rekom" id="rekom" class="form-control">
+                            <textarea name="rekom" id="rekom" class="form-control"></textarea>
                         </div>
                         <div class="col-md-6 col-12">
                             <label for="status_tl_s">Status TL S</label>
@@ -113,6 +129,18 @@
                             <label for="setor">Setor</label>
                             <input type="text" name="setor" id="setor" class="form-control currency">
                         </div>
+                        <div class="col-md-12 col-12">
+                            <label for="catatan">Catatan</label>
+                            <textarea name="catatan" id="catatan" class="form-control"></textarea>
+                        </div>
+                        <div class="col-md-12 col-12">
+                            <label for="link_lha">Link LHA</label>
+                            <input type="text" name="link_lha" id="link_lha" class="form-control">
+                        </div>
+                        {{-- <div class="col-md-6 col-12">
+                            <label for="sisa">Sisa</label>
+                            <input type="text" name="sisa" id="sisa" class="form-control currency">
+                        </div> --}}
                     </div>
                 </div>
                 <div class="modal-footer">

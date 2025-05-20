@@ -202,7 +202,7 @@
                         <h6 class="ms-2 mb-0 text-center"> Persentase Rekom Selesai </h6>
                     </div>
                     <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-                        <h2>{{ (($persentaseRekom->tl_s ?? 0) / ($persentaseRekom->rekom ?? 1)) * 100 }}%</h2>
+                        <h2>{{ (($persentaseRekom->tl_s ?? 0) / (empty($persentaseRekom->rekom) ? 1 : $persentaseRekom->rekom)) * 100 }}%</h2>
                     </div>
                 </div>
             </div>

@@ -155,6 +155,16 @@ class MonitoringAnggaranController extends Controller
             ]);
         }
 
+        if ($request->has('tahun')) {
+            $tahun = $request->tahun;
+            $monitoring_anggaran->whereHas('monitoring_st_operator', function ($q) use ($tahun) {
+                $q->whereRaw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})");
+            });
+            $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($tahun) {
+                $q->whereRaw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})");
+            });
+        }
+
         $recordsTotal = MonitoringAnggaran::count();
 
         $data = [];

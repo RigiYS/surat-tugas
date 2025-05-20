@@ -150,8 +150,8 @@ class MonitoringSTOperatorController extends Controller
 
         try {
             DB::beginTransaction();
-            $data['file_undangan'] = FileHelper::upload_file($request, null, 'file_undangan');
-            $data['file_st'] = FileHelper::upload_file($request, null, 'file_st');
+            $data['file_undangan'] = FileHelper::upload_file($request, $monitoring_s_t_operator->file_undangan, 'file_undangan');
+            $data['file_st'] = FileHelper::upload_file($request, $monitoring_s_t_operator->file_st, 'file_st');
             $monitoring_s_t_operator->update($data);
             $insertUsers = [];
             MonitoringSTOperatorUsers::where('monitoring_s_t_operator_id', $monitoring_s_t_operator->id)->delete();

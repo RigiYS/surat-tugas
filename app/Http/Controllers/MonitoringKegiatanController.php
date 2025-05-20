@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
 
 use DB;
 use Exception;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class MonitoringKegiatanController extends Controller
 {
@@ -34,14 +36,25 @@ class MonitoringKegiatanController extends Controller
         }
 
         $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")->doesntHave('kegiatan');
+        $allDokumen  = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10");
+
         if (!$is_inspectorat) {
-            $dokumen = $dokumen->whereHas('users', function($query) use ($userId) {
+            $dokumen = $dokumen->whereHas('users', function ($query) use ($userId) {
+                $query->where('id', $userId);
+            });
+            $allDokumen = $allDokumen->whereHas('users', function ($query) use ($userId) {
                 $query->where('id', $userId);
             });
         }
-        $dokumen = $dokumen->count();
 
-        return view('monitoring-kegiatan.index', compact('dokumen'));
+        $dokumen = $dokumen->count();
+        $allDokumen = $allDokumen->count();
+
+        if (empty($allDokumen)) {
+            $allDokumen = 1;
+        }
+
+        return view('monitoring-kegiatan.index', compact('dokumen', 'allDokumen'));
     }
 
     /**
@@ -136,6 +149,7 @@ class MonitoringKegiatanController extends Controller
         $is_inspectorat = false;
         $is_user = false;
         $month = $request->bulan ?? (int) date('m');
+        $year = $request->tahun ?? (int) date('Y');
 
         foreach ($roles as $role) {
             if ($role->name === Role::TYPE['inspectorat'] || $role->name === Role::TYPE['operator']) {
@@ -158,10 +172,15 @@ class MonitoringKegiatanController extends Controller
             $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
         }
 
-        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($month, $userId, $is_inspectorat, $is_user) {
+        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($year, $month, $userId, $is_inspectorat, $is_user) {
             if ($month) {
                 $bulan = $month;
                 $q->whereRaw(DB::raw("(MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan})"));
+            }
+
+            if ($year) {
+                $tahun = $year;
+                $q->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"));
             }
 
             if (!$is_inspectorat && $is_user) {
@@ -171,10 +190,15 @@ class MonitoringKegiatanController extends Controller
             }
         });
 
-        $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($month, $userId, $is_inspectorat, $is_user) {
+        $recordsFiltered->whereHas('monitoring_st_operator', function ($q) use ($year, $month, $userId, $is_inspectorat, $is_user) {
             if ($month) {
                 $bulan = $month;
                 $q->whereRaw(DB::raw("(MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan})"));
+            }
+
+            if ($year) {
+                $tahun = $year;
+                $q->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"));
             }
 
             if (!$is_inspectorat && $is_user) {
@@ -183,7 +207,6 @@ class MonitoringKegiatanController extends Controller
                 });
             }
         });
-
 
         if ($request->tim_anggaran_id != 'null') {
             $monitoring_kegiatan->where('tim_anggaran_id', $request->tim_anggaran_id);
@@ -209,12 +232,70 @@ class MonitoringKegiatanController extends Controller
             ];
         }
 
-
         return response()->json([
             "draw" => $request->draw,
             "recordsTotal" => $recordsTotal,
             "recordsFiltered" => $recordsFiltered->count(),
             "data" => $data
         ]);
+    }
+
+    public function downloadFiles(Request $request)
+    {
+        $userId = auth()->user()->id;
+        $roles = Role::where('user_id', $userId)->get();
+        $is_inspectorat = false;
+        $is_user = false;
+        $month = $request->bulan ?? (int) date('m');
+        $year = $request->tahun ?? (int) date('Y');
+
+        foreach ($roles as $role) {
+            if ($role->name === Role::TYPE['inspectorat'] || $role->name === Role::TYPE['operator']) {
+                $is_inspectorat = true;
+            } else if ($role->name === Role::TYPE['User']) {
+                $is_user = true;
+            }
+        }
+
+        $monitoring_kegiatan = MonitoringKegiatan::with(['monitoring_st_operator', 'tim_anggaran']);
+
+        $monitoring_kegiatan->whereHas('monitoring_st_operator', function ($q) use ($year, $month, $userId, $is_inspectorat, $is_user) {
+            if ($month) {
+                $bulan = $month;
+                $q->whereRaw(DB::raw("(MONTH(start_date) = {$bulan} OR MONTH(end_date) = {$bulan})"));
+            }
+
+            if ($year) {
+                $tahun = $year;
+                $q->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"));
+            }
+
+            if (!$is_inspectorat && $is_user) {
+                $q->whereHas('users', function ($q) use ($userId) {
+                    $q->where('user_id', $userId);
+                });
+            }
+        });
+
+        if ($request->tim_anggaran_id != 'null') {
+            $monitoring_kegiatan->where('tim_anggaran_id', $request->tim_anggaran_id);
+        }
+
+        $file_paths = $monitoring_kegiatan->get()->pluck('file_kegiatan');
+
+        $zip = new \ZipArchive();
+        $fileName = 'file-kegiatan.zip';
+
+        if ($zip->open(public_path('storage/' . $fileName), \ZipArchive::CREATE) == TRUE) {
+            foreach ($file_paths as $key => $value) {
+                if(!empty($value)) {
+                    $relativeName = basename($value);
+                    $zip->addFile(public_path('storage/file_kegiatan/' . $value), $relativeName);
+                }
+            }
+            $zip->close();
+        }
+
+        return response()->download(public_path('storage/' . $fileName));
     }
 }

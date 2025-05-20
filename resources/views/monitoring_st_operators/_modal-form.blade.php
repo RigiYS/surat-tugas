@@ -102,6 +102,7 @@
         }
 
         const openModal = async (data) => {
+            $('#form-modal').trigger("reset");
             $('.data-anggaran').addClass('d-none');
             $('.btn-submit').prop('disabled', true);
             const st_id = data['st_id'] || '',

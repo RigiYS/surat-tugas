@@ -19,30 +19,55 @@
                     <div class="card-body pb-2 pb-3">
                         @if (!empty($dokumen))
                             <div class="alert alert-danger text-white">
-                                <i class="fas fa-exclamation-triangle"></i> Terdapat dokumen yang belum
+                                <i class="fas fa-exclamation-triangle"></i> Terdapat <b>{{ $dokumen }}</b> dokumen yang belum
                                 diupload lebih dari <strong>10 hari!</strong>
                             </div>
                         @endif
-                        <form action="" id="filter-kegiatan"
-                            class="d-flex px-0 px-md-5 mx-0 mx-md-5 mb-5 align-items-end gap-2">
-                            <div>
-                                <label for="tim_anggaran_id">PIC</label>
-                                <select name="tim_anggaran_id" id="filter-tim_anggaran_id"
-                                    class="form-control w-100 filter-tim_anggaran_id">
-                                </select>
+                        <div class="row align-items-center">
+                            <div class="col-md-3 col-12">
+                                <div class="d-flex flex-column">
+                                    <div>
+                                        <h6 class="ms-2 mb-0 text-center"> Persentase Upload Laporan </h6>
+                                    </div>
+                                    <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+                                        <h2>{{ number_format(($allDokumen - $dokumen) / $allDokumen * 100, 3) }}%</h2>
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <label for="filter-bulan">Bulan</label>
-                                <select id="filter-bulan" class="form-select select2 w-100" name="bulan">
-                                    @for ($i = 1; $i <= 12; $i++)
-                                        <option value="{{ $i }}"{{ (int) date('m') === $i ? ' selected' : '' }}>
-                                            {{ date('F', strtotime("2001-{$i}-01")) }}
-                                        </option>
-                                    @endfor
-                                </select>
+                            <div class="col-md-9 col-12">
+                                <form action="" id="filter-kegiatan"
+                                    class="d-flex mb-5 align-items-end gap-2 w-100">
+                                    <div>
+                                        <label for="tim_anggaran_id">PIC</label>
+                                        <select name="tim_anggaran_id" id="filter-tim_anggaran_id"
+                                            class="form-control w-100 filter-tim_anggaran_id">
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="filter-bulan">Bulan</label>
+                                        <select id="filter-bulan" class="form-select select2 w-100" name="bulan">
+                                            @for ($i = 1; $i <= 12; $i++)
+                                                <option value="{{ $i }}"{{ (int) date('m') === $i ? ' selected' : '' }}>
+                                                    {{ date('F', strtotime("2001-{$i}-01")) }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="filter-tahun">Tahun</label>
+                                        <select id="filter-tahun" class="form-select select2" name="tahun">
+                                            @for ($i = 2024; $i <= (int) date('Y'); $i++)
+                                                <option value="{{ $i }}"{{ (int) date('Y') === $i ? ' selected' : '' }}>
+                                                    {{ $i }}
+                                                </option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary mb-0">Filter</button>
+                                    <button type="button" class="btn btn-primary mb-0" id="download-all-file">Unduh Semua File</button>
+                                </form>
                             </div>
-                            <button type="submit" class="btn btn-primary mb-0">Filter</button>
-                        </form>
+                        </div>
                         <div class="table-responsive">
                             <table class="table align-items-center mb-0 text-sm datatable">
                                 <thead class="bg-dark">
@@ -87,6 +112,10 @@
 
         .select2-container--default .select2-selection--single .select2-selection__clear {
             height: 40.8px;
+        }
+
+        #filter-tahun {
+            width: 100px;
         }
     </style>
 @endpush
@@ -163,12 +192,29 @@
                 }
             })
 
+            const tahun = $('#filter-tahun').val()
             const bulan = $('#filter-bulan').val()
             const tim_anggaran_id = $('#filter-tim_anggaran_id').val()
 
             await datatable.ajax.url(
-                `{{ route('datatable.monitoring-kegiatans') }}?bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`
+                `{{ route('datatable.monitoring-kegiatans') }}?tahun=${tahun}&bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`
             ).load(() => Swal.close())
+        })
+
+        $('#download-all-file').on('click', function () {
+            const tahun = $('#filter-tahun').val()
+            const bulan = $('#filter-bulan').val()
+            const tim_anggaran_id = $('#filter-tim_anggaran_id').val()
+            
+            window.open(`{{ route('download-files.monitoring-kegiatan') }}?=tahun=${tahun}&bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`, '_blank');
+        })
+
+        $('#filter-tahun').select2({
+            placeholder: 'Tahun',
+        })
+
+        $('#filter-bulan').select2({
+            placeholder: 'Bulan',
         })
 
         $('#filter-tim_anggaran_id').select2({

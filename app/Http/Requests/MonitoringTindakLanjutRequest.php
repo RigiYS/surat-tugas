@@ -25,6 +25,8 @@ class MonitoringTindakLanjutRequest extends FormRequest
     {
         return [
             'unit' => 'nullable',
+            'anggaran' => 'nullable',
+            'tahun_anggaran' => 'nullable',
             'temuan' => 'nullable',
             'rekom' => 'nullable',
             'status_tl_s' => 'nullable',
@@ -33,6 +35,8 @@ class MonitoringTindakLanjutRequest extends FormRequest
             'status_tl_tptd' => 'nullable',
             'jumlah' => 'nullable',
             'setor' => 'nullable',
+            'catatan' => 'nullable',
+            'link_lha' => 'required',
         ];
     }
 }

@@ -160,6 +160,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::get('monitoring-anggaran-user', [MonitoringAnggaranController::class, 'index_user'])->name('monitoring-anggaran-users.index');
     Route::resource('monitoring-anggaran', MonitoringAnggaranController::class)->only('store', 'update')->names('monitoring-anggarans')->middleware('form-monitoring');
     Route::resource('monitoring-kegiatan', MonitoringKegiatanController::class)->names('monitoring-kegiatans')->middleware('monitoring-kegiatan');
+    Route::get('download-files/monitoring-kegiatan', [MonitoringKegiatanController::class, 'downloadFiles'])->name('download-files.monitoring-kegiatan');
     Route::resource('monitoring-tindak-lanjut', MonitoringTindakLanjutController::class)->names('monitoring-tindak-lanjuts')->middleware('monitoring-tindak-lanjut');
 
     Route::get('/logout', [SessionsController::class, 'destroy']);
