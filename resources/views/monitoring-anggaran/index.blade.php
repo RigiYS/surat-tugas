@@ -188,6 +188,9 @@
                 .load()
             $.ajax({
                 url: `${info_per_pic_route.replace(':id', pic)}`,
+                data: {
+                    tahun
+                },
                 method: 'GET',
                 success: function(response) {
                     Swal.close()

@@ -271,13 +271,16 @@ class MonitoringAnggaranController extends Controller
         ]);
     }
 
-    public function get_info_per_pic($id)
+    public function get_info_per_pic(Request $request, $id)
     {
+        $tahun = $request->get('tahun', date('Y'));
         $realisasi = MonitoringAnggaran::whereHas('tim_anggaran', function ($q) use ($id) {
             $q->where('id', $id);
+        })->whereHas('monitoring_st_operator', function ($query) use ($tahun) {
+            $query->whereRaw('YEAR(start_date) = ?', $tahun);
         })->sum('realisasi');
 
-        $anggaran = TimAnggaranBulan::where('tim_anggaran_id', $id)->sum('anggaran');
+        $anggaran = TimAnggaranBulan::where('tim_anggaran_id', $id)->where('year', $tahun)->sum('anggaran');
 
         return response()->json(['realisasi' => $realisasi, 'anggaran' => $anggaran]);
     }

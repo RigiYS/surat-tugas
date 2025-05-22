@@ -1,5 +1,16 @@
 @extends('layouts.user_type.auth')
 
+@push('styles')
+    <style>
+        .truncate {
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+@endpush
+
 @section('content')
     <main class="main-content">
         <div class="row">
@@ -170,6 +181,10 @@
                     orderable: false
                 },
             ],
+            columnDefs: [{
+                targets: [4],
+                className: 'truncate',
+            }],
             ajax: {
                 url: `{{ route('datatable.monitoring-kegiatans') }}`,
                 type: "GET"
@@ -177,6 +192,11 @@
             scrollCollapse: true,
             autoWidth: false,
             responsive: true,
+            createdRow: function(row) {
+                $(row).find(".truncate").each(function() {
+                    $(this).attr("title", this.innerText);
+                });
+            }
         });
 
         socket.on('monitoring-kegiatan.refresh', function() {

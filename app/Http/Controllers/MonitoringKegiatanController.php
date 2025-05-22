@@ -26,26 +26,16 @@ class MonitoringKegiatanController extends Controller
     {
         $userId = auth()->user()->id;
         $roles = Role::where('user_id', $userId)->get();
-        $is_inspectorat = false;
-        $is_user = false;
 
-        foreach ($roles as $role) {
-            if ($role->name === Role::TYPE['inspectorat'] || $role->name === Role::TYPE['operator']) {
-                $is_inspectorat = true;
-            }
-        }
+        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })->doesntHave('kegiatan');
 
-        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")->doesntHave('kegiatan');
-        $allDokumen  = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10");
-
-        if (!$is_inspectorat) {
-            $dokumen = $dokumen->whereHas('users', function ($query) use ($userId) {
-                $query->where('id', $userId);
+        $allDokumen  = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
             });
-            $allDokumen = $allDokumen->whereHas('users', function ($query) use ($userId) {
-                $query->where('id', $userId);
-            });
-        }
 
         $dokumen = $dokumen->count();
         $allDokumen = $allDokumen->count();
@@ -281,15 +271,19 @@ class MonitoringKegiatanController extends Controller
             $monitoring_kegiatan->where('tim_anggaran_id', $request->tim_anggaran_id);
         }
 
-        $file_paths = $monitoring_kegiatan->get()->pluck('file_kegiatan');
+        $file_paths = $monitoring_kegiatan->get();
 
         $zip = new \ZipArchive();
         $fileName = 'file-kegiatan.zip';
 
+        FileHelper::delete_file($fileName, '');
+
         if ($zip->open(public_path('storage/' . $fileName), \ZipArchive::CREATE) == TRUE) {
-            foreach ($file_paths as $key => $value) {
-                if(!empty($value)) {
-                    $relativeName = basename($value);
+            foreach ($file_paths as $key => $data) {
+                $value = $data->file_kegiatan;
+                if (!empty($value)) {
+                    $ext = pathinfo($value, PATHINFO_EXTENSION);
+                    $relativeName = str_replace('/', '_', $data->monitoring_st_operator->no_st . '.' . $ext);
                     $zip->addFile(public_path('storage/file_kegiatan/' . $value), $relativeName);
                 }
             }
