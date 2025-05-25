@@ -46,7 +46,7 @@ class HomeController extends Controller
 
         $dokumen = MonitoringSTOperator::whereRaw('YEAR(start_date) = ?', $year)->orWhereRaw('YEAR(end_date) = ?', $year)->doesntHave('kegiatan')->count();
 
-        $persentaseRekom = MonitoringTindakLanjut::selectRaw('SUM(rekom) as rekom, SUM(status_tl_s) as tl_s')->where('tahun_anggaran', $year)->first();
+        $persentaseRekom = MonitoringTindakLanjut::selectRaw('COUNT(id) as rekom, SUM(status_tl_s) as tl_s')->where('tahun_anggaran', $year)->first();
 
         return response()->json([
             'tim_anggaran' => $tim_anggaran,
