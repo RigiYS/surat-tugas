@@ -131,6 +131,9 @@
                     }, "")
 
                     $('#tim_anggaran').html(tim_anggaran)
+
+                    $('#persentaseRekom').html(data.persentaseRekom + "%")
+                    $('#dokumen').html(data.dokumen)
                 },
             })
         }
@@ -202,7 +205,7 @@
                         <h6 class="ms-2 mb-0 text-center"> Persentase Rekom Selesai </h6>
                     </div>
                     <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-                        <h2>{{ (($persentaseRekom->tl_s ?? 0) / (empty($persentaseRekom->rekom) ? 1 : $persentaseRekom->rekom)) * 100 }}%</h2>
+                        <h2 id="persentaseRekom"></h2>
                     </div>
                 </div>
             </div>
@@ -215,7 +218,7 @@
                         <p class="mb-3 text-center text-sm">Belum Diupload</p>
                     </div>
                     <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-                        <h2>{{ $dokumen }}</h2>
+                        <h2 id="dokumen"></h2>
                     </div>
                 </div>
             </div>

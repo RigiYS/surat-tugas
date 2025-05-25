@@ -244,7 +244,12 @@
         $('.datatable').DataTable({
             layout: {
                 topStart: {
-                    buttons: ['excel']
+                    buttons: [
+                        {
+                            extend: 'excel',
+                            title: 'Data Monitoring Tindak Lanjut'
+                        }
+                    ]
                 }
             },
             columnDefs: [{

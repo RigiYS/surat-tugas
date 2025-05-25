@@ -28,12 +28,6 @@
                         </div>
                     </div>
                     <div class="card-body pb-2 pb-3">
-                        @if (!empty($dokumen))
-                            <div class="alert alert-danger text-white">
-                                <i class="fas fa-exclamation-triangle"></i> Terdapat <b>{{ $dokumen }}</b> dokumen yang belum
-                                diupload lebih dari <strong>10 hari!</strong>
-                            </div>
-                        @endif
                         <div class="row align-items-center">
                             <div class="col-md-3 col-12">
                                 <div class="d-flex flex-column">
@@ -41,7 +35,7 @@
                                         <h6 class="ms-2 mb-0 text-center"> Persentase Upload Laporan </h6>
                                     </div>
                                     <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-                                        <h2>{{ number_format(($allDokumen - $dokumen) / $allDokumen * 100, 3) }}%</h2>
+                                        <h2 id="percentageDokumen"></h2>
                                     </div>
                                 </div>
                             </div>
@@ -78,6 +72,10 @@
                                     <button type="button" class="btn btn-primary mb-0" id="download-all-file">Unduh Semua File</button>
                                 </form>
                             </div>
+                        </div>
+                        <div class="alert alert-danger text-white" style="display: none" id="dokumen">
+                            <i class="fas fa-exclamation-triangle"></i> Terdapat <b id="dokumen_count"></b> dokumen yang belum
+                            diupload lebih dari <strong>10 hari!</strong>
                         </div>
                         <div class="table-responsive">
                             <table class="table align-items-center mb-0 text-sm datatable">
@@ -216,6 +214,24 @@
             const bulan = $('#filter-bulan').val()
             const tim_anggaran_id = $('#filter-tim_anggaran_id').val()
 
+            $.ajax({
+                url: `{{ route('monitoring-kegiatans.data') }}`,
+                method: 'GET',
+                data: {
+                    tahun, bulan
+                },
+                success: function(res) {
+                    $('#percentageDokumen').html(res.percentageDokumen);
+                    if (res.dokumen) {
+                        $('#dokumen').show();
+                    } else {
+                        $('#dokumen').hide();
+                    }
+
+                    $('#dokumen_count').html(res.dokumen)
+                }
+            })
+
             await datatable.ajax.url(
                 `{{ route('datatable.monitoring-kegiatans') }}?tahun=${tahun}&bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`
             ).load(() => Swal.close())
@@ -244,6 +260,10 @@
                 url: '{{ route('api.tim-anggaran') }}',
                 dataType: 'json'
             }
+        })
+
+        $(document).ready(function() {
+            $('#filter-kegiatan').submit();
         })
     </script>
 @endpush

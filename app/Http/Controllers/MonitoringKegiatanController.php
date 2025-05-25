@@ -292,4 +292,39 @@ class MonitoringKegiatanController extends Controller
 
         return response()->download(public_path('storage/' . $fileName));
     }
+
+    public function data(Request $request)
+    {
+        $userId = auth()->user()->id;
+
+        $dokumen = MonitoringSTOperator::with('kegiatan')->whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->where(function ($query) use ($request) {
+                $query->whereRaw('YEAR(end_date) = ?', $request->tahun)
+                    ->orWhereRaw('YEAR(start_date) = ?', $request->tahun);
+            })
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })->doesntHave('kegiatan');
+
+        $allDokumen  = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->where(function ($query) use ($request) {
+                $query->whereRaw('YEAR(end_date) = ?', $request->tahun)
+                    ->orWhereRaw('YEAR(start_date) = ?', $request->tahun);
+            })
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            });
+
+        $dokumen = $dokumen->count();
+        $allDokumen = $allDokumen->count();
+
+        if (empty($allDokumen)) {
+            $allDokumen = 1;
+        }
+
+        return [
+            'percentageDokumen' => number_format(($allDokumen - $dokumen) / $allDokumen * 100, 3) . "%",
+            'dokumen' => $dokumen,
+        ];
+    }
 }

@@ -23,11 +23,7 @@ class HomeController extends Controller
     {
         $dinas = MonitoringSTOperator::with('users', 'users.user')->whereRaw(DB::raw("'" . date('Y-m-d') . "' BETWEEN start_date AND end_date"))->get();
 
-        $dokumen = MonitoringSTOperator::where('end_date', '<', date('Y-m-d'))->doesntHave('kegiatan')->count();
-
-        $persentaseRekom = MonitoringTindakLanjut::selectRaw('SUM(rekom) as rekom, SUM(status_tl_s) as tl_s')->first();
-
-        return view('dashboard', compact('dinas', 'dokumen', 'persentaseRekom'));
+        return view('dashboard', compact('dinas'));
     }
 
     public function data(Request $request)
@@ -48,10 +44,16 @@ class HomeController extends Controller
             $q->whereRaw(DB::raw("'$year' BETWEEN YEAR(start_date) AND YEAR(end_date)"));
         })->sum('realisasi');
 
+        $dokumen = MonitoringSTOperator::whereRaw('YEAR(start_date) = ?', $year)->orWhereRaw('YEAR(end_date) = ?', $year)->doesntHave('kegiatan')->count();
+
+        $persentaseRekom = MonitoringTindakLanjut::selectRaw('SUM(rekom) as rekom, SUM(status_tl_s) as tl_s')->where('tahun_anggaran', $year)->first();
+
         return response()->json([
             'tim_anggaran' => $tim_anggaran,
             'anggaran_keseluruhan' => $anggaran_keseluruhan,
             'realisasi' => $realisasi,
+            'persentaseRekom' => (($persentaseRekom->tl_s ?? 0) / (empty($persentaseRekom->rekom) ? 1 : $persentaseRekom->rekom)) * 100,
+            'dokumen' => $dokumen,
         ]);
     }
 
