@@ -164,7 +164,7 @@
         <div class="col-lg-12 mb-4">
             <div class="card z-index-2">
                 <div id="penyerapan_anggaran_utama" class="card-body p-3">
-                    <h5 class="mb-0"> PENYERAPAN ANGGARAN INSPEKTORAT UTAMA </h5>
+                    <h5 class="mb-0"> PENYERAPAN ANGGARAN INSPEKTORAT </h5>
                     <div class="row align-items-center">
                         <div class="col-md-11 col-9">
                             <div class="progress">
