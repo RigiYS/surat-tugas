@@ -70,6 +70,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
         Route::get('monitoring-anggaran', [MonitoringAnggaranController::class, 'get_datatable'])->name('monitoring-anggarans')->middleware('monitoring-anggaran-user');
         Route::get('monitoring-anggaran-user', [MonitoringAnggaranController::class, 'get_datatable_user'])->name('monitoring-anggaran-users');
         Route::get('monitoring-kegiatan', [MonitoringKegiatanController::class, 'get_datatable'])->name('monitoring-kegiatans');
+        Route::get('without-monitoring-kegiatan', [MonitoringKegiatanController::class, 'get_datatable_without'])->name('without-monitoring-kegiatans');
     });
 
     Route::group(['as' => 'store.', 'prefix' => 'store'], function () {
@@ -162,6 +163,7 @@ Route::group(['middleware' => ['auth', 'profile']], function () {
     Route::resource('monitoring-kegiatan', MonitoringKegiatanController::class)->names('monitoring-kegiatans')->middleware('monitoring-kegiatan');
     Route::get('download-files/monitoring-kegiatan', [MonitoringKegiatanController::class, 'downloadFiles'])->name('download-files.monitoring-kegiatan');
     Route::get('data/monitoring-kegiatan', [MonitoringKegiatanController::class, 'data'])->name('monitoring-kegiatans.data');
+    Route::get('data/monitoring-kegiatan/uncomplete', [MonitoringKegiatanController::class, 'uncomplete'])->name('monitoring-kegiatans.uncomplete');
     Route::resource('monitoring-tindak-lanjut', MonitoringTindakLanjutController::class)->names('monitoring-tindak-lanjuts')->middleware('monitoring-tindak-lanjut');
 
     Route::get('/logout', [SessionsController::class, 'destroy']);

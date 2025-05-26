@@ -24,27 +24,15 @@ class MonitoringKegiatanController extends Controller
      */
     public function index()
     {
-        $userId = auth()->user()->id;
-        $roles = Role::where('user_id', $userId)->get();
+        return view('monitoring-kegiatan.index');
+    }
 
-        $dokumen = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
-            ->whereHas('users', function ($query) use ($userId) {
-                $query->where('user_id', $userId);
-            })->doesntHave('kegiatan');
-
-        $allDokumen  = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
-            ->whereHas('users', function ($query) use ($userId) {
-                $query->where('user_id', $userId);
-            });
-
-        $dokumen = $dokumen->count();
-        $allDokumen = $allDokumen->count();
-
-        if (empty($allDokumen)) {
-            $allDokumen = 1;
-        }
-
-        return view('monitoring-kegiatan.index', compact('dokumen', 'allDokumen'));
+    /**
+     * Display a listing of the resource.
+     */
+    public function uncomplete()
+    {
+        return view('monitoring-kegiatan.uncomplete');
     }
 
     /**
@@ -219,6 +207,78 @@ class MonitoringKegiatanController extends Controller
                 date('d-m-Y', strtotime($value->monitoring_st_operator->end_date)),
                 $value->monitoring_st_operator->kegiatan,
                 '<div class="btn-group">' . $btn_undangan . $btn_st . $btn_kegiatan . $btn_rahasia . $btn_reupload . '</div>',
+            ];
+        }
+
+        return response()->json([
+            "draw" => $request->draw,
+            "recordsTotal" => $recordsTotal,
+            "recordsFiltered" => $recordsFiltered->count(),
+            "data" => $data
+        ]);
+    }
+
+    public function get_datatable_without(Request $request)
+    {
+        $userId = auth()->user()->id;
+        $tahun = $request->tahun ?? (int) date('Y');
+
+        $monitoring_kegiatan = MonitoringSTOperator::with('kegiatan')->whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->where(function ($query) use ($request) {
+                $query->whereRaw('YEAR(end_date) = ?', $request->tahun)
+                    ->orWhereRaw('YEAR(start_date) = ?', $request->tahun);
+            })
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
+            ->doesntHave('kegiatan')
+            ->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"))
+            ->skip($request->start)->take($request->length);
+
+        $recordsFiltered = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->where(function ($query) use ($request) {
+                $query->whereRaw('YEAR(end_date) = ?', $request->tahun)
+                    ->orWhereRaw('YEAR(start_date) = ?', $request->tahun);
+            })
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
+            ->doesntHave('kegiatan')
+            ->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"));
+
+        if (!empty($request->order)) {
+            foreach ($request->order as $i => $value) {
+            if ($request->columns[$i]['orderable'] === "false" || $request->columns[$i]['orderable'] === false) continue;
+                $monitoring_kegiatan->orderBy($request->columns[$request->order[$i]['column']]['data'], $request->order[$i]['dir']);
+            }
+        }
+        foreach ($request->columns as $key => $value) {
+            if ($request->columns[$key]['searchable'] === "false" || $request->columns[$key]['searchable'] === false) continue;
+            $monitoring_kegiatan->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+            $recordsFiltered->where($request->columns[$key]['name'], 'LIKE', "%{$request->search["value"]}%");
+        }
+
+
+        $recordsTotal = MonitoringSTOperator::whereRaw("DATEDIFF('" . Carbon::now() . "', end_date) > 10")
+            ->where(function ($query) use ($request) {
+                $query->whereRaw('YEAR(end_date) = ?', $request->tahun)
+                    ->orWhereRaw('YEAR(start_date) = ?', $request->tahun);
+            })
+            ->whereHas('users', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
+            ->doesntHave('kegiatan')
+            ->whereRaw(DB::raw("(YEAR(start_date) = {$tahun} OR YEAR(end_date) = {$tahun})"))
+            ->count();
+
+        $data = [];
+        foreach ($monitoring_kegiatan->get() as $key => $value) {
+            $data[] = [
+                'no' => $request->start + $key + 1,
+                'no_st' => $value->no_st,
+                'kegiatan' => $value->kegiatan,
+                'start_date' => $value->start_date,
+                'end_date' => $value->end_date,
             ];
         }
 

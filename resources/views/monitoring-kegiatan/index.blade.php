@@ -73,9 +73,11 @@
                                 </form>
                             </div>
                         </div>
-                        <div class="alert alert-danger text-white" style="display: none" id="dokumen">
-                            <i class="fas fa-exclamation-triangle"></i> Terdapat <b id="dokumen_count"></b> dokumen yang belum
-                            diupload lebih dari <strong>10 hari!</strong>
+                        <div class="alert alert-danger" style="display: none" id="dokumen">
+                            <a href="{{ route('monitoring-kegiatans.uncomplete') }}" target="_blank" class="text-white">
+                                <i class="fas fa-exclamation-triangle"></i> Terdapat <b id="dokumen_count"></b> dokumen yang belum
+                                diupload lebih dari <strong>10 hari!</strong>
+                            </a>
                         </div>
                         <div class="table-responsive">
                             <table class="table align-items-center mb-0 text-sm datatable">
@@ -241,7 +243,7 @@
             const tahun = $('#filter-tahun').val()
             const bulan = $('#filter-bulan').val()
             const tim_anggaran_id = $('#filter-tim_anggaran_id').val()
-            
+
             window.open(`{{ route('download-files.monitoring-kegiatan') }}?=tahun=${tahun}&bulan=${bulan}&tim_anggaran_id=${tim_anggaran_id}`, '_blank');
         })
 
